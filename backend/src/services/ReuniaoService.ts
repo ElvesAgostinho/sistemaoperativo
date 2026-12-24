@@ -208,16 +208,25 @@ export class ReuniaoService {
         recomendacoes: string[];
         tarefas: Array<{ descricao: string; responsavel?: string; prazo?: string }>;
     }> {
+        // A empresa (as tarefas têm de a levar, senão a base de dados recusa-as)
+        // e o dia da reunião (para "amanhã" ou "sexta-feira" virarem uma data).
+        const { data: reuniao } = await supabaseClient.from('reunioes').select('empresa_id, data_hora').eq('id', reuniaoId).maybeSingle();
+        const diaReuniao = new Date(reuniao?.data_hora || Date.now()).toLocaleDateString('pt-PT', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Africa/Luanda' });
+
         const systemPrompt = `
 Você é o Agente IA de Reuniões do BusinessOS.
 Recebeu a transcrição de uma reunião em vídeo.
 Cada linha começa pelo nome de quem falou. "[Participantes da chamada]" são as outras pessoas na chamada (pode ser mais do que uma).
 A sua tarefa é:
-1. Fazer um resumo executivo bem estruturado.
+A reunião foi em ${diaReuniao}.
+1. Fazer um resumo executivo bem estruturado: 2 a 4 parágrafos curtos, em texto simples (sem markdown, sem asteriscos, sem títulos), separados por uma linha em branco.
 2. Identificar os "pontos_altos" (sucessos, boas notícias).
 3. Identificar os "pontos_baixos" (desafios, problemas, alertas).
 4. Extrair as "recomendacoes" ou sugestões que foram explicitamente mencionadas ou debatidas pelas pessoas durante a reunião (não invente conselhos, reporte apenas o que foi aconselhado na reunião).
-5. Extrair todas as tarefas mencionadas, com responsavel (se não houver, escreva 'Não definido') e prazo (se não houver, 'Sem prazo').
+5. Extrair TODAS as tarefas combinadas na conversa — quem ficou de fazer o quê, e até quando:
+   - "descricao": começa por um verbo e diz o que há a fazer (ex: "Enviar a proposta revista ao cliente").
+   - "responsavel": o nome da pessoa que ficou com a tarefa, se foi dito; se não, 'Não definido'. Nunca "Participantes da chamada".
+   - "prazo": em DD/MM/AAAA sempre que der para calcular a partir do dia da reunião ("amanhã", "sexta-feira", "até ao fim do mês"); se ninguém falou de prazo, 'Sem prazo'.
 
 Responda EXATAMENTE neste formato JSON:
 {
@@ -251,14 +260,21 @@ Responda EXATAMENTE neste formato JSON:
             recomendacoes: JSON.stringify(jsonOut.recomendacoes || [])
         }).eq('id', reuniaoId);
 
-        const tarefasArr = jsonOut.tarefas || [];
-        for (const t of tarefasArr) {
-            await supabaseClient.from('reunioes_tarefas').insert({
+        const tarefasArr: any[] = (Array.isArray(jsonOut.tarefas) ? jsonOut.tarefas : []).filter((t: any) => t && String(t.descricao || '').trim());
+        let tarefasGravadas: any[] = tarefasArr;
+        if (tarefasArr.length) {
+            // Com a empresa: sem ela a base de dados recusava-as (só passavam
+            // para o superadmin), e as tarefas ditas na reunião desapareciam.
+            // Devolve-as já gravadas, com o id — o ecrã precisa dele para editar.
+            const { data, error } = await supabaseClient.from('reunioes_tarefas').insert(tarefasArr.map(t => ({
+                empresa_id: reuniao?.empresa_id || null,
                 reuniao_id: reuniaoId,
-                descricao: t.descricao,
-                responsavel: t.responsavel || 'Não definido',
-                prazo: t.prazo || 'Sem prazo'
-            });
+                descricao: String(t.descricao).trim(),
+                responsavel: String(t.responsavel || '').trim() || 'Não definido',
+                prazo: String(t.prazo || '').trim() || 'Sem prazo',
+            }))).select('*');
+            if (error) console.error('[ReuniaoService] Tarefas da reunião não gravadas:', error.message);
+            else if (data) tarefasGravadas = data;
         }
 
         return {
@@ -266,7 +282,7 @@ Responda EXATAMENTE neste formato JSON:
             pontos_altos: jsonOut.pontos_altos || [],
             pontos_baixos: jsonOut.pontos_baixos || [],
             recomendacoes: jsonOut.recomendacoes || [],
-            tarefas: tarefasArr
+            tarefas: tarefasGravadas
         };
     }
 }

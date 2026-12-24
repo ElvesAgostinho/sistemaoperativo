@@ -198,11 +198,64 @@ export const adicionarTarefa = async (req: Request, res: Response) => {
         if (!reuniaoDona) return res.status(404).json({ success: false, error: 'Reunião não encontrada' });
 
         const { data: novaTarefa, error } = await supabase.from('reunioes_tarefas').insert({
-            empresa_id, reuniao_id: id, descricao, responsavel, prazo
+            empresa_id, reuniao_id: id,
+            descricao: String(descricao).trim(),
+            responsavel: String(responsavel || '').trim() || 'Não definido',
+            prazo: String(prazo || '').trim() || 'Sem prazo',
         }).select('*').single();
         if (error) throw error;
-        
+
         res.json({ success: true, tarefa: novaTarefa });
+    } catch (error: any) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+
+/** Corrige uma tarefa da ata (a que a IA tirou da conversa, ou uma criada à mão). */
+export const editarTarefa = async (req: Request, res: Response) => {
+    try {
+        const { id, tarefaId } = req.params;
+        const supabase = getSupabase(req);
+        const empresa_id = (req as any).user?.empresa_id;
+
+        const { data: reuniaoDona } = await supabase.from('reunioes').select('id').eq('id', id).eq('empresa_id', empresa_id).maybeSingle();
+        if (!reuniaoDona) return res.status(404).json({ success: false, error: 'Reunião não encontrada' });
+
+        const mudar: Record<string, string> = {};
+        if (req.body.descricao !== undefined) {
+            const d = String(req.body.descricao || '').trim();
+            if (!d) return res.status(400).json({ success: false, error: 'A descrição da tarefa é obrigatória.' });
+            mudar.descricao = d;
+        }
+        if (req.body.responsavel !== undefined) mudar.responsavel = String(req.body.responsavel || '').trim() || 'Não definido';
+        if (req.body.prazo !== undefined) mudar.prazo = String(req.body.prazo || '').trim() || 'Sem prazo';
+
+        const { data: tarefa, error } = await supabase.from('reunioes_tarefas')
+            .update({ ...mudar, empresa_id })
+            .eq('id', tarefaId).eq('reuniao_id', id)
+            .select('*').maybeSingle();
+        if (error) throw error;
+        if (!tarefa) return res.status(404).json({ success: false, error: 'Tarefa não encontrada' });
+
+        res.json({ success: true, tarefa });
+    } catch (error: any) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+
+export const apagarTarefa = async (req: Request, res: Response) => {
+    try {
+        const { id, tarefaId } = req.params;
+        const supabase = getSupabase(req);
+        const empresa_id = (req as any).user?.empresa_id;
+
+        const { data: reuniaoDona } = await supabase.from('reunioes').select('id').eq('id', id).eq('empresa_id', empresa_id).maybeSingle();
+        if (!reuniaoDona) return res.status(404).json({ success: false, error: 'Reunião não encontrada' });
+
+        const { error } = await supabase.from('reunioes_tarefas').delete().eq('id', tarefaId).eq('reuniao_id', id);
+        if (error) throw error;
+
+        res.json({ success: true });
     } catch (error: any) {
         res.status(500).json({ success: false, error: error.message });
     }

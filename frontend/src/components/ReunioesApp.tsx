@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Video, Calendar, Clock, Link as LinkIcon, UserPlus, Play, CheckCircle, FileText, ListTodo, TrendingUp, AlertTriangle, Lightbulb, Trash2, Download, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Video, Calendar, Clock, Link as LinkIcon, UserPlus, Play, FileText, Trash2, Download, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import MeetingRoom from './reunioes/MeetingRoom';
+import AtaReuniao, { type TarefaAta } from './reunioes/AtaReuniao';
 import './ReunioesApp.css';
 
 interface Reuniao {
@@ -18,13 +19,6 @@ interface Reuniao {
     estado: string;
 }
 
-interface Tarefa {
-    id: number;
-    descricao: string;
-    responsavel: string;
-    prazo: string;
-    estado: string;
-}
 
 const fetchWithAuth = async (url: string, options: any = {}) => {
     const token = localStorage.getItem('os_auth_token');
@@ -41,7 +35,7 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
     const [view, setView] = useState<'list' | 'room' | 'summary'>('list');
     const [reunioes, setReunioes] = useState<Reuniao[]>([]);
     const [activeReuniao, setActiveReuniao] = useState<Reuniao | null>(null);
-    const [tarefas, setTarefas] = useState<Tarefa[]>([]);
+    const [tarefas, setTarefas] = useState<TarefaAta[]>([]);
     const [colaboradores, setColaboradores] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
     const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -58,11 +52,6 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
     const [dataHora, setDataHora] = useState('');
     const [emailsExternos, setEmailsExternos] = useState('');
     const [selectedInternos, setSelectedInternos] = useState<string[]>([]);
-
-    // Nova Tarefa Manual
-    const [novaTarefaDescricao, setNovaTarefaDescricao] = useState('');
-    const [novaTarefaResp, setNovaTarefaResp] = useState('');
-    const [novaTarefaPrazo, setNovaTarefaPrazo] = useState('');
 
     useEffect(() => {
         fetchReunioes();
@@ -199,32 +188,6 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
         }
     };
 
-    const handleCreateTarefa = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!activeReuniao) return;
-        setLoading(true);
-        try {
-            const res = await fetchWithAuth(`${import.meta.env.VITE_API_URL}/api/reunioes/${activeReuniao.id}/tarefas`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ descricao: novaTarefaDescricao, responsavel: novaTarefaResp, prazo: novaTarefaPrazo })
-            });
-            const data = await res.json();
-            if (data.success) {
-                setTarefas([...tarefas, data.tarefa]);
-                setNovaTarefaDescricao('');
-                setNovaTarefaResp('');
-                setNovaTarefaPrazo('');
-            } else {
-                alert('Erro ao adicionar tarefa: ' + (data.error || 'erro desconhecido no servidor.'));
-            }
-        } catch (error) {
-            alert('Erro de rede ao adicionar tarefa.');
-        } finally {
-            setLoading(false);
-        }
-    };
-
     const endMeeting = async () => {
         if (!activeReuniao) return;
 
@@ -246,7 +209,7 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
                     recomendacoes: JSON.stringify(data.recomendacoes || []),
                     estado: 'Concluida'
                 });
-                setTarefas(data.tarefas);
+                setTarefas(data.tarefas || []);
                 setView('summary');
                 fetchReunioes(); // Sincroniza a lista para que a label "Concluída" apareça
             } else {
@@ -310,109 +273,13 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
     }
 
     if (view === 'summary' && activeReuniao) {
-        let pAltos: string[] = [];
-        let pBaixos: string[] = [];
-        let recs: string[] = [];
-        try { pAltos = JSON.parse(activeReuniao.pontos_altos || '[]'); } catch (e) { }
-        try { pBaixos = JSON.parse(activeReuniao.pontos_baixos || '[]'); } catch (e) { }
-        try { recs = JSON.parse(activeReuniao.recomendacoes || '[]'); } catch (e) { }
-
         return (
-            <div className="reun-modern">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                    <button onClick={() => setView('list')} className="reun-btn-ghost">
-                        &larr; Voltar às Reuniões
-                    </button>
-                    <button onClick={(e) => handleDownloadAta(e, activeReuniao.id)} disabled={downloadingId === activeReuniao.id} className="reun-btn reun-btn-primary">
-                        <Download size={15} /> {downloadingId === activeReuniao.id ? 'A gerar PDF...' : 'Baixar Ata em PDF'}
-                    </button>
-                </div>
-
-                <h1 style={{ marginBottom: '6px', fontSize: '22px' }}>{activeReuniao.titulo} — Ata de Reunião</h1>
-                <p style={{ color: 'var(--reun-ink-muted)', margin: '0 0 26px 0', fontSize: '13px' }}>Realizada a {new Date(activeReuniao.data_hora).toLocaleString('pt-PT')}</p>
-
-                <div className="reun-ata-grid">
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
-
-                        <div className="reun-ata-card">
-                            <h3 className="reun-ata-card-title">
-                                <FileText size={17} color="var(--reun-accent)" /> Resumo Executivo
-                            </h3>
-                            <div style={{ lineHeight: 1.7, color: 'var(--reun-ink)', whiteSpace: 'pre-wrap', fontSize: '13.5px' }}>
-                                {activeReuniao.resumo_ia}
-                            </div>
-                        </div>
-
-                        <div className="reun-ata-subgrid">
-                            <div className="reun-ata-card" style={{ background: 'var(--reun-good-bg)', borderColor: 'transparent' }}>
-                                <h4 className="reun-ata-card-subtitle" style={{ color: 'var(--reun-good-fg)' }}>
-                                    <TrendingUp size={15} /> Pontos Altos
-                                </h4>
-                                <ul style={{ paddingLeft: '18px', margin: 0, color: 'var(--reun-good-fg)', fontSize: '13px', lineHeight: 1.7 }}>
-                                    {pAltos.map((p, i) => <li key={i} style={{ marginBottom: '6px' }}>{p}</li>)}
-                                    {pAltos.length === 0 && <li>Não detetados</li>}
-                                </ul>
-                            </div>
-                            <div className="reun-ata-card" style={{ background: 'var(--reun-bad-bg)', borderColor: 'transparent' }}>
-                                <h4 className="reun-ata-card-subtitle" style={{ color: 'var(--reun-bad-fg)' }}>
-                                    <AlertTriangle size={15} /> Pontos Baixos
-                                </h4>
-                                <ul style={{ paddingLeft: '18px', margin: 0, color: 'var(--reun-bad-fg)', fontSize: '13px', lineHeight: 1.7 }}>
-                                    {pBaixos.map((p, i) => <li key={i} style={{ marginBottom: '6px' }}>{p}</li>)}
-                                    {pBaixos.length === 0 && <li>Não detetados</li>}
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div className="reun-ata-card" style={{ background: 'var(--reun-warn-bg)', borderColor: 'transparent' }}>
-                            <h4 className="reun-ata-card-subtitle" style={{ color: 'var(--reun-warn-fg)' }}>
-                                <Lightbulb size={15} /> Recomendações
-                            </h4>
-                            <ul style={{ paddingLeft: '18px', margin: 0, color: 'var(--reun-warn-fg)', fontSize: '13px', lineHeight: 1.7 }}>
-                                {recs.map((p, i) => <li key={i} style={{ marginBottom: '6px' }}>{p}</li>)}
-                                {recs.length === 0 && <li>Não detetadas</li>}
-                            </ul>
-                        </div>
-
-                    </div>
-
-                    <div className="reun-ata-card" style={{ alignSelf: 'start', minWidth: 0 }}>
-                        <h3 className="reun-ata-card-title">
-                            <ListTodo size={17} color="var(--reun-accent)" /> Tarefas e Prazos ({tarefas.length})
-                        </h3>
-
-                        <form onSubmit={handleCreateTarefa} style={{ marginBottom: '18px', background: 'var(--reun-canvas)', padding: '14px', borderRadius: '12px', border: '1px solid var(--reun-border-soft)' }}>
-                            <h5 style={{ margin: '0 0 12px 0', color: 'var(--reun-ink-muted)', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Adicionar Tarefa Manualmente</h5>
-                            <div className="reun-field" style={{ marginBottom: '10px' }}>
-                                <input type="text" value={novaTarefaDescricao} onChange={e => setNovaTarefaDescricao(e.target.value)} required placeholder="Descrição da tarefa..." />
-                            </div>
-                            <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
-                                <input type="text" value={novaTarefaResp} onChange={e => setNovaTarefaResp(e.target.value)} placeholder="Responsável" style={{ flex: 1, minWidth: 0, padding: '9px 11px', borderRadius: '9px', border: '1px solid var(--reun-border)', background: 'var(--reun-surface)', fontSize: '13px' }} />
-                                <input type="text" value={novaTarefaPrazo} onChange={e => setNovaTarefaPrazo(e.target.value)} placeholder="Prazo (ex: Sexta)" style={{ flex: 1, minWidth: 0, padding: '9px 11px', borderRadius: '9px', border: '1px solid var(--reun-border)', background: 'var(--reun-surface)', fontSize: '13px' }} />
-                            </div>
-                            <button type="submit" disabled={loading} className="reun-btn reun-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                                {loading ? 'A guardar...' : '+ Adicionar Tarefa'}
-                            </button>
-                        </form>
-
-                        {tarefas.length === 0 ? (
-                            <p style={{ color: 'var(--reun-ink-faint)', fontSize: '13px' }}>Nenhuma tarefa associada a esta reunião.</p>
-                        ) : (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
-                                {tarefas.map(t => (
-                                    <div key={t.id} className="reun-task-item">
-                                        <p style={{ margin: '0 0 8px 0', fontSize: '13px', fontWeight: 600, color: 'var(--reun-ink)' }}>{t.descricao}</p>
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '12px', color: 'var(--reun-ink-muted)' }}>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><CheckCircle size={12} color="var(--reun-good-fg)" /> {t.responsavel}</span>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}><Clock size={12} /> {t.prazo}</span>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </div>
+            <AtaReuniao
+                reuniao={activeReuniao}
+                tarefas={tarefas}
+                setTarefas={setTarefas}
+                onVoltar={() => setView('list')}
+            />
         );
     }
 

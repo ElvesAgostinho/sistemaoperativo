@@ -143,18 +143,3 @@
 .reun-badge { display: inline-block; padding: 3px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 700; }
 .reun-badge-good { background: var(--reun-good-bg); color: var(--reun-good-fg); }
 .reun-badge-info { background: var(--reun-info-bg); color: var(--reun-info-fg); }
-
-/* ---------- Ata (Summary) ---------- */
-.reun-ata-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 20px; align-items: start; }
-.reun-ata-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 860px) {
-  .reun-ata-grid { grid-template-columns: 1fr; }
-  .reun-ata-subgrid { grid-template-columns: 1fr; }
-}
-.reun-ata-card { background: var(--reun-surface); border: 1px solid var(--reun-border); border-radius: 2px; padding: 20px; box-shadow: var(--reun-shadow-card); }
-.reun-ata-card-title { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; font-size: 14.5px; font-weight: 700; font-family: var(--reun-font-display); }
-.reun-ata-card-subtitle { display: flex; align-items: center; gap: 7px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
-.reun-task-item {
-  padding: 12px 14px; background: var(--reun-canvas); border: 1px solid var(--reun-border-soft); border-left: 3px solid var(--reun-accent);
-  border-radius: 2px;
-}
