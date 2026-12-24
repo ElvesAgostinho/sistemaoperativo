@@ -9,7 +9,7 @@ export const authFetch = (url: string, options: any = {}) => {
 
 export const AREAS = ['Legal & Licenças', 'Financeiro', 'RH', 'Clientes', 'Fornecedores', 'Operações', 'Qualidade & Segurança', 'Outros'];
 
-export const COR = { accent: '#0E5A6B', ink: '#1D2D3E', muted: '#5B738B', faint: '#8996A3', border: '#D5D7DA', borderSoft: '#E7E9EB', canvas: '#F5F6F7', good: '#107E3E', warn: '#DF6E0C', bad: '#BB0000' };
+export const COR = { accent: '#0B57D0', ink: '#1F1F1F', muted: '#444746', faint: '#747775', border: '#DADCE0', borderSoft: '#E8EAED', canvas: '#F1F3F4', good: '#146C2E', warn: '#E37400', bad: '#B3261E' };
 
 export const ROTULO_CICLO: Record<string, string> = {
     DRAFT: 'Rascunho', PENDING_REVIEW: 'Por rever', IN_REVIEW: 'Em revisão', PENDING_APPROVAL: 'Aguarda aprovação',
@@ -18,9 +18,9 @@ export const ROTULO_CICLO: Record<string, string> = {
 };
 export const COR_CICLO: Record<string, { c: string; bg: string }> = {
     DRAFT: { c: COR.muted, bg: COR.borderSoft }, PENDING_REVIEW: { c: COR.warn, bg: '#FCEFDD' }, IN_REVIEW: { c: COR.warn, bg: '#FCEFDD' },
-    PENDING_APPROVAL: { c: COR.accent, bg: '#E1EEF0' }, APPROVED: { c: COR.good, bg: '#DCEEE2' }, REJECTED: { c: COR.bad, bg: '#F6DEDE' },
-    PENDING_SIGNATURE: { c: COR.accent, bg: '#E1EEF0' }, SIGNED: { c: COR.good, bg: '#DCEEE2' }, ACTIVE: { c: COR.good, bg: '#DCEEE2' },
-    EXPIRED: { c: COR.bad, bg: '#F6DEDE' }, ARCHIVED: { c: COR.faint, bg: COR.borderSoft }, RETENTION_PENDING: { c: COR.warn, bg: '#FCEFDD' }, DELETED: { c: COR.bad, bg: '#F6DEDE' }
+    PENDING_APPROVAL: { c: COR.accent, bg: '#D3E3FD' }, APPROVED: { c: COR.good, bg: '#E6F4EA' }, REJECTED: { c: COR.bad, bg: '#F9DEDC' },
+    PENDING_SIGNATURE: { c: COR.accent, bg: '#D3E3FD' }, SIGNED: { c: COR.good, bg: '#E6F4EA' }, ACTIVE: { c: COR.good, bg: '#E6F4EA' },
+    EXPIRED: { c: COR.bad, bg: '#F9DEDC' }, ARCHIVED: { c: COR.faint, bg: COR.borderSoft }, RETENTION_PENDING: { c: COR.warn, bg: '#FCEFDD' }, DELETED: { c: COR.bad, bg: '#F9DEDC' }
 };
 
 export interface Doc {
@@ -51,10 +51,10 @@ export const fmtDataHora = (d: string | null | undefined) => d ? new Date(d).toL
 export const fmtTam = (n: number) => n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 
 export const btn = (primario = false, perigo = false): React.CSSProperties => ({
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '2px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
+    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
     border: primario ? 'none' : `1px solid ${perigo ? '#fecaca' : COR.border}`, background: primario ? COR.accent : 'white', color: primario ? 'white' : perigo ? COR.bad : COR.ink
 });
-export const input: React.CSSProperties = { width: '100%', padding: '9px 11px', borderRadius: '2px', border: `1px solid ${COR.border}`, fontSize: '13px', fontFamily: 'inherit', boxSizing: 'border-box' };
+export const input: React.CSSProperties = { width: '100%', padding: '9px 11px', borderRadius: '8px', border: `1px solid ${COR.border}`, fontSize: '13px', fontFamily: 'inherit', boxSizing: 'border-box' };
 export const label: React.CSSProperties = { display: 'block', fontSize: '11px', fontWeight: 700, color: COR.muted, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '5px' };
 
 export const ROTULO_ACAO: Record<string, string> = {
@@ -73,7 +73,7 @@ export const ROTULO_ACAO: Record<string, string> = {
 
 export const ROTULO_TAREFA: Record<string, string> = { pendente: 'Pendente', aprovada: 'Aprovada', rejeitada: 'Rejeitada', delegada: 'Delegada', cancelada: 'Cancelada', escalada: 'Escalada' };
 export const COR_TAREFA: Record<string, { c: string; bg: string }> = {
-    pendente: { c: COR.accent, bg: '#E1EEF0' }, aprovada: { c: COR.good, bg: '#DCEEE2' }, rejeitada: { c: COR.bad, bg: '#F6DEDE' },
+    pendente: { c: COR.accent, bg: '#D3E3FD' }, aprovada: { c: COR.good, bg: '#E6F4EA' }, rejeitada: { c: COR.bad, bg: '#F9DEDC' },
     delegada: { c: COR.muted, bg: COR.borderSoft }, cancelada: { c: COR.faint, bg: COR.borderSoft }, escalada: { c: COR.warn, bg: '#FCEFDD' }
 };
 export const ROTULO_ENTIDADE: Record<string, string> = { cliente: 'Cliente', colaborador: 'Colaborador', ativo: 'Ativo', negocio: 'Negócio' };

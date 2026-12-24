@@ -41,8 +41,8 @@ export default function TesteDosBotoes() {
     return (
       <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', marginTop: '10px' }}>
         <Icone size={16} color={cor} style={{ flexShrink: 0, marginTop: '2px' }} />
-        <div style={{ fontSize: '12.5px', color: '#5B738B', lineHeight: 1.65 }}>
-          <b style={{ color: '#1D2D3E' }}>{titulo}</b><br />{texto}
+        <div style={{ fontSize: '12.5px', color: '#444746', lineHeight: 1.65 }}>
+          <b style={{ color: '#1F1F1F' }}>{titulo}</b><br />{texto}
         </div>
       </div>
     );
@@ -50,17 +50,17 @@ export default function TesteDosBotoes() {
 
   return (
     <div style={{
-      border: '1px solid #D5D7DA', borderRadius: '2px', padding: '16px', marginBottom: '20px', background: '#fff',
+      border: '1px solid #DADCE0', borderRadius: '8px', padding: '16px', marginBottom: '20px', background: '#fff',
     }}>
-      <b style={{ color: '#1D2D3E', fontSize: '14px' }}>Como os menus chegam ao cliente</b>
+      <b style={{ color: '#1F1F1F', fontSize: '14px' }}>Como os menus chegam ao cliente</b>
 
-      {estado.temEvolution && linha(ListOrdered, '#5B738B', 'Número da Evolution (QR code) — lista numerada', <>
+      {estado.temEvolution && linha(ListOrdered, '#444746', 'Número da Evolution (QR code) — lista numerada', <>
         O menu chega como texto: <i>"1 - Ver preços / 2 - Fazer reserva"</i>, e o cliente responde
         com o <b>número</b>. Os botões de link, chamada e copiar vão escritos no texto. Esta via não
         entrega botões a clicar — por isso o sistema nunca os tenta aqui.
       </>)}
 
-      {estado.temMeta && linha(MousePointerClick, '#0E5A6B', 'Número da API oficial da Meta — botões a clicar', <>
+      {estado.temMeta && linha(MousePointerClick, '#0B57D0', 'Número da API oficial da Meta — botões a clicar', <>
         Até 3 opções chegam como botões; mais do que isso, como um menu que abre. O cliente
         também pode escrever o número, e funciona na mesma.
       </>)}

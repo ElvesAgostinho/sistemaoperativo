@@ -15,10 +15,10 @@ const ESTILO: Record<TipoCaixa, { cor: string; fundo: string; etiqueta: string }
   espera: { cor: '#0e7490', fundo: '#cffafe', etiqueta: 'ESPERA' },
   menu: { cor: '#0e7490', fundo: '#cffafe', etiqueta: 'MENU' },
   condicao: { cor: '#6d28d9', fundo: '#f3e8ff', etiqueta: 'SE / ENTÃO' },
-  template: { cor: '#0E5A6B', fundo: '#E1EEF0', etiqueta: 'TEMPLATE' },
+  template: { cor: '#0B57D0', fundo: '#D3E3FD', etiqueta: 'TEMPLATE' },
   humano: { cor: '#be123c', fundo: '#ffe4e6', etiqueta: 'PESSOA' },
   agenda: { cor: '#a16207', fundo: '#fef9c3', etiqueta: 'AGENDAMENTO' },
-  fim: { cor: '#475569', fundo: '#f1f5f9', etiqueta: 'FIM' }
+  fim: { cor: '#444746', fundo: '#f1f3f4', etiqueta: 'FIM' }
 };
 
 function CaixaVisual({ c }: { c: Caixa }) {
@@ -29,22 +29,22 @@ function CaixaVisual({ c }: { c: Caixa }) {
       padding: '7px 10px', minWidth: '150px', maxWidth: '230px', textAlign: 'left'
     }}>
       <div style={{ fontSize: '8.5px', fontWeight: 'bold', color: e.cor, letterSpacing: '0.5px' }}>{e.etiqueta}</div>
-      <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#1e293b', lineHeight: 1.25 }}>{c.titulo}</div>
-      {c.detalhe && <div style={{ fontSize: '10.5px', color: '#64748b', marginTop: '2px', lineHeight: 1.3 }}>{c.detalhe}</div>}
+      <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#1f1f1f', lineHeight: 1.25 }}>{c.titulo}</div>
+      {c.detalhe && <div style={{ fontSize: '10.5px', color: '#5f6368', marginTop: '2px', lineHeight: 1.3 }}>{c.detalhe}</div>}
     </div>
   );
 }
 
 const Seta = () => (
   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '18px', justifyContent: 'center' }}>
-    <div style={{ width: '1.5px', height: '10px', background: '#94a3b8' }} />
-    <div style={{ width: 0, height: 0, borderLeft: '4px solid transparent', borderRight: '4px solid transparent', borderTop: '5px solid #94a3b8' }} />
+    <div style={{ width: '1.5px', height: '10px', background: '#80868b' }} />
+    <div style={{ width: 0, height: 0, borderLeft: '4px solid transparent', borderRight: '4px solid transparent', borderTop: '5px solid #80868b' }} />
   </div>
 );
 
 export default function DiagramaFluxo({ d }: { d: Diagrama }) {
   return (
-    <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px', overflowX: 'auto' }}>
+    <div style={{ background: '#f8f9fa', border: '1px solid #e3e3e3', borderRadius: '10px', padding: '16px', overflowX: 'auto' }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 'fit-content' }}>
         {d.caixas.map((c, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -58,8 +58,8 @@ export default function DiagramaFluxo({ d }: { d: Diagrama }) {
             {d.ramos.map((r, i) => (
               <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <div style={{
-                  fontSize: '10px', fontWeight: 'bold', color: '#334155', background: 'white',
-                  border: '1px dashed #94a3b8', borderRadius: '10px', padding: '2px 9px', marginBottom: '6px'
+                  fontSize: '10px', fontWeight: 'bold', color: '#3C4043', background: 'white',
+                  border: '1px dashed #80868b', borderRadius: '10px', padding: '2px 9px', marginBottom: '6px'
                 }}>{r.rotulo}</div>
                 {r.caixas.map((c, j) => (
                   <div key={j} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>

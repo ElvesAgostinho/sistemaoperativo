@@ -126,35 +126,35 @@ export default function FichaContacto({
   };
 
   const campo: React.CSSProperties = {
-    width: '100%', padding: '8px 10px', border: '1px solid #D5D7DA', borderRadius: '2px',
+    width: '100%', padding: '8px 10px', border: '1px solid #DADCE0', borderRadius: '8px',
     fontSize: '13.5px', outline: 'none', boxSizing: 'border-box'
   };
-  const seccao: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#8996A3', letterSpacing: '0.5px', margin: '22px 0 10px' };
+  const seccao: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#747775', letterSpacing: '0.5px', margin: '22px 0 10px' };
 
   return (
     <div style={{
       width: '320px', minWidth: '320px', flexShrink: 0,
-      borderLeft: '1px solid #D5D7DA', background: 'white',
+      borderLeft: '1px solid #DADCE0', background: 'white',
       display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden'
     }}>
       {/* O botão de fechar fica à vista e com área de clique a sério: antes era
           um ícone fino que ficava cortado na margem e ninguém encontrava. */}
       <div style={{
         padding: '0 8px 0 16px', height: '59px', flexShrink: 0,
-        borderBottom: '1px solid #D5D7DA', background: '#F5F6F7',
+        borderBottom: '1px solid #DADCE0', background: '#F1F3F4',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px'
       }}>
-        <span style={{ fontWeight: 700, color: '#1D2D3E', fontSize: '14.5px', whiteSpace: 'nowrap' }}>Ficha do contacto</span>
+        <span style={{ fontWeight: 700, color: '#1F1F1F', fontSize: '14.5px', whiteSpace: 'nowrap' }}>Ficha do contacto</span>
         <button
           onClick={onFechar}
           title="Fechar a ficha"
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             width: '34px', height: '34px', flexShrink: 0,
-            background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px',
-            cursor: 'pointer', color: '#5B738B'
+            background: 'white', border: '1px solid #DADCE0', borderRadius: '8px',
+            cursor: 'pointer', color: '#444746'
           }}
-          onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#E7E9EB'; }}
+          onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#E8EAED'; }}
           onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'white'; }}
         >
           <X size={17} />
@@ -163,11 +163,11 @@ export default function FichaContacto({
 
       <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '18px 16px', wordBreak: 'break-word' }}>
         {aCarregar ? (
-          <div style={{ color: '#5B738B', fontSize: '13.5px' }}>A carregar...</div>
+          <div style={{ color: '#444746', fontSize: '13.5px' }}>A carregar...</div>
         ) : (
           <>
             {erro && (
-              <div style={{ padding: '10px', background: '#F6DEDE', color: '#BB0000', borderRadius: '2px', fontSize: '12.5px', marginBottom: '14px', lineHeight: 1.5 }}>
+              <div style={{ padding: '10px', background: '#F9DEDC', color: '#B3261E', borderRadius: '8px', fontSize: '12.5px', marginBottom: '14px', lineHeight: 1.5 }}>
                 {erro}
               </div>
             )}
@@ -176,30 +176,30 @@ export default function FichaContacto({
             {aEditar ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#5B738B', display: 'block', marginBottom: '4px' }}>Nome</label>
+                  <label style={{ fontSize: '12px', color: '#444746', display: 'block', marginBottom: '4px' }}>Nome</label>
                   <input value={form.nome} onChange={e => setForm({ ...form, nome: e.target.value })} style={campo} />
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#5B738B', display: 'block', marginBottom: '4px' }}>Email</label>
+                  <label style={{ fontSize: '12px', color: '#444746', display: 'block', marginBottom: '4px' }}>Email</label>
                   <input value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="nome@empresa.ao" style={campo} />
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#5B738B', display: 'block', marginBottom: '4px' }}>Empresa</label>
+                  <label style={{ fontSize: '12px', color: '#444746', display: 'block', marginBottom: '4px' }}>Empresa</label>
                   <input value={form.empresa} onChange={e => setForm({ ...form, empresa: e.target.value })} style={campo} />
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#5B738B', display: 'block', marginBottom: '4px' }}>Notas</label>
+                  <label style={{ fontSize: '12px', color: '#444746', display: 'block', marginBottom: '4px' }}>Notas</label>
                   <textarea value={form.notas} onChange={e => setForm({ ...form, notas: e.target.value })} rows={3}
                     placeholder="O que convém lembrar sobre este cliente"
                     style={{ ...campo, resize: 'vertical', fontFamily: 'inherit', lineHeight: 1.5 }} />
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button onClick={guardar} disabled={aGuardar}
-                    style={{ flex: 1, padding: '9px', background: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    style={{ flex: 1, padding: '9px', background: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                     {aGuardar ? <Loader2 size={14} className="spin" /> : <Check size={14} />} Guardar
                   </button>
                   <button onClick={() => { setAEditar(false); setErro(''); }}
-                    style={{ padding: '9px 14px', background: 'white', color: '#5B738B', border: '1px solid #D5D7DA', borderRadius: '2px', fontSize: '13px', cursor: 'pointer' }}>
+                    style={{ padding: '9px 14px', background: 'white', color: '#444746', border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '13px', cursor: 'pointer' }}>
                     Cancelar
                   </button>
                 </div>
@@ -208,42 +208,42 @@ export default function FichaContacto({
               <>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, color: '#1D2D3E', fontSize: '16px', wordBreak: 'break-word' }}>
+                    <div style={{ fontWeight: 700, color: '#1F1F1F', fontSize: '16px', wordBreak: 'break-word' }}>
                       {ficha?.cliente?.nome || ficha?.conversa?.contact_name || 'Sem nome'}
                     </div>
                     {!ficha?.cliente && (
-                      <div style={{ fontSize: '12px', color: '#8A4B0B', background: '#FCEFDD', padding: '3px 8px', borderRadius: '2px', display: 'inline-block', marginTop: '6px' }}>
+                      <div style={{ fontSize: '12px', color: '#8A4B0B', background: '#FCEFDD', padding: '3px 8px', borderRadius: '8px', display: 'inline-block', marginTop: '6px' }}>
                         Ainda não está no CRM
                       </div>
                     )}
                   </div>
                   <button onClick={() => setAEditar(true)} title="Editar os dados"
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B738B', display: 'flex', flexShrink: 0 }}>
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#444746', display: 'flex', flexShrink: 0 }}>
                     <Pencil size={15} />
                   </button>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '14px', fontSize: '13px', color: '#1D2D3E' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '14px', fontSize: '13px', color: '#1F1F1F' }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px' }}>
-                    <Phone size={14} color="#8996A3" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <Phone size={14} color="#747775" style={{ flexShrink: 0, marginTop: '2px' }} />
                     <span style={{ minWidth: 0, wordBreak: 'break-word' }}>{ficha?.conversa?.phone_number || '—'}</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', color: ficha?.cliente?.email ? '#1D2D3E' : '#8996A3' }}>
-                    <Mail size={14} color="#8996A3" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', color: ficha?.cliente?.email ? '#1F1F1F' : '#747775' }}>
+                    <Mail size={14} color="#747775" style={{ flexShrink: 0, marginTop: '2px' }} />
                     <span style={{ minWidth: 0, wordBreak: 'break-word' }}>{ficha?.cliente?.email || 'sem email'}</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', color: ficha?.cliente?.empresa ? '#1D2D3E' : '#8996A3' }}>
-                    <Building2 size={14} color="#8996A3" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', color: ficha?.cliente?.empresa ? '#1F1F1F' : '#747775' }}>
+                    <Building2 size={14} color="#747775" style={{ flexShrink: 0, marginTop: '2px' }} />
                     <span style={{ minWidth: 0, wordBreak: 'break-word' }}>{ficha?.cliente?.empresa || 'sem empresa'}</span>
                   </div>
                 </div>
 
                 {ficha?.cliente?.custom_fields?.notas && (
-                  <div style={{ marginTop: '14px', background: '#F5F6F7', borderRadius: '2px', padding: '10px 12px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: '#8996A3', marginBottom: '5px' }}>
+                  <div style={{ marginTop: '14px', background: '#F1F3F4', borderRadius: '8px', padding: '10px 12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: '#747775', marginBottom: '5px' }}>
                       <StickyNote size={12} /> NOTAS
                     </div>
-                    <div style={{ fontSize: '13px', color: '#1D2D3E', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
+                    <div style={{ fontSize: '13px', color: '#1F1F1F', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                       {ficha.cliente.custom_fields.notas}
                     </div>
                   </div>
@@ -260,22 +260,22 @@ export default function FichaContacto({
                   <button key={et.id} onClick={() => alternarEtiqueta(et.nome)}
                     title={ativa ? 'Clique para tirar a este contacto' : 'Clique para pôr neste contacto'}
                     style={{
-                      padding: '4px 11px', borderRadius: '2px', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
-                      background: ativa ? et.cor : 'white', color: ativa ? 'white' : '#5B738B',
-                      border: `1px solid ${ativa ? et.cor : '#D5D7DA'}`
+                      padding: '4px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
+                      background: ativa ? et.cor : 'white', color: ativa ? 'white' : '#444746',
+                      border: `1px solid ${ativa ? et.cor : '#DADCE0'}`
                     }}>
                     {et.nome}
                   </button>
                 );
               })}
               {postas.filter(t => !etiquetas.some(e => mesma(e.nome, t))).map(t => (
-                <span key={t} style={{ padding: '4px 11px', borderRadius: '2px', fontSize: '12px', fontWeight: 600, background: '#fef3c7', color: '#8A4B0B', border: '1px dashed #d6a93b' }}>
+                <span key={t} style={{ padding: '4px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, background: '#fef3c7', color: '#8A4B0B', border: '1px dashed #d6a93b' }}>
                   {t}
                 </span>
               ))}
               {!novaAberta && (
                 <button onClick={() => setNovaAberta(true)}
-                  style={{ padding: '4px 11px', borderRadius: '2px', fontSize: '12px', cursor: 'pointer', background: 'white', color: '#0E5A6B', border: '1px dashed #0E5A6B', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  style={{ padding: '4px 11px', borderRadius: '8px', fontSize: '12px', cursor: 'pointer', background: 'white', color: '#0B57D0', border: '1px dashed #0B57D0', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                   <Plus size={12} /> Nova
                 </button>
               )}
@@ -287,14 +287,14 @@ export default function FichaContacto({
                   onKeyDown={e => { if (e.key === 'Enter') criarEtiqueta(); if (e.key === 'Escape') { setNovaAberta(false); setNovaEtiqueta(''); } }}
                   placeholder="nome da etiqueta" style={{ ...campo, padding: '6px 9px', fontSize: '12.5px' }} />
                 <button onClick={criarEtiqueta} disabled={!novaEtiqueta.trim()}
-                  style={{ padding: '6px 11px', background: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ padding: '6px 11px', background: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}>
                   Criar
                 </button>
               </div>
             )}
 
             {etiquetas.length === 0 && !novaAberta && (
-              <div style={{ fontSize: '12px', color: '#8996A3', marginTop: '8px', lineHeight: 1.55 }}>
+              <div style={{ fontSize: '12px', color: '#747775', marginTop: '8px', lineHeight: 1.55 }}>
                 Ainda não há etiquetas. Crie uma aqui com o <b>+ Nova</b>, ou em Definições&nbsp;→&nbsp;Etiquetas.
               </div>
             )}
@@ -303,15 +303,15 @@ export default function FichaContacto({
             {ficha?.negocio && (
               <>
                 <div style={seccao}>NEGÓCIO</div>
-                <div style={{ border: '1px solid #D5D7DA', borderRadius: '2px', padding: '11px 12px' }}>
-                  <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#1D2D3E', marginBottom: '6px' }}>
+                <div style={{ border: '1px solid #DADCE0', borderRadius: '8px', padding: '11px 12px' }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#1F1F1F', marginBottom: '6px' }}>
                     {ficha.negocio.titulo || 'Negócio sem título'}
                   </div>
-                  <span style={{ fontSize: '11.5px', fontWeight: 700, padding: '3px 9px', borderRadius: '2px', color: 'white', background: CORES_FASE[ficha.negocio.fase] || '#8996A3' }}>
+                  <span style={{ fontSize: '11.5px', fontWeight: 700, padding: '3px 9px', borderRadius: '8px', color: 'white', background: CORES_FASE[ficha.negocio.fase] || '#747775' }}>
                     {ficha.negocio.fase}
                   </span>
                   <button onClick={() => irPara('crm', {})}
-                    style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', color: '#0E5A6B', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer', padding: '10px 0 0' }}>
+                    style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', color: '#0B57D0', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer', padding: '10px 0 0' }}>
                     Abrir no CRM <ExternalLink size={12} />
                   </button>
                 </div>
@@ -320,17 +320,17 @@ export default function FichaContacto({
 
             {/* ---------- Histórico ---------- */}
             <div style={seccao}>NESTA CONVERSA</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12.5px', color: '#5B738B' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12.5px', color: '#444746' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px' }}>
-                <MessageSquare size={13} color="#8996A3" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <MessageSquare size={13} color="#747775" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span style={{ minWidth: 0 }}>{ficha?.totalMensagens || 0} mensagens trocadas</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px' }}>
-                <Briefcase size={13} color="#8996A3" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <Briefcase size={13} color="#747775" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span style={{ minWidth: 0 }}>Cliente desde {dataCurta(ficha?.cliente?.criado_em || ficha?.conversa?.created_at)}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '9px' }}>
-                <Tag size={13} color="#8996A3" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <Tag size={13} color="#747775" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span style={{ minWidth: 0 }}>Escreveu pela última vez a {dataCurta(ficha?.conversa?.last_client_message_at)}</span>
               </div>
             </div>
@@ -339,7 +339,7 @@ export default function FichaContacto({
               onClick={onFechar}
               style={{
                 width: '100%', marginTop: '22px', padding: '9px', background: 'white',
-                border: '1px solid #D5D7DA', borderRadius: '2px', color: '#5B738B',
+                border: '1px solid #DADCE0', borderRadius: '8px', color: '#444746',
                 fontSize: '13px', fontWeight: 600, cursor: 'pointer'
               }}
             >

@@ -62,7 +62,7 @@ export default function SelectorCanais({ escolhidos, aoMudar }: {
 
     return (
         <div style={{ marginTop: '14px' }}>
-            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.04em', color: '#475569', marginBottom: '7px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.04em', color: '#444746', marginBottom: '7px' }}>
                 EM QUE NÚMEROS RESPONDE
             </div>
 
@@ -77,7 +77,7 @@ export default function SelectorCanais({ escolhidos, aoMudar }: {
                             style={{
                                 display: 'flex', alignItems: 'center', gap: '9px', width: '100%',
                                 padding: '9px 10px', borderRadius: '8px', cursor: 'pointer',
-                                border: `1px solid ${ligado ? '#9FC4CC' : '#E2E8F0'}`,
+                                border: `1px solid ${ligado ? '#9FC4CC' : '#E3E3E3'}`,
                                 background: ligado ? '#F4FAFB' : '#fff',
                                 fontFamily: 'inherit', textAlign: 'left',
                             }}
@@ -85,14 +85,14 @@ export default function SelectorCanais({ escolhidos, aoMudar }: {
                             <span style={{
                                 width: '18px', height: '18px', borderRadius: '5px', flexShrink: 0,
                                 display: 'grid', placeItems: 'center',
-                                border: `1px solid ${ligado ? '#0E5A6B' : '#CBD5E1'}`,
-                                background: ligado ? '#0E5A6B' : '#fff',
+                                border: `1px solid ${ligado ? '#0B57D0' : '#DADCE0'}`,
+                                background: ligado ? '#0B57D0' : '#fff',
                             }}>
                                 {ligado && <Check size={12} color="#fff" />}
                             </span>
 
                             <span style={{ flex: 1, minWidth: 0 }}>
-                                <span style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1D2D3E' }}>
+                                <span style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1F1F1F' }}>
                                     {c.nome}
                                 </span>
                                 <span style={{ display: 'block', fontSize: '11px', color: '#8696A0' }}>

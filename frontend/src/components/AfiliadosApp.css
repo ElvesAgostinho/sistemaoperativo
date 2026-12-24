@@ -5,20 +5,20 @@
    ============================================================ */
 
 .affiliates-modern {
-  --af-accent: #0E5A6B;
-  --af-accent-hover: #0A4451;
-  --af-accent-soft: #E1EEF0;
-  --af-ink: #1D2D3E;
-  --af-ink-muted: #5B738B;
-  --af-ink-faint: #8996A3;
-  --af-canvas: #F5F6F7;
+  --af-accent: #0B57D0;
+  --af-accent-hover: #0842A0;
+  --af-accent-soft: #D3E3FD;
+  --af-ink: #1F1F1F;
+  --af-ink-muted: #444746;
+  --af-ink-faint: #747775;
+  --af-canvas: #F1F3F4;
   --af-surface: #FFFFFF;
-  --af-border: #D5D7DA;
-  --af-border-soft: #E7E9EB;
-  --af-good-bg: #DCEEE2; --af-good-fg: #107E3E;
+  --af-border: #DADCE0;
+  --af-border-soft: #E8EAED;
+  --af-good-bg: #E6F4EA; --af-good-fg: #146C2E;
   --af-warn-bg: #FCEFDD; --af-warn-fg: #8A4B0B;
-  --af-bad-bg: #F6DEDE; --af-bad-fg: #BB0000;
-  --af-info-bg: #E1EEF0; --af-info-fg: #0E5A6B;
+  --af-bad-bg: #F9DEDC; --af-bad-fg: #B3261E;
+  --af-info-bg: #D3E3FD; --af-info-fg: #0B57D0;
   --af-shadow-card: none;
   --af-font-display: 'Roboto', 'Segoe UI', system-ui, sans-serif;
   --af-font-body: 'Roboto', 'Segoe UI', system-ui, sans-serif;
@@ -91,14 +91,14 @@
 .af-kpi-card {
   background: var(--af-surface);
   border: 1px solid var(--af-border);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 20px 22px;
   box-shadow: var(--af-shadow-card);
 }
 .af-kpi-icon {
   width: 34px;
   height: 34px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--af-accent-soft);
   color: var(--af-accent);
   display: flex;
@@ -129,7 +129,7 @@
 .af-panel {
   background: var(--af-surface);
   border: 1px solid var(--af-border);
-  border-radius: 2px;
+  border-radius: 8px;
   box-shadow: var(--af-shadow-card);
   padding: 22px;
 }
@@ -155,7 +155,7 @@
   font-family: var(--af-font-body);
   font-size: 13.5px;
   padding: 9px 12px;
-  border-radius: 2px;
+  border-radius: 8px;
   border: 1px solid var(--af-border);
   background: var(--af-canvas);
   color: var(--af-ink);
@@ -172,7 +172,7 @@
   padding: 12px 14px;
   background: var(--af-canvas);
   border: 1px solid var(--af-border-soft);
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 12.5px;
   color: var(--af-ink-muted);
   line-height: 1.6;
@@ -181,7 +181,7 @@
   background: var(--af-surface);
   border: 1px solid var(--af-border);
   padding: 1px 6px;
-  border-radius: 2px;
+  border-radius: 8px;
   font-family: var(--af-font-mono);
   font-size: 12px;
 }
@@ -192,7 +192,7 @@
   font-weight: 600;
   font-size: 13px;
   padding: 10px 16px;
-  border-radius: 2px;
+  border-radius: 8px;
   border: 1px solid var(--af-border);
   background: var(--af-surface);
   color: var(--af-ink);
@@ -208,13 +208,13 @@
 .af-btn-primary:hover { background: var(--af-accent-hover); border-color: var(--af-accent-hover); }
 .af-btn-danger-soft { background: var(--af-bad-bg); border-color: var(--af-bad-bg); color: var(--af-bad-fg); }
 .af-btn-danger-soft:hover { border-color: var(--af-bad-fg); }
-.af-btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 2px; }
+.af-btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
 
 /* ---------- Tabelas ---------- */
 .af-table-card {
   background: var(--af-surface);
   border: 1px solid var(--af-border);
-  border-radius: 2px;
+  border-radius: 8px;
   box-shadow: var(--af-shadow-card);
   overflow: hidden;
 }
@@ -245,7 +245,7 @@
   padding: 4px 9px;
   background: var(--af-canvas);
   border: 1px dashed var(--af-border);
-  border-radius: 2px;
+  border-radius: 8px;
   font-family: var(--af-font-mono);
   font-weight: 600;
   font-size: 12.5px;
@@ -254,7 +254,7 @@
 .af-badge {
   display: inline-block;
   padding: 4px 10px;
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 11px;
   font-weight: 700;
 }
@@ -272,13 +272,13 @@
   padding: 16px 18px;
   background: var(--af-canvas);
   border: 1px solid var(--af-border-soft);
-  border-radius: 2px;
+  border-radius: 8px;
 }
 .af-material-tag {
   padding: 2px 9px;
   background: var(--af-accent-soft);
   color: var(--af-accent);
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;

@@ -6,22 +6,22 @@
    ============================================================ */
 
 .hr-modern {
-  --odoo-text-dark: #1D2D3E;
-  --odoo-text-muted: #5B738B;
-  --odoo-border: #D5D7DA;
+  --odoo-text-dark: #1F1F1F;
+  --odoo-text-muted: #444746;
+  --odoo-border: #DADCE0;
   --odoo-sheet-bg: #FFFFFF;
-  --odoo-bg-gray: #F5F6F7;
+  --odoo-bg-gray: #F1F3F4;
 
-  --hr-accent: #0E5A6B;
-  --hr-accent-hover: #0A4451;
-  --hr-accent-soft: #E1EEF0;
-  --hr-ink: #1D2D3E;
-  --hr-ink-muted: #5B738B;
-  --hr-ink-faint: #8996A3;
-  --hr-canvas: #F5F6F7;
+  --hr-accent: #0B57D0;
+  --hr-accent-hover: #0842A0;
+  --hr-accent-soft: #D3E3FD;
+  --hr-ink: #1F1F1F;
+  --hr-ink-muted: #444746;
+  --hr-ink-faint: #747775;
+  --hr-canvas: #F1F3F4;
   --hr-surface: #FFFFFF;
-  --hr-border: #D5D7DA;
-  --hr-border-soft: #E7E9EB;
+  --hr-border: #DADCE0;
+  --hr-border-soft: #E8EAED;
   --hr-shadow-card: none;
   --hr-shadow-pop: 0 2px 10px rgba(29,45,62,0.18);
   --hr-font-display: 'Roboto', 'Segoe UI', system-ui, sans-serif;
@@ -88,7 +88,7 @@
 
 /* ---------- Botões, inputs e ficha (partilhados via .odoo-*) ---------- */
 .hr-modern .odoo-btn {
-  border-radius: 2px;
+  border-radius: 8px;
   font-family: var(--hr-font-body);
   font-weight: 600;
   padding: 8px 14px;
@@ -125,7 +125,7 @@
 .hr-modern .odoo-input,
 .hr-modern .odoo-textarea {
   border: 1px solid var(--hr-border);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--hr-surface);
   padding: 8px 10px;
   font-size: 13.5px;
@@ -149,7 +149,7 @@
 
 /* ---------- Modais ---------- */
 .hr-modern .hr-modal-card {
-  border-radius: 2px !important;
+  border-radius: 8px !important;
   box-shadow: var(--hr-shadow-pop) !important;
   max-height: 90vh !important;
   overflow-y: auto !important;
@@ -161,7 +161,7 @@
 
 /* ---------- Cartões (colaboradores/departamentos) ---------- */
 .hr-modern .hr-emp-card {
-  border-radius: 2px !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
   border: 1px solid var(--hr-border);
   transition: border-color 0.15s;
@@ -170,7 +170,7 @@
   border-color: var(--hr-accent);
 }
 .hr-modern .hr-emp-actions button {
-  border-radius: 2px !important;
+  border-radius: 8px !important;
   font-weight: 600;
   transition: all 0.15s;
 }
@@ -222,11 +222,11 @@
 .rec-kpi-card {
   background: var(--hr-surface);
   border: 1px solid var(--hr-border);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 16px 18px;
 }
 .rec-kpi-icon {
-  width: 28px; height: 28px; border-radius: 2px;
+  width: 28px; height: 28px; border-radius: 8px;
   background: var(--hr-accent-soft); color: var(--hr-accent);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 10px;
@@ -237,7 +237,7 @@
 .rec-vaga-card {
   background: var(--hr-surface);
   border: 1px solid var(--hr-border);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 14px 16px;
   margin-bottom: 12px;
 }
@@ -246,15 +246,15 @@
 .rec-vaga-meta { font-size: 12px; color: var(--hr-ink-muted); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
 .rec-vaga-badge {
   font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
-  padding: 3px 9px; border-radius: 2px; white-space: nowrap;
+  padding: 3px 9px; border-radius: 8px; white-space: nowrap;
 }
-.rec-vaga-badge.aberta { background: #E1EEF0; color: #0E5A6B; }
+.rec-vaga-badge.aberta { background: #D3E3FD; color: #0B57D0; }
 .rec-vaga-badge.pausada { background: #FCEFDD; color: #8A4B0B; }
-.rec-vaga-badge.fechada { background: #EAEBEC; color: #5B738B; }
+.rec-vaga-badge.fechada { background: #EAEBEC; color: #444746; }
 .rec-vaga-count { font-size: 12px; color: var(--hr-accent); font-weight: 700; margin-top: 8px; }
 .rec-vaga-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .rec-vaga-actions button {
-  font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 2px;
+  font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px;
   border: 1px solid var(--hr-border); background: var(--hr-surface); color: var(--hr-ink-muted); cursor: pointer;
   display: flex; align-items: center; gap: 4px;
 }
@@ -264,31 +264,31 @@
 .rec-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
 .rec-toolbar select, .rec-toolbar input[type="text"] {
   font-family: var(--hr-font-body); font-size: 12.5px; padding: 7px 10px;
-  border: 1px solid var(--hr-border); border-radius: 2px; background: var(--hr-surface); color: var(--hr-ink);
+  border: 1px solid var(--hr-border); border-radius: 8px; background: var(--hr-surface); color: var(--hr-ink);
 }
 
 .rec-kanban { display: grid; grid-template-columns: repeat(6, minmax(190px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 8px; }
-.rec-kanban-col { background: var(--hr-canvas); border: 1px solid var(--hr-border-soft); border-radius: 2px; padding: 10px; min-height: 120px; }
+.rec-kanban-col { background: var(--hr-canvas); border: 1px solid var(--hr-border-soft); border-radius: 8px; padding: 10px; min-height: 120px; }
 .rec-kanban-col-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 10px; }
 .rec-kanban-col-title { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--hr-ink); }
 .rec-kanban-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.rec-kanban-count { font-size: 11px; font-weight: 700; color: var(--hr-ink-muted); background: var(--hr-surface); border: 1px solid var(--hr-border); border-radius: 2px; padding: 1px 7px; }
+.rec-kanban-count { font-size: 11px; font-weight: 700; color: var(--hr-ink-muted); background: var(--hr-surface); border: 1px solid var(--hr-border); border-radius: 8px; padding: 1px 7px; }
 
 .rec-card {
-  background: var(--hr-surface); border: 1px solid var(--hr-border); border-radius: 2px;
+  background: var(--hr-surface); border: 1px solid var(--hr-border); border-radius: 8px;
   padding: 12px; margin-bottom: 10px; cursor: pointer; transition: border-color 0.15s;
 }
 .rec-card:hover { border-color: var(--hr-accent); }
 .rec-card-name { font-weight: 700; font-size: 13px; color: var(--hr-ink); }
 .rec-card-vaga { font-size: 11px; color: var(--hr-ink-muted); margin-top: 2px; }
-.rec-card-score { font-size: 11.5px; font-weight: 700; margin-top: 8px; display: inline-block; padding: 2px 8px; border-radius: 2px; }
+.rec-card-score { font-size: 11.5px; font-weight: 700; margin-top: 8px; display: inline-block; padding: 2px 8px; border-radius: 8px; }
 .rec-card-actions { display: flex; gap: 6px; margin-top: 10px; }
 .rec-card-actions button {
-  flex: 1; font-size: 11px; font-weight: 700; padding: 6px 4px; border-radius: 2px; border: none; cursor: pointer;
+  flex: 1; font-size: 11px; font-weight: 700; padding: 6px 4px; border-radius: 8px; border: none; cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 3px;
 }
-.rec-btn-good { background: #DCEEE2; color: #107E3E; }
-.rec-btn-bad { background: #F6DEDE; color: #BB0000; }
+.rec-btn-good { background: #E6F4EA; color: #146C2E; }
+.rec-btn-bad { background: #F9DEDC; color: #B3261E; }
 .rec-btn-accent { background: var(--hr-accent-soft); color: var(--hr-accent); }
 
 .rec-detail-overlay {

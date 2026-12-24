@@ -160,10 +160,10 @@ export default function EmailApp() {
     const unreadCount = emails.filter(e => e.direcao === 'inbox' && !e.lido).length;
 
     return (
-        <div style={{ height: '100%', display: 'flex', backgroundColor: '#F5F6F7', overflow: 'hidden' }}>
+        <div style={{ height: '100%', display: 'flex', backgroundColor: '#F1F3F4', overflow: 'hidden' }}>
             {/* Sidebar */}
-            <div style={{ width: '250px', backgroundColor: 'white', borderRight: '1px solid #D5D7DA', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ padding: '20px 16px', borderBottom: '1px solid #D5D7DA', display: 'flex', alignItems: 'center', gap: '10px', background: 'linear-gradient(135deg, #0E5A6B 0%, #0E5A6B 100%)' }}>
+            <div style={{ width: '250px', backgroundColor: 'white', borderRight: '1px solid #DADCE0', display: 'flex', flexDirection: 'column' }}>
+                <div style={{ padding: '20px 16px', borderBottom: '1px solid #DADCE0', display: 'flex', alignItems: 'center', gap: '10px', background: 'linear-gradient(135deg, #0B57D0 0%, #0B57D0 100%)' }}>
                     <Mail size={22} color="white" />
                     <span style={{ fontWeight: '700', fontSize: '16px', color: 'white' }}>Email</span>
                 </div>
@@ -171,7 +171,7 @@ export default function EmailApp() {
                 <div style={{ padding: '16px 12px' }}>
                     <button 
                         onClick={() => { setView('compose'); setStatus('idle'); }}
-                        style={{ width: '100%', padding: '10px', borderRadius: '2px', backgroundColor: '#0E5A6B', color: 'white', border: 'none', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer' }}
+                        style={{ width: '100%', padding: '10px', borderRadius: '8px', backgroundColor: '#0B57D0', color: 'white', border: 'none', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer' }}
                     >
                         <Send size={16} /> Compor
                     </button>
@@ -180,20 +180,20 @@ export default function EmailApp() {
                 <div style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div 
                         onClick={() => setView('inbox')}
-                        style={{ padding: '10px 12px', borderRadius: '2px', backgroundColor: view === 'inbox' ? '#E1EEF0' : 'transparent', color: view === 'inbox' ? '#0E5A6B' : '#5B738B', fontWeight: view === 'inbox' ? '600' : '500', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
+                        style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: view === 'inbox' ? '#D3E3FD' : 'transparent', color: view === 'inbox' ? '#0B57D0' : '#444746', fontWeight: view === 'inbox' ? '600' : '500', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
                     >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Inbox size={16} /> Caixa de Entrada</div>
-                        {unreadCount > 0 && <span style={{ background: '#0E5A6B', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '2px' }}>{unreadCount}</span>}
+                        {unreadCount > 0 && <span style={{ background: '#0B57D0', color: 'white', fontSize: '11px', padding: '2px 6px', borderRadius: '8px' }}>{unreadCount}</span>}
                     </div>
                     <div 
                         onClick={() => setView('sent')}
-                        style={{ padding: '10px 12px', borderRadius: '2px', backgroundColor: view === 'sent' ? '#E1EEF0' : 'transparent', color: view === 'sent' ? '#0E5A6B' : '#5B738B', fontWeight: view === 'sent' ? '600' : '500', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+                        style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: view === 'sent' ? '#D3E3FD' : 'transparent', color: view === 'sent' ? '#0B57D0' : '#444746', fontWeight: view === 'sent' ? '600' : '500', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
                     >
                         <Send size={16} /> Enviados
                     </div>
                     <div
                         onClick={() => setView('campanhas')}
-                        style={{ padding: '10px 12px', borderRadius: '2px', backgroundColor: view === 'campanhas' ? '#E1EEF0' : 'transparent', color: view === 'campanhas' ? '#0E5A6B' : '#5B738B', fontWeight: view === 'campanhas' ? '600' : '500', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+                        style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: view === 'campanhas' ? '#D3E3FD' : 'transparent', color: view === 'campanhas' ? '#0B57D0' : '#444746', fontWeight: view === 'campanhas' ? '600' : '500', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
                     >
                         <Megaphone size={16} /> Campanhas
                     </div>
@@ -204,34 +204,34 @@ export default function EmailApp() {
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
                 {(view === 'inbox' || view === 'sent') && (
                     <>
-                        <div style={{ padding: '16px 24px', borderBottom: '1px solid #D5D7DA', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'white' }}>
-                            <h2 style={{ margin: 0, fontSize: '18px', color: '#1D2D3E' }}>{view === 'inbox' ? 'Caixa de Entrada' : 'Enviados'}</h2>
-                            <button onClick={handleSync} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#5B738B' }}>
+                        <div style={{ padding: '16px 24px', borderBottom: '1px solid #DADCE0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'white' }}>
+                            <h2 style={{ margin: 0, fontSize: '18px', color: '#1F1F1F' }}>{view === 'inbox' ? 'Caixa de Entrada' : 'Enviados'}</h2>
+                            <button onClick={handleSync} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#444746' }}>
                                 <RefreshCw size={18} className={loadingEmails ? 'spin' : ''} />
                             </button>
                         </div>
                         <div style={{ flex: 1, overflow: 'auto', padding: '16px 24px' }}>
                             {loadingEmails && filteredEmails.length === 0 ? (
-                                <div style={{ textAlign: 'center', color: '#5B738B', padding: '40px' }}><Loader size={24} className="spin" /></div>
+                                <div style={{ textAlign: 'center', color: '#444746', padding: '40px' }}><Loader size={24} className="spin" /></div>
                             ) : filteredEmails.length === 0 ? (
-                                <div style={{ textAlign: 'center', color: '#5B738B', padding: '40px' }}>Nenhum email encontrado.</div>
+                                <div style={{ textAlign: 'center', color: '#444746', padding: '40px' }}>Nenhum email encontrado.</div>
                             ) : (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                     {filteredEmails.map(e => (
                                         <div 
                                             key={e.id}
                                             onClick={() => { setActiveEmail(e); setView('read'); markAsRead(e); }}
-                                            style={{ backgroundColor: 'white', border: '1px solid #D5D7DA', borderRadius: '2px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer', borderLeft: !e.lido && view === 'inbox' ? '3px solid #0E5A6B' : '1px solid #D5D7DA', opacity: e.lido ? 0.7 : 1 }}
+                                            style={{ backgroundColor: 'white', border: '1px solid #DADCE0', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer', borderLeft: !e.lido && view === 'inbox' ? '3px solid #0B57D0' : '1px solid #DADCE0', opacity: e.lido ? 0.7 : 1 }}
                                         >
-                                            <div style={{ color: e.lido ? '#8996A3' : '#0E5A6B' }}>
+                                            <div style={{ color: e.lido ? '#747775' : '#0B57D0' }}>
                                                 {e.lido ? <MailOpen size={18} /> : <MailIcon size={18} />}
                                             </div>
                                             <div style={{ flex: 1, minWidth: 0 }}>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                                                    <span style={{ fontWeight: e.lido ? '500' : '700', color: '#1D2D3E', fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{view === 'inbox' ? e.de : e.para}</span>
-                                                    <span style={{ fontSize: '12px', color: '#5B738B', flexShrink: 0 }}>{new Date(e.data_envio).toLocaleString('pt-PT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                                                    <span style={{ fontWeight: e.lido ? '500' : '700', color: '#1F1F1F', fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{view === 'inbox' ? e.de : e.para}</span>
+                                                    <span style={{ fontSize: '12px', color: '#444746', flexShrink: 0 }}>{new Date(e.data_envio).toLocaleString('pt-PT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                                                 </div>
-                                                <div style={{ fontWeight: e.lido ? '400' : '600', color: '#1D2D3E', fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.assunto}</div>
+                                                <div style={{ fontWeight: e.lido ? '400' : '600', color: '#1F1F1F', fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.assunto}</div>
                                             </div>
                                         </div>
                                     ))}
@@ -243,24 +243,24 @@ export default function EmailApp() {
 
                 {view === 'read' && activeEmail && (
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: 'white' }}>
-                        <div style={{ padding: '16px 24px', borderBottom: '1px solid #D5D7DA', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <button onClick={() => setView(activeEmail.direcao)} style={{ background: 'transparent', border: '1px solid #D5D7DA', padding: '6px 12px', borderRadius: '2px', cursor: 'pointer', color: '#5B738B', fontSize: '13px' }}>Voltar</button>
-                            <button onClick={() => deleteEmail(activeEmail.id)} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#BB0000' }}><Trash2 size={18} /></button>
+                        <div style={{ padding: '16px 24px', borderBottom: '1px solid #DADCE0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <button onClick={() => setView(activeEmail.direcao)} style={{ background: 'transparent', border: '1px solid #DADCE0', padding: '6px 12px', borderRadius: '8px', cursor: 'pointer', color: '#444746', fontSize: '13px' }}>Voltar</button>
+                            <button onClick={() => deleteEmail(activeEmail.id)} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#B3261E' }}><Trash2 size={18} /></button>
                         </div>
-                        <div style={{ padding: '24px', borderBottom: '1px solid #D5D7DA' }}>
-                            <h2 style={{ margin: '0 0 16px 0', fontSize: '20px', color: '#1D2D3E' }}>{activeEmail.assunto}</h2>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#5B738B' }}>
+                        <div style={{ padding: '24px', borderBottom: '1px solid #DADCE0' }}>
+                            <h2 style={{ margin: '0 0 16px 0', fontSize: '20px', color: '#1F1F1F' }}>{activeEmail.assunto}</h2>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#444746' }}>
                                 <div><strong>De:</strong> {activeEmail.de}</div>
                                 <div>{new Date(activeEmail.data_envio).toLocaleString('pt-PT')}</div>
                             </div>
-                            <div style={{ fontSize: '13px', color: '#5B738B', marginTop: '4px' }}><strong>Para:</strong> {activeEmail.para}</div>
+                            <div style={{ fontSize: '13px', color: '#444746', marginTop: '4px' }}><strong>Para:</strong> {activeEmail.para}</div>
                             {activeEmail.message_id && <DocumentosDoEmail messageId={activeEmail.message_id} />}
                         </div>
                         <div style={{ flex: 1, padding: '24px', overflow: 'auto' }}>
                             {activeEmail.corpo_html ? (
                                 <div dangerouslySetInnerHTML={{ __html: activeEmail.corpo_html }} />
                             ) : (
-                                <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '14px', color: '#1D2D3E' }}>{activeEmail.corpo_texto}</pre>
+                                <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '14px', color: '#1F1F1F' }}>{activeEmail.corpo_texto}</pre>
                             )}
                         </div>
                     </div>
@@ -270,42 +270,42 @@ export default function EmailApp() {
 
                 {view === 'compose' && (
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '32px' }}>
-                        <div style={{ backgroundColor: 'white', borderRadius: '2px', border: '1px solid #D5D7DA', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                            <div style={{ padding: '16px 24px', borderBottom: '1px solid #E7E9EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <h2 style={{ margin: 0, fontSize: '18px', color: '#1D2D3E', fontWeight: '700' }}>Nova Mensagem</h2>
-                                <button onClick={handleSend} disabled={status === 'sending'} style={{ padding: '8px 20px', background: status === 'sending' ? '#93c5fd' : '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', cursor: status === 'sending' ? 'not-allowed' : 'pointer', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div style={{ backgroundColor: 'white', borderRadius: '8px', border: '1px solid #DADCE0', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                            <div style={{ padding: '16px 24px', borderBottom: '1px solid #E8EAED', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <h2 style={{ margin: 0, fontSize: '18px', color: '#1F1F1F', fontWeight: '700' }}>Nova Mensagem</h2>
+                                <button onClick={handleSend} disabled={status === 'sending'} style={{ padding: '8px 20px', background: status === 'sending' ? '#93c5fd' : '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: status === 'sending' ? 'not-allowed' : 'pointer', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                     {status === 'sending' ? <Loader size={16} className="spin" /> : <Send size={16} />} Enviar
                                 </button>
                             </div>
                             
-                            {status === 'success' && <div style={{ margin: '12px 24px', padding: '12px', backgroundColor: '#DCEEE2', color: '#107E3E', borderRadius: '2px', fontSize: '14px' }}>Email enviado com sucesso!</div>}
-                            {status === 'error' && <div style={{ margin: '12px 24px', padding: '12px', backgroundColor: '#F6DEDE', color: '#BB0000', borderRadius: '2px', fontSize: '14px', display: 'flex', gap: '8px' }}><AlertCircle size={18}/> {errorMsg}</div>}
+                            {status === 'success' && <div style={{ margin: '12px 24px', padding: '12px', backgroundColor: '#E6F4EA', color: '#146C2E', borderRadius: '8px', fontSize: '14px' }}>Email enviado com sucesso!</div>}
+                            {status === 'error' && <div style={{ margin: '12px 24px', padding: '12px', backgroundColor: '#F9DEDC', color: '#B3261E', borderRadius: '8px', fontSize: '14px', display: 'flex', gap: '8px' }}><AlertCircle size={18}/> {errorMsg}</div>}
 
                             <div style={{ padding: '0 24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E7E9EB', padding: '14px 0' }}>
-                                    <div style={{ width: '80px', color: '#8996A3', display: 'flex', alignItems: 'center', gap: '8px' }}><User size={16} /><span style={{fontSize:'14px', fontWeight:'600'}}>Para</span></div>
+                                <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E8EAED', padding: '14px 0' }}>
+                                    <div style={{ width: '80px', color: '#747775', display: 'flex', alignItems: 'center', gap: '8px' }}><User size={16} /><span style={{fontSize:'14px', fontWeight:'600'}}>Para</span></div>
                                     <input type="text" value={para} onChange={e => setPara(e.target.value)} placeholder="email@exemplo.com" style={{ flex: 1, border: 'none', outline: 'none', fontSize: '15px' }} />
                                     {!mostrarCopias && (
                                         <button onClick={() => setMostrarCopias(true)} title="Enviar cópia a mais alguém"
-                                            style={{ background: 'none', border: 'none', color: '#0E5A6B', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+                                            style={{ background: 'none', border: 'none', color: '#0B57D0', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
                                             Cc / Bcc
                                         </button>
                                     )}
                                 </div>
                                 {mostrarCopias && (
                                     <>
-                                        <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E7E9EB', padding: '14px 0' }}>
-                                            <div style={{ width: '80px', color: '#8996A3', fontSize: '14px', fontWeight: 600 }}>Cc</div>
+                                        <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E8EAED', padding: '14px 0' }}>
+                                            <div style={{ width: '80px', color: '#747775', fontSize: '14px', fontWeight: 600 }}>Cc</div>
                                             <input type="text" value={cc} onChange={e => setCc(e.target.value)} placeholder="quem também deve ver, separado por vírgulas" style={{ flex: 1, border: 'none', outline: 'none', fontSize: '15px' }} />
                                         </div>
-                                        <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E7E9EB', padding: '14px 0' }}>
-                                            <div style={{ width: '80px', color: '#8996A3', fontSize: '14px', fontWeight: 600 }}>Bcc</div>
+                                        <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E8EAED', padding: '14px 0' }}>
+                                            <div style={{ width: '80px', color: '#747775', fontSize: '14px', fontWeight: 600 }}>Bcc</div>
                                             <input type="text" value={bcc} onChange={e => setBcc(e.target.value)} placeholder="cópia escondida: os outros não veem estes" style={{ flex: 1, border: 'none', outline: 'none', fontSize: '15px' }} />
                                         </div>
                                     </>
                                 )}
-                                <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E7E9EB', padding: '14px 0' }}>
-                                    <div style={{ width: '80px', color: '#8996A3', display: 'flex', alignItems: 'center', gap: '8px' }}><Type size={16} /><span style={{fontSize:'14px', fontWeight:'600'}}>Assunto</span></div>
+                                <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid #E8EAED', padding: '14px 0' }}>
+                                    <div style={{ width: '80px', color: '#747775', display: 'flex', alignItems: 'center', gap: '8px' }}><Type size={16} /><span style={{fontSize:'14px', fontWeight:'600'}}>Assunto</span></div>
                                     <input type="text" value={assunto} onChange={e => setAssunto(e.target.value)} placeholder="Assunto do email" style={{ flex: 1, border: 'none', outline: 'none', fontSize: '15px' }} />
                                 </div>
                                 <div style={{ flex: 1, padding: '16px 0', display: 'flex', minHeight: '180px' }}>
@@ -345,14 +345,14 @@ function DocumentosDoEmail({ messageId }: { messageId: string }) {
     }, [messageId]);
     if (!docs || docs.length === 0) return null;
     return (
-        <div style={{ marginTop: '12px', padding: '10px 12px', background: '#F5F6F7', border: '1px solid #D5D7DA', borderRadius: '2px' }}>
-            <div style={{ fontSize: '12px', fontWeight: 700, color: '#1D2D3E', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}><FolderOpen size={14} /> Anexos arquivados em Documentos</div>
+        <div style={{ marginTop: '12px', padding: '10px 12px', background: '#F1F3F4', border: '1px solid #DADCE0', borderRadius: '8px' }}>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: '#1F1F1F', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}><FolderOpen size={14} /> Anexos arquivados em Documentos</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {docs.map(d => (
                     <button key={d.id} onClick={() => irPara('documentos', { doc: d.id })} title={d.resumo || d.titulo}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 10px', borderRadius: '2px', border: '1px solid #D5D7DA', background: 'white', cursor: 'pointer', fontSize: '12px', color: '#1D2D3E' }}>
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 10px', borderRadius: '8px', border: '1px solid #DADCE0', background: 'white', cursor: 'pointer', fontSize: '12px', color: '#1F1F1F' }}>
                         <FileText size={13} />{d.codigo && <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>{d.codigo}</span>}<span>{d.titulo}</span>
-                        {d.estado === 'a_processar' && <span style={{ color: '#5B738B' }}>· a ser lido</span>}{d.estado === 'por_rever' && <span style={{ color: '#DF6E0C' }}>· por rever</span>}
+                        {d.estado === 'a_processar' && <span style={{ color: '#444746' }}>· a ser lido</span>}{d.estado === 'por_rever' && <span style={{ color: '#E37400' }}>· por rever</span>}
                     </button>
                 ))}
             </div>

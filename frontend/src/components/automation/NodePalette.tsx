@@ -52,7 +52,7 @@ const PALETTE_GROUPS: PaletteGroup[] = [
     title: 'MENSAGENS',
     items: [
       actionItem('Responder WhatsApp', <Send size={14} />, 'REPLY_MESSAGE'),
-      actionItem('Enviar template', <LayoutTemplate size={14} />, 'SEND_TEMPLATE', '#0E5A6B'),
+      actionItem('Enviar template', <LayoutTemplate size={14} />, 'SEND_TEMPLATE', '#0B57D0'),
       actionItem('Aguardar resposta', <MessageCircleQuestion size={14} />, 'WAIT_REPLY', '#0891b2'),
       actionItem('Voltar ao menu', <CornerUpLeft size={14} />, 'GOTO_MENU', '#0891b2'),
       actionItem('Responder com IA', <Bot size={14} />, 'AI_REPLY', '#059669'),
@@ -96,7 +96,7 @@ const PALETTE_GROUPS: PaletteGroup[] = [
         key: 'end',
         label: 'Fim do Fluxo',
         icon: <CheckCircle size={14} />,
-        color: '#64748b',
+        color: '#5f6368',
         node: { type: 'end', data: {} }
       }
     ]
@@ -116,7 +116,7 @@ export default function NodePalette({ onAddNode }: NodePaletteProps) {
     }}>
       {PALETTE_GROUPS.map(group => (
         <div key={group.title}>
-          <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#94a3b8', letterSpacing: '0.5px', margin: '10px 4px 2px' }}>
+          <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#80868b', letterSpacing: '0.5px', margin: '10px 4px 2px' }}>
             {group.title}
           </div>
           {group.items.map(item => (
@@ -134,10 +134,10 @@ export default function NodePalette({ onAddNode }: NodePaletteProps) {
                 fontSize: '12px', color: '#1a1a1a', textAlign: 'left',
                 border: '1px solid transparent'
               }}
-              onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
+              onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#f1f3f4'; e.currentTarget.style.borderColor = '#e3e3e3'; }}
               onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}
             >
-              <GripVertical size={12} color="#cbd5e1" />
+              <GripVertical size={12} color="#dadce0" />
               <span style={{ color: item.color, display: 'flex' }}>{item.icon}</span>
               {item.label}
             </div>

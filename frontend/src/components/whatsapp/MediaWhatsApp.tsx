@@ -63,7 +63,7 @@ export function VoiceNotePlayer({ src, outbound }: { src: string; outbound: bool
     };
 
     const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0;
-    const accent = outbound ? '#0E5A6B' : '#25D366';
+    const accent = outbound ? '#0B57D0' : '#25D366';
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px', minWidth: '220px' }}>
@@ -89,11 +89,11 @@ export function VoiceNotePlayer({ src, outbound }: { src: string; outbound: bool
                 {playing ? <Pause size={16} fill="white" /> : <Play size={16} fill="white" style={{ marginLeft: '2px' }} />}
             </button>
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <div style={{ position: 'relative', height: '3px', borderRadius: '2px', backgroundColor: 'rgba(11,20,26,0.15)' }}>
-                    <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${progress * 100}%`, borderRadius: '2px', backgroundColor: accent }} />
+                <div style={{ position: 'relative', height: '3px', borderRadius: '8px', backgroundColor: 'rgba(11,20,26,0.15)' }}>
+                    <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${progress * 100}%`, borderRadius: '8px', backgroundColor: accent }} />
                     <div style={{ position: 'absolute', top: '-3.5px', left: `calc(${progress * 100}% - 4px)`, width: '9px', height: '9px', borderRadius: '50%', backgroundColor: accent }} />
                 </div>
-                <span style={{ fontSize: '11px', color: '#5B738B' }}>{formatTime(playing || currentTime > 0 ? currentTime : duration)}</span>
+                <span style={{ fontSize: '11px', color: '#444746' }}>{formatTime(playing || currentTime > 0 ? currentTime : duration)}</span>
             </div>
         </div>
     );

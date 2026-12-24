@@ -5,7 +5,7 @@ import type { Doc } from './comum';
 
 export function BadgeTarefa({ estado }: { estado: string }) {
     const c = COR_TAREFA[estado] || COR_TAREFA.pendente;
-    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 7px', borderRadius: '2px', whiteSpace: 'nowrap' }}>{ROTULO_TAREFA[estado] || estado}</span>;
+    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 7px', borderRadius: '8px', whiteSpace: 'nowrap' }}>{ROTULO_TAREFA[estado] || estado}</span>;
 }
 
 /**
@@ -39,7 +39,7 @@ export function AcoesTarefa({ tarefa, utilizadores, onFeito, setErro, compacto }
         </div>
     );
     return (
-        <div style={{ border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '10px', background: COR.canvas }}>
+        <div style={{ border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '10px', background: COR.canvas }}>
             {modo === 'delegar' && (
                 <div style={{ marginBottom: '8px' }}>
                     <label style={label}>Delegar a</label>
@@ -102,7 +102,7 @@ export default function Aprovacao({ doc, utilizadores, podeEditar, onMudou, setE
         <div style={{ padding: '14px 16px 16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {/* Submeter */}
             {dados.podeSubmeter && podeEditar && (
-                <div style={{ border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '12px' }}>
+                <div style={{ border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '12px' }}>
                     <div style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', marginBottom: '8px' }}>Submeter para aprovação</div>
                     {dados.fluxos.length === 0
                         ? <div style={{ fontSize: '12.5px', color: COR.muted }}>Ainda não há fluxos de aprovação nesta empresa. Um administrador cria-os em <strong>Definições → Fluxos de aprovação</strong>.</div>
@@ -136,7 +136,7 @@ export default function Aprovacao({ doc, utilizadores, podeEditar, onMudou, setE
                     <div style={{ ...label, marginBottom: '6px' }}>Processos anteriores</div>
                     {anteriores.map((p: any) => (
                         <div key={p.id} style={{ marginBottom: '6px' }}>
-                            <div onClick={() => setAbertos({ ...abertos, [p.id]: !abertos[p.id] })} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', padding: '8px 10px', border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', fontSize: '12.5px' }}>
+                            <div onClick={() => setAbertos({ ...abertos, [p.id]: !abertos[p.id] })} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', padding: '8px 10px', border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', fontSize: '12.5px' }}>
                                 {abertos[p.id] ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                                 <span style={{ fontWeight: 600, color: COR.ink, flex: 1 }}>{p.fluxo_nome}</span>
                                 <BadgeProcesso estado={p.estado} />
@@ -154,17 +154,17 @@ export default function Aprovacao({ doc, utilizadores, podeEditar, onMudou, setE
 
 export function BadgeProcesso({ estado }: { estado: string }) {
     const m: Record<string, { c: string; bg: string; t: string }> = {
-        em_curso: { c: COR.accent, bg: '#E1EEF0', t: 'Em curso' }, aprovado: { c: COR.good, bg: '#DCEEE2', t: 'Aprovado' },
-        rejeitado: { c: COR.bad, bg: '#F6DEDE', t: 'Rejeitado' }, cancelado: { c: COR.faint, bg: COR.borderSoft, t: 'Cancelado' }
+        em_curso: { c: COR.accent, bg: '#D3E3FD', t: 'Em curso' }, aprovado: { c: COR.good, bg: '#E6F4EA', t: 'Aprovado' },
+        rejeitado: { c: COR.bad, bg: '#F9DEDC', t: 'Rejeitado' }, cancelado: { c: COR.faint, bg: COR.borderSoft, t: 'Cancelado' }
     };
     const c = m[estado] || m.em_curso;
-    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 7px', borderRadius: '2px' }}>{c.t}</span>;
+    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 7px', borderRadius: '8px' }}>{c.t}</span>;
 }
 
 /** Linha do tempo de um processo: etapas, aprovadores e tarefas. */
 function Processo({ processo: p, utilizadores, euId, onFeito, setErro, podeCancelar, onCancelar, aberto }: any) {
     return (
-        <div style={{ border: `1px solid ${aberto ? COR.accent : COR.borderSoft}`, borderRadius: '2px', padding: '12px' }}>
+        <div style={{ border: `1px solid ${aberto ? COR.accent : COR.borderSoft}`, borderRadius: '8px', padding: '12px' }}>
             {aberto && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                     <div style={{ flex: 1 }}>

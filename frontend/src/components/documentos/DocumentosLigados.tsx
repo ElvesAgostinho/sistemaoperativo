@@ -40,7 +40,7 @@ export default function DocumentosLigados({ entidadeTipo, entidadeId, nome, comp
 
     if (semModulo) return null;
     return (
-        <div style={{ border: `1px solid ${COR.border}`, borderRadius: '2px', background: 'white' }}>
+        <div style={{ border: `1px solid ${COR.border}`, borderRadius: '8px', background: 'white' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: compacto ? '8px 10px' : '10px 14px', borderBottom: `1px solid ${COR.borderSoft}` }}>
                 <FolderOpen size={15} color={COR.accent} />
                 <span style={{ fontWeight: 700, fontSize: '13px', color: COR.ink, flex: 1 }}>Documentos{nome ? ` de ${nome}` : ''}{docs ? ` (${docs.length})` : ''}</span>
@@ -60,7 +60,7 @@ export default function DocumentosLigados({ entidadeTipo, entidadeId, nome, comp
                             <div style={{ fontSize: '12.5px', fontWeight: 600, color: COR.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.codigo && <span style={{ fontFamily: 'monospace', color: COR.accent, marginRight: '6px' }}>{d.codigo}</span>}{d.titulo}</div>
                             <div style={{ fontSize: '11.5px', color: COR.faint }}>{d.tipo || 'Documento'}{d.validade ? ` · válido até ${fmtData(d.validade)}` : ''}{d.estado === 'a_processar' ? ' · a ser lido pela IA' : d.estado === 'por_rever' ? ' · por rever' : ''}</div>
                         </div>
-                        <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 7px', borderRadius: '2px' }}>{ROTULO_CICLO[d.ciclo] || d.ciclo}</span>
+                        <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 7px', borderRadius: '8px' }}>{ROTULO_CICLO[d.ciclo] || d.ciclo}</span>
                     </div>
                 );
             })}

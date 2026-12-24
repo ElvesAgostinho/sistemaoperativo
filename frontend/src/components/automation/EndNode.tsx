@@ -10,17 +10,17 @@ export default function EndNode({ id, selected }: NodeProps) {
       alignItems: 'center',
       gap: '8px',
       padding: '10px 16px',
-      backgroundColor: '#f8fafc',
-      border: `1px solid ${selected ? '#64748b' : '#cbd5e1'}`,
+      backgroundColor: '#f8f9fa',
+      border: `1px solid ${selected ? '#5f6368' : '#dadce0'}`,
       borderRadius: '999px',
-      color: '#64748b',
+      color: '#5f6368',
       fontSize: '12px',
       fontWeight: 'bold',
       position: 'relative'
     }}>
       <NodeDeleteButton nodeId={id} />
       <NodeDuplicateButton nodeId={id} />
-      <Handle type="target" position={Position.Top} style={{ background: '#94a3b8', width: 10, height: 10 }} />
+      <Handle type="target" position={Position.Top} style={{ background: '#80868b', width: 10, height: 10 }} />
       <CheckCircle size={16} /> FIM DO FLUXO
     </div>
   );

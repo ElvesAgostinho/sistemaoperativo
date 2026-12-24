@@ -111,10 +111,10 @@ export default function SeletorFluxo({
         title="Escolher o fluxo que atende este cliente"
         style={{
           display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 12px',
-          background: atual ? '#E1EEF0' : '#D5D7DA',
-          color: atual ? '#0E5A6B' : '#5B738B',
-          border: atual ? '1px solid #0E5A6B' : 'none',
-          borderRadius: '2px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, maxWidth: '190px'
+          background: atual ? '#D3E3FD' : '#DADCE0',
+          color: atual ? '#0B57D0' : '#444746',
+          border: atual ? '1px solid #0B57D0' : 'none',
+          borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, maxWidth: '190px'
         }}
       >
         <Zap size={15} style={{ flexShrink: 0 }} />
@@ -127,8 +127,8 @@ export default function SeletorFluxo({
       {aviso && (
         <div style={{
           position: 'absolute', top: '40px', right: 0, zIndex: 60, width: '300px',
-          background: '#1D2D3E', color: 'white', fontSize: '12.5px', padding: '9px 12px',
-          borderRadius: '2px', lineHeight: 1.5, boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
+          background: '#1F1F1F', color: 'white', fontSize: '12.5px', padding: '9px 12px',
+          borderRadius: '8px', lineHeight: 1.5, boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
         }}>
           {aviso}
         </div>
@@ -137,12 +137,12 @@ export default function SeletorFluxo({
       {aberto && (
         <div style={{
           position: 'absolute', top: '40px', right: 0, zIndex: 50, width: '340px',
-          background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px',
+          background: 'white', border: '1px solid #DADCE0', borderRadius: '8px',
           boxShadow: '0 6px 20px rgba(0,0,0,0.15)', maxHeight: '440px', display: 'flex', flexDirection: 'column'
         }}>
-          <div style={{ padding: '12px 14px', borderBottom: '1px solid #E7E9EB' }}>
-            <div style={{ fontWeight: 700, color: '#1D2D3E', fontSize: '13.5px' }}>Quem atende este cliente</div>
-            <div style={{ fontSize: '12px', color: '#5B738B', marginTop: '3px', lineHeight: 1.5 }}>
+          <div style={{ padding: '12px 14px', borderBottom: '1px solid #E8EAED' }}>
+            <div style={{ fontWeight: 700, color: '#1F1F1F', fontSize: '13.5px' }}>Quem atende este cliente</div>
+            <div style={{ fontSize: '12px', color: '#444746', marginTop: '3px', lineHeight: 1.5 }}>
               A escolha é só deste cliente — não mexe nos outros. Os fluxos ligados
               continuam a responder a toda a gente.
             </div>
@@ -156,10 +156,10 @@ export default function SeletorFluxo({
           )}
 
           <div style={{ overflowY: 'auto', flex: 1 }}>
-            {aCarregar && <div style={{ padding: '16px', fontSize: '13px', color: '#5B738B' }}>A carregar...</div>}
+            {aCarregar && <div style={{ padding: '16px', fontSize: '13px', color: '#444746' }}>A carregar...</div>}
 
             {!aCarregar && fluxos.length === 0 && (
-              <div style={{ padding: '20px 14px', fontSize: '13px', color: '#5B738B', lineHeight: 1.6 }}>
+              <div style={{ padding: '20px 14px', fontSize: '13px', color: '#444746', lineHeight: 1.6 }}>
                 Ainda não há fluxos. Crie um no <b>Autopilot</b>.
               </div>
             )}
@@ -173,16 +173,16 @@ export default function SeletorFluxo({
                         ele nunca responde sozinho, so corre quando alguem o manda. */}
                     <span style={{
                       width: '7px', height: '7px', borderRadius: '50%', flexShrink: 0,
-                      background: f.soAMao ? '#0E5A6B' : f.ativo ? '#107E3E' : '#C6CDD4'
+                      background: f.soAMao ? '#0B57D0' : f.ativo ? '#146C2E' : '#C6CDD4'
                     }}
                       title={f.soAMao ? 'Só corre quando alguém o mandar' : f.ativo ? 'Ligado — responde a toda a gente' : 'Desligado'} />
-                    <span style={{ flex: 1, fontSize: '13.5px', fontWeight: ativo ? 700 : 500, color: '#1D2D3E', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <span style={{ flex: 1, fontSize: '13.5px', fontWeight: ativo ? 700 : 500, color: '#1F1F1F', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {f.nome}
                     </span>
-                    {ativo && <Check size={15} color="#0E5A6B" />}
+                    {ativo && <Check size={15} color="#0B57D0" />}
                   </div>
 
-                  <div style={{ fontSize: '11.5px', color: '#8996A3', margin: '3px 0 8px', paddingLeft: '15px' }}>
+                  <div style={{ fontSize: '11.5px', color: '#747775', margin: '3px 0 8px', paddingLeft: '15px' }}>
                     {f.blocos} bloco{f.blocos === 1 ? '' : 's'}
                     {f.soAMao
                       ? ' · só à mão — nunca responde sozinho'
@@ -199,7 +199,7 @@ export default function SeletorFluxo({
                         title={(f.ativo || f.soAMao)
                           ? 'A próxima mensagem deste cliente é tratada por este fluxo'
                           : 'Atende só este cliente. Continua desligado para toda a gente.'}
-                        style={{ padding: '5px 10px', background: 'white', color: (f.ativo || f.soAMao) ? '#0E5A6B' : '#B8C2CC', border: `1px solid ${(f.ativo || f.soAMao) ? '#0E5A6B' : '#D5D7DA'}`, borderRadius: '2px', fontSize: '12px', fontWeight: 600, cursor: (f.ativo || f.soAMao) ? 'pointer' : 'not-allowed' }}
+                        style={{ padding: '5px 10px', background: 'white', color: (f.ativo || f.soAMao) ? '#0B57D0' : '#C4C7C5', border: `1px solid ${(f.ativo || f.soAMao) ? '#0B57D0' : '#DADCE0'}`, borderRadius: '8px', fontSize: '12px', fontWeight: 600, cursor: (f.ativo || f.soAMao) ? 'pointer' : 'not-allowed' }}
                       >
                         {ocupado === f.id ? <Loader2 size={12} className="spin" /> : 'Atender com este'}
                       </button>
@@ -208,7 +208,7 @@ export default function SeletorFluxo({
                       onClick={() => comecarAgora(f)}
                       disabled={ocupado !== null}
                       title="Começa já e envia, sem esperar que o cliente escreva"
-                      style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '5px 10px', background: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', fontSize: '12px', fontWeight: 600, cursor: ocupado !== null ? 'wait' : 'pointer' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '5px 10px', background: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 600, cursor: ocupado !== null ? 'wait' : 'pointer' }}
                     >
                       {ocupado === f.id ? <Loader2 size={12} className="spin" /> : <Play size={12} />} Começar agora
                     </button>
@@ -222,7 +222,7 @@ export default function SeletorFluxo({
             <button
               onClick={() => atenderCom(null)}
               disabled={ocupado !== null}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '10px', borderTop: '1px solid #E7E9EB', background: 'white', border: 'none', color: '#5B738B', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600 }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '10px', borderTop: '1px solid #E8EAED', background: 'white', border: 'none', color: '#444746', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600 }}
             >
               <CircleOff size={13} /> Largar — voltar à escolha automática
             </button>

@@ -4,10 +4,10 @@ import { Cookie } from 'lucide-react';
 const STORAGE_KEY = 'os_cookie_consent_v1';
 
 const FONT_BODY = "'Roboto', 'Segoe UI', sans-serif";
-const ACCENT = '#0E5A6B';
-const ACCENT_HOVER = '#0A4451';
-const INK = '#1D2D3E';
-const BORDER = '#D5D7DA';
+const ACCENT = '#0B57D0';
+const ACCENT_HOVER = '#0842A0';
+const INK = '#1F1F1F';
+const BORDER = '#DADCE0';
 
 export default function CookieBanner() {
     const [visible, setVisible] = useState(false);
@@ -33,7 +33,7 @@ export default function CookieBanner() {
             boxShadow: '0 2px 10px rgba(29,45,62,0.2)', padding: '18px 20px',
             display: 'flex', alignItems: 'flex-start', gap: '14px', fontFamily: FONT_BODY
         }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '2px', background: '#E1EEF0', color: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#D3E3FD', color: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Cookie size={16} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -43,7 +43,7 @@ export default function CookieBanner() {
                 </p>
                 <button
                     onClick={aceitar}
-                    style={{ padding: '8px 18px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '2px', fontSize: '12.5px', fontWeight: 700, fontFamily: FONT_BODY, cursor: 'pointer' }}
+                    style={{ padding: '8px 18px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, fontFamily: FONT_BODY, cursor: 'pointer' }}
                     onMouseOver={e => { e.currentTarget.style.backgroundColor = ACCENT_HOVER; }}
                     onMouseOut={e => { e.currentTarget.style.backgroundColor = ACCENT; }}
                 >

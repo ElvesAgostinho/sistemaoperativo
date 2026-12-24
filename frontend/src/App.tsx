@@ -29,28 +29,37 @@ import PoliticaPrivacidade from './pages/public/PoliticaPrivacidade';
 import PoliticaCookies from './pages/public/PoliticaCookies';
 import CookieBanner from './components/CookieBanner';
 import ErrorBoundary from './components/ErrorBoundary';
-import { Users, Briefcase, PieChart, Bot, Zap, LogOut, MessageSquare, BookOpen, Mail, Settings, Clock, Globe, Video, Share2, Calculator, Shield, CalendarClock, FolderOpen } from 'lucide-react';
+import { Users, Briefcase, PieChart, Bot, Zap, MessageSquare, BookOpen, Mail, Settings, Clock, Globe, Video, Share2, Calculator, Shield, CalendarClock, FolderOpen, Home, Menu } from 'lucide-react';
 import { LogoMark } from './components/BrandLogo';
+import PesquisaModulos from './components/shell/PesquisaModulos';
+import MenuConta from './components/shell/MenuConta';
+import './components/shell/shell.css';
 
 const IS_AFFILIATE_PORTAL = window.location.pathname === '/portal-afiliado';
 
-const MODULOS: { key: string; label: string; icon: any }[] = [
-  { key: 'hr', label: 'RH & Triagem', icon: Users },
-  { key: 'crm', label: 'Vendas CRM', icon: Briefcase },
-  { key: 'contabilidade', label: 'Financeiro', icon: Calculator },
-  { key: 'reunioes', label: 'Reuniões IA', icon: Video },
-  { key: 'agendamento', label: 'Agendamento', icon: CalendarClock },
-  { key: 'documentos', label: 'Documentos', icon: FolderOpen },
-  { key: 'wa', label: 'WhatsApp', icon: MessageSquare },
-  { key: 'auto', label: 'Autopilot', icon: Zap },
-  { key: 'afiliados', label: 'Parcerias', icon: Share2 },
-  { key: 'data', label: 'Relatórios', icon: PieChart },
-  { key: 'chat', label: 'Assistente IA', icon: Bot },
-  { key: 'kb', label: 'Conhecimento IA', icon: BookOpen },
-  { key: 'email', label: 'Email', icon: Mail },
-  { key: 'settings', label: 'Definições', icon: Settings },
-  { key: 'superadmin', label: 'SaaS Global', icon: Globe },
+// Ordem do menu lateral. Os marcados com "fim" ficam depois do separador.
+const MODULOS: { key: string; label: string; desc: string; icon: any; fim?: boolean }[] = [
+  { key: 'wa', label: 'WhatsApp', desc: 'Conversas com os clientes', icon: MessageSquare },
+  { key: 'auto', label: 'Autopilot', desc: 'Fluxos e respostas automáticas', icon: Zap },
+  { key: 'crm', label: 'Vendas CRM', desc: 'Negócios, clientes e propostas', icon: Briefcase },
+  { key: 'contabilidade', label: 'Financeiro', desc: 'Transações, produtos e vendas', icon: Calculator },
+  { key: 'hr', label: 'RH & Triagem', desc: 'Colaboradores, salários e recrutamento', icon: Users },
+  { key: 'reunioes', label: 'Reuniões IA', desc: 'Videochamadas com ata automática', icon: Video },
+  { key: 'agendamento', label: 'Agendamento', desc: 'Marcações e disponibilidade', icon: CalendarClock },
+  { key: 'documentos', label: 'Documentos', desc: 'Arquivo, aprovações e fluxos', icon: FolderOpen },
+  { key: 'email', label: 'Email', desc: 'Correio e campanhas', icon: Mail },
+  { key: 'data', label: 'Relatórios', desc: 'Indicadores do negócio', icon: PieChart },
+  { key: 'chat', label: 'Assistente IA', desc: 'Pergunte o que precisar', icon: Bot },
+  { key: 'kb', label: 'Conhecimento IA', desc: 'O que a IA sabe da empresa', icon: BookOpen },
+  { key: 'afiliados', label: 'Parcerias', desc: 'Afiliados e comissões', icon: Share2 },
+  { key: 'settings', label: 'Definições', desc: 'Empresa, equipa e segurança', icon: Settings, fim: true },
+  { key: 'superadmin', label: 'SaaS Global', desc: 'Painel do dono da plataforma', icon: Globe, fim: true },
 ];
+
+const saudacao = () => {
+  const h = new Date().getHours();
+  return h < 12 ? 'Bom dia' : h < 19 ? 'Boa tarde' : 'Boa noite';
+};
 
 const MODULOS_ECRA_INTEIRO: string[] = ['documentos', 'auto'];
 
@@ -72,6 +81,26 @@ function App() {
   const [meetingIdFromUrl, setMeetingIdFromUrl] = useState<string | undefined>(undefined);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+
+  // Menu lateral: em ecrã largo fica fixo (e pode encolher só para ícones);
+  // em ecrã estreito abre por cima do conteúdo, como no Gmail.
+  const [estreito, setEstreito] = useState(() => window.matchMedia('(max-width: 1023px)').matches);
+  const [navCompacto, setNavCompacto] = useState(() => localStorage.getItem('os_nav_compacto') === '1');
+  const [navAberto, setNavAberto] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const mudar = () => { setEstreito(mq.matches); setNavAberto(false); };
+    mq.addEventListener('change', mudar);
+    return () => mq.removeEventListener('change', mudar);
+  }, []);
+
+  useEffect(() => {
+    if (!navAberto) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavAberto(false); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [navAberto]);
 
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -370,153 +399,112 @@ function App() {
 
   if (user.role === 'pending') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', backgroundColor: '#f8fafc', fontFamily: 'Inter, sans-serif' }}>
-        <Clock size={48} color="#64748b" style={{ marginBottom: '16px' }} />
-        <h2 style={{ color: '#0f172a', marginBottom: '8px' }}>Conta a aguardar aprovação</h2>
-        <p style={{ color: '#475569', textAlign: 'center', maxWidth: '400px', lineHeight: 1.5, marginBottom: '24px' }}>
-          O seu registo foi efetuado com sucesso. A sua conta está pendente de aprovação por um administrador do sistema. Receberá acesso às ferramentas assim que for atribuída a sua função.
-        </p>
-        <button 
-          onClick={handleLogout}
-          style={{ padding: '10px 20px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 500 }}
-        >
-          Sair
-        </button>
+      <div className="os-pendente">
+        <div className="os-pendente-cartao">
+          <Clock size={40} color="var(--os-accent)" />
+          <h2>Conta a aguardar aprovação</h2>
+          <p>
+            O seu registo foi efetuado com sucesso. A conta fica pendente até um administrador lhe atribuir uma função; nessa altura recebe acesso às ferramentas.
+          </p>
+          <button type="button" className="odoo-btn" onClick={handleLogout}>Sair</button>
+        </div>
       </div>
     );
   }
 
+  const modulosVisiveis = MODULOS.filter(m => hasAccess(m.key));
+  // Documentos e Autopilot precisam do ecrã todo: o menu só aparece quando se pede.
+  const ecraInteiro = MODULOS_ECRA_INTEIRO.includes(activeModule);
+  const navFlutuante = estreito || ecraInteiro;
+
+  const alternarNav = () => {
+    if (navFlutuante) { setNavAberto(a => !a); return; }
+    setNavCompacto(c => {
+      localStorage.setItem('os_nav_compacto', c ? '0' : '1');
+      return !c;
+    });
+  };
+
+  const irPara = (key: string) => {
+    navigateTo(key as any);
+    setNavAberto(false);
+  };
+
+  const itemNav = (m: { key: string; label: string; icon: any }) => (
+    <button
+      key={m.key}
+      type="button"
+      className={`os-nav-item${activeModule === m.key ? ' ativo' : ''}`}
+      onClick={() => irPara(m.key)}
+      aria-current={activeModule === m.key ? 'page' : undefined}
+      title={navCompacto && !navFlutuante ? m.label : undefined}
+    >
+      <m.icon size={20} strokeWidth={1.75} />
+      <span>{m.label}</span>
+    </button>
+  );
+
   return (
-    <div className="odoo-layout">
-      {/* Shell Bar */}
-      <div className="odoo-topbar">
-        <div className="sap-brand" onClick={() => navigateTo('home')} title="Página inicial">
-          <LogoMark size={20} />
-          <span>BusinessOS</span>
+    <div className="os-app">
+      <header className="os-topbar">
+        <div className="os-topbar-start">
+          <button type="button" className="os-iconbtn" onClick={alternarNav} aria-label="Menu principal" aria-expanded={navFlutuante ? navAberto : !navCompacto}>
+            <Menu size={24} />
+          </button>
+          <button type="button" className="os-brand" onClick={() => irPara('home')} title="Página inicial">
+            <LogoMark size={32} />
+            <span>BusinessOS</span>
+          </button>
         </div>
 
-        {activeModule !== 'home' && (
-          <div className="odoo-topbar-brand">
-            <span style={{ opacity: 0.5, margin: '0 4px' }}>/</span>
-            {activeModule === 'hr' && 'Recursos Humanos'}
-            {activeModule === 'crm' && 'CRM'}
-            {activeModule === 'data' && 'Relatórios'}
-            {activeModule === 'chat' && 'Assistente IA'}
-            {activeModule === 'auto' && 'Autopilot (Workflows)'}
-            {activeModule === 'wa' && 'WhatsApp Omnichannel'}
-            {activeModule === 'kb' && 'Base de Conhecimento'}
-            {activeModule === 'email' && 'Email'}
-            {activeModule === 'settings' && 'Definições'}
-            {activeModule === 'superadmin' && 'Painel Global SaaS'}
-            {activeModule === 'reunioes' && 'Reuniões Inteligentes'}
-            {activeModule === 'afiliados' && 'Programa de Afiliados'}
-            {activeModule === 'contabilidade' && 'Financeiro'}
-            {activeModule === 'agendamento' && 'Agendamento'}
-            {activeModule === 'documentos' && 'Documentos'}
-          </div>
-        )}
+        <PesquisaModulos modulos={modulosVisiveis} onEscolher={irPara} />
 
-        {activeModule === 'hr' && (
-          <div className="odoo-topnav">
-            <div className="odoo-nav-link" onClick={() => {
-              navigateTo('hr');
-              window.dispatchEvent(new CustomEvent('hr-tab-change', { detail: 'salarios' }));
-            }}>Processamento</div>
-            <div className="odoo-nav-link" onClick={() => {
-              window.dispatchEvent(new CustomEvent('hr-tab-change', { detail: 'colaboradores' }));
-            }}>Colaboradores</div>
-            <div className="odoo-nav-link" onClick={() => {
-              window.dispatchEvent(new CustomEvent('hr-tab-change', { detail: 'recrutamento' }));
-            }}>Recrutamento IA</div>
-          </div>
-        )}
-
-        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
-          {hasAccess('chat') && (
-            <div className="odoo-nav-link" onClick={() => navigateTo('chat')}>
-              Copilot IA
-            </div>
-          )}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '16px', borderLeft: '1px solid rgba(255,255,255,0.15)' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: '1.3' }}>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'white' }}>{user?.nome || 'Utilizador'}</span>
-              <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.85)' }}>
-                {user?.role?.toUpperCase()}
-              </span>
-            </div>
-            
-            <input
-              ref={avatarInputRef}
-              type="file"
-              accept="image/*"
-              style={{ display: 'none' }}
-              onChange={handleAvatarChange}
-            />
-            <div
-              onClick={() => !uploadingAvatar && avatarInputRef.current?.click()}
-              title="Alterar foto de perfil"
-              style={{
-                width: '32px', height: '32px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.25)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
-                cursor: uploadingAvatar ? 'wait' : 'pointer', flexShrink: 0, opacity: uploadingAvatar ? 0.6 : 1,
-                transition: 'opacity 0.15s'
-              }}
-            >
-              {user?.avatar_url ? (
-                <img
-                  src={user.avatar_url}
-                  alt="Foto de perfil"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              ) : (
-                <span style={{ fontSize: '14px', fontWeight: 'bold', color: 'white' }}>
-                  {user?.nome ? user.nome.charAt(0).toUpperCase() : 'U'}
-                </span>
-              )}
-            </div>
-
-            <button 
-              onClick={handleLogout}
-              style={{ background: 'transparent', border: 'none', color: 'rgba(255, 255, 255, 0.9)', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '6px', borderRadius: '6px', marginLeft: '4px', transition: 'all 0.2s' }}
-              title="Sair"
-              onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)'; e.currentTarget.style.color = 'white'; }}
-              onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(255, 255, 255, 0.9)'; }}
-            >
-              <LogOut size={18} />
-            </button>
-          </div>
+        <div className="os-topbar-end">
+          <input ref={avatarInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleAvatarChange} />
+          <MenuConta
+            user={user}
+            aCarregar={uploadingAvatar}
+            onAlterarFoto={() => !uploadingAvatar && avatarInputRef.current?.click()}
+            onSair={handleLogout}
+          />
         </div>
-      </div>
+      </header>
 
-      {/* Corpo: menu lateral em árvore (estilo SAP Easy Access) + conteúdo */}
-      <div className="sap-body">
-        {/* Módulos de trabalho intensivo (Documentos) ocupam o ecrã inteiro: o
-            menu principal sai e o módulo traz o seu próprio botão de voltar. */}
-        {!MODULOS_ECRA_INTEIRO.includes(activeModule) && <div className="sap-sidebar">
-          <div className="sap-sidebar-label">Menu</div>
-          {MODULOS.filter(m => hasAccess(m.key)).map(m => (
-            <div
-              key={m.key}
-              className={`sap-sidebar-item${activeModule === m.key ? ' active' : ''}`}
-              onClick={() => navigateTo(m.key as any)}
-            >
-              <m.icon size={16} strokeWidth={1.75} />
-              <span>{m.label}</span>
-            </div>
-          ))}
-        </div>}
+      <div className="os-body">
+        {navFlutuante && navAberto && <div className="os-nav-veu" onClick={() => setNavAberto(false)} />}
+        <nav
+          className={`os-nav${navFlutuante ? ' flutuante' : ''}${navFlutuante && navAberto ? ' aberto' : ''}${!navFlutuante && navCompacto ? ' compacto' : ''}`}
+          aria-label="Módulos"
+        >
+          {itemNav({ key: 'home', label: 'Início', icon: Home })}
+          {modulosVisiveis.filter(m => !m.fim).map(itemNav)}
+          {modulosVisiveis.some(m => m.fim) && <div className="os-nav-sep" />}
+          {modulosVisiveis.filter(m => m.fim).map(itemNav)}
+        </nav>
 
-        <div className="sap-main">
+        <main className={`os-main${navFlutuante ? ' sem-nav' : ''}`}>
           {activeModule === 'home' && (
-            <div className="sap-welcome">
-              <h1>Bem-vindo(a), {user?.nome?.split(' ')[0] || 'Utilizador'}</h1>
-              <p>Selecione um módulo no menu à esquerda para começar.</p>
+            <div className="os-inicio">
+              <h1>{saudacao()}, {user?.nome?.split(' ')[0] || 'Utilizador'}</h1>
+              <p>{user?.empresa_nome ? `${user.empresa_nome} · ` : ''}Escolha por onde quer começar.</p>
+              <h2>Módulos</h2>
+              <div className="os-inicio-grelha">
+                {modulosVisiveis.map(m => (
+                  <button key={m.key} type="button" className="os-inicio-cartao" onClick={() => irPara(m.key)}>
+                    <span className="os-inicio-icone"><m.icon size={20} strokeWidth={1.75} /></span>
+                    <span>
+                      <strong>{m.label}</strong>
+                      <small>{m.desc}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
           {activeModule !== 'home' && (
             <ErrorBoundary key={activeModule} compact>
-              <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', backgroundColor: '#ffffff' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', backgroundColor: 'var(--os-surface)' }}>
                 {activeModule === 'hr' && <HrApp />}
                 {activeModule === 'crm' && <CrmApp />}
                 {activeModule === 'auto' && <AutomationApp onVoltar={() => navigateTo('home')} />}
@@ -527,9 +515,9 @@ function App() {
                 {activeModule === 'superadmin' && user?.role === 'superadmin' && <SuperAdminApp />}
                 {activeModule === 'superadmin' && user?.role !== 'superadmin' && (
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: '16px' }}>
-                    <Shield size={48} color="#BB0000" />
-                    <h2 style={{ color: '#1D2D3E', margin: 0 }}>Acesso Restrito</h2>
-                    <p style={{ color: '#5B738B' }}>Esta área é exclusiva para SuperAdmins.</p>
+                    <Shield size={48} color="var(--os-danger)" />
+                    <h2 style={{ color: 'var(--os-text)', margin: 0, fontWeight: 400 }}>Acesso restrito</h2>
+                    <p style={{ color: 'var(--os-text-2)' }}>Esta área é exclusiva do dono da plataforma.</p>
                   </div>
                 )}
                 {activeModule === 'reunioes' && <ReunioesApp initialMeetingId={meetingIdFromUrl} userName={user?.nome} />}
@@ -554,7 +542,7 @@ function App() {
               </div>
             </ErrorBoundary>
           )}
-        </div>
+        </main>
       </div>
     </div>
   );

@@ -59,7 +59,7 @@ export default function BarraConversas({
 
   return (
     <div style={{
-      width: '272px', flexShrink: 0, borderRight: '1px solid #E7E9EB',
+      width: '272px', flexShrink: 0, borderRight: '1px solid #E8EAED',
       background: '#FAFAFA', display: 'flex', flexDirection: 'column',
     }}>
       {/* começar e voz */}
@@ -71,11 +71,11 @@ export default function BarraConversas({
             flex: 1, display: 'inline-flex', alignItems: 'center', gap: '9px',
             padding: '10px 12px', borderRadius: '9px',
             border: '1px solid #E0E2E4', background: '#fff',
-            color: '#1D2D3E', fontSize: '13.5px', fontWeight: 600,
+            color: '#1F1F1F', fontSize: '13.5px', fontWeight: 600,
             cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left',
           }}
         >
-          <Plus size={16} color="#0E5A6B" /> Nova conversa
+          <Plus size={16} color="#0B57D0" /> Nova conversa
         </button>
 
         <button
@@ -84,9 +84,9 @@ export default function BarraConversas({
           className="ia-voz"
           style={{
             width: '40px', borderRadius: '9px', cursor: 'pointer',
-            border: '1px solid ' + (vozLigada ? '#0E5A6B' : '#E0E2E4'),
-            background: vozLigada ? '#E1EEF0' : '#fff',
-            color: vozLigada ? '#0E5A6B' : '#8696A0',
+            border: '1px solid ' + (vozLigada ? '#0B57D0' : '#E0E2E4'),
+            background: vozLigada ? '#D3E3FD' : '#fff',
+            color: vozLigada ? '#0B57D0' : '#8696A0',
             display: 'grid', placeItems: 'center',
           }}
         >
@@ -101,7 +101,7 @@ export default function BarraConversas({
             padding: '36px 14px', textAlign: 'center', color: '#8696A0',
             fontSize: '12.5px', lineHeight: 1.7,
           }}>
-            <MessageSquare size={22} color="#CBD5E1" style={{ marginBottom: '10px' }} />
+            <MessageSquare size={22} color="#DADCE0" style={{ marginBottom: '10px' }} />
             <br />
             Ainda não falou com o assistente.<br />
             Comece acima e pergunte-lhe o que quiser sobre o seu negócio.
@@ -142,14 +142,14 @@ export default function BarraConversas({
           display: block; width: 100%; text-align: left;
           padding: 8px 10px; border: none; background: transparent;
           border-radius: 7px; cursor: pointer; font-family: inherit;
-          font-size: 13.5px; color: #1D2D3E; line-height: 1.45;
+          font-size: 13.5px; color: #1F1F1F; line-height: 1.45;
           /* Uma linha só, cortada: os títulos vêm da IA e podem ser longos. */
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
           transition: background .12s ease;
         }
         .ia-conversa:hover { background: #EFF1F3; }
         .ia-conversa-activa, .ia-conversa-activa:hover {
-          background: #E1EEF0; color: #0E5A6B; font-weight: 600;
+          background: #D3E3FD; color: #0B57D0; font-weight: 600;
         }
 
         .ia-lista::-webkit-scrollbar { width: 6px; }

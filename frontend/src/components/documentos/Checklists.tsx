@@ -61,10 +61,10 @@ export default function Checklists({ tipos, ehAdmin, onAbrirDoc }: { tipos: Tipo
                     {ehAdmin && !edit && <button style={btn(true)} onClick={novo}><Plus size={13} /> Nova checklist</button>}
                 </div>
                 <p style={{ margin: '0 0 16px', fontSize: '12.5px', color: COR.muted, lineHeight: 1.5 }}>Defina que documentos cada cliente, colaborador, ativo ou negócio tem de ter (ex.: dossier de fornecedor, admissão de colaborador). O sistema mostra quem está em ordem e o que falta a cada um, contando só documentos em vigor e dentro da validade.</p>
-                {erro && <div style={{ marginBottom: '12px', padding: '8px 12px', background: '#F6DEDE', border: '1px solid #fecaca', borderRadius: '2px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
+                {erro && <div style={{ marginBottom: '12px', padding: '8px 12px', background: '#F9DEDC', border: '1px solid #fecaca', borderRadius: '8px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
 
                 {edit && (
-                    <div style={{ background: 'white', border: `1px solid ${COR.accent}`, borderRadius: '2px', padding: '14px', marginBottom: '16px' }}>
+                    <div style={{ background: 'white', border: `1px solid ${COR.accent}`, borderRadius: '8px', padding: '14px', marginBottom: '16px' }}>
                         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '10px', marginBottom: '12px' }}>
                             <div><label style={label}>Nome</label><input value={edit.nome} onChange={e => setEdit({ ...edit, nome: e.target.value })} placeholder="Ex.: Dossier de fornecedor" style={input} /></div>
                             <div><label style={label}>Aplica-se a</label><select value={edit.entidade_tipo} onChange={e => setEdit({ ...edit, entidade_tipo: e.target.value })} style={input}>{Object.entries(ROTULO_ENTIDADE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
@@ -88,7 +88,7 @@ export default function Checklists({ tipos, ehAdmin, onAbrirDoc }: { tipos: Tipo
 
                 {lista === null && <div style={{ color: COR.muted, fontSize: '13px' }}>A carregar...</div>}
                 {lista && lista.length === 0 && !edit && (
-                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '32px', textAlign: 'center', color: COR.muted, fontSize: '13px' }}>
+                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '32px', textAlign: 'center', color: COR.muted, fontSize: '13px' }}>
                         Ainda não há checklists.{ehAdmin ? ' Crie a primeira — por exemplo "Dossier de fornecedor": Alvará + Certidão + Contrato.' : ' Peça a um administrador para as criar.'}
                     </div>
                 )}
@@ -96,7 +96,7 @@ export default function Checklists({ tipos, ehAdmin, onAbrirDoc }: { tipos: Tipo
                 {lista && lista.length > 0 && !sel && (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}>
                         {lista.map(c => (
-                            <div key={c.id} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px', opacity: c.ativo ? 1 : 0.55 }}>
+                            <div key={c.id} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px', opacity: c.ativo ? 1 : 0.55 }}>
                                 <div onClick={() => abrirChecklist(c)} style={{ cursor: 'pointer' }}>
                                     <div style={{ fontWeight: 700, color: COR.ink, fontSize: '14px' }}>{c.nome}</div>
                                     <div style={{ fontSize: '12px', color: COR.muted, marginTop: '2px' }}>Por {ROTULO_ENTIDADE[c.entidade_tipo]?.toLowerCase()} · {c.itens.length} documento{c.itens.length === 1 ? '' : 's'}{!c.ativo && ' · desativada'}</div>
@@ -114,7 +114,7 @@ export default function Checklists({ tipos, ehAdmin, onAbrirDoc }: { tipos: Tipo
                 )}
 
                 {sel && (
-                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px' }}>
+                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 14px', borderBottom: `1px solid ${COR.border}` }}>
                             <button style={{ ...btn(), padding: '5px 8px' }} onClick={() => entidade ? (setEntidade(null), setEstado(null)) : setSel(null)}><ChevronLeft size={13} /> {entidade ? sel.nome : 'Checklists'}</button>
                             <div style={{ fontWeight: 700, color: COR.ink, fontSize: '14px' }}>{entidade ? entidade.nome : sel.nome}</div>

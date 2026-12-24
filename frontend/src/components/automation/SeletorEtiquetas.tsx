@@ -66,14 +66,14 @@ export default function SeletorEtiquetas({
     }
   };
 
-  const rotulo = { display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', margin: '14px 0 6px' } as const;
+  const rotulo = { display: 'block', fontSize: '12px', fontWeight: 600, color: '#3C4043', margin: '14px 0 6px' } as const;
 
   return (
     <>
       <label style={rotulo}>{aRemover ? 'Etiquetas a tirar' : 'Etiquetas a pôr'}</label>
 
       {aCarregar ? (
-        <div style={{ fontSize: '12px', color: '#94a3b8' }}>A carregar as etiquetas...</div>
+        <div style={{ fontSize: '12px', color: '#80868b' }}>A carregar as etiquetas...</div>
       ) : (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {etiquetas.map(et => {
@@ -82,10 +82,10 @@ export default function SeletorEtiquetas({
               <button key={et.id} type="button" onClick={() => alternar(et.nome)}
                 title={ativa ? 'Clique para tirar da lista' : 'Clique para juntar'}
                 style={{
-                  padding: '4px 11px', borderRadius: '2px', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
+                  padding: '4px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
                   background: ativa ? et.cor : 'white',
-                  color: ativa ? 'white' : '#475569',
-                  border: `1px solid ${ativa ? et.cor : '#cbd5e1'}`
+                  color: ativa ? 'white' : '#444746',
+                  border: `1px solid ${ativa ? et.cor : '#dadce0'}`
                 }}>
                 {et.nome}
               </button>
@@ -95,14 +95,14 @@ export default function SeletorEtiquetas({
           {/* Etiquetas escritas antes de existir a lista — não se perdem. */}
           {escolhidas.filter(t => !etiquetas.some(e => mesma(e.nome, t))).map(t => (
             <button key={t} type="button" onClick={() => alternar(t)} title="Esta etiqueta ainda não está na lista da empresa"
-              style={{ padding: '4px 11px', borderRadius: '2px', fontSize: '12px', fontWeight: 600, cursor: 'pointer', background: '#fef3c7', color: '#8A4B0B', border: '1px dashed #d6a93b', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              style={{ padding: '4px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, cursor: 'pointer', background: '#fef3c7', color: '#8A4B0B', border: '1px dashed #d6a93b', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
               {t} <X size={11} />
             </button>
           ))}
 
           {!novaAberta && (
             <button type="button" onClick={() => setNovaAberta(true)}
-              style={{ padding: '4px 11px', borderRadius: '2px', fontSize: '12px', cursor: 'pointer', background: 'white', color: '#0E5A6B', border: '1px dashed #0E5A6B', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              style={{ padding: '4px 11px', borderRadius: '8px', fontSize: '12px', cursor: 'pointer', background: 'white', color: '#0B57D0', border: '1px dashed #0B57D0', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
               <Plus size={12} /> Nova
             </button>
           )}
@@ -115,20 +115,20 @@ export default function SeletorEtiquetas({
             autoFocus value={nova} maxLength={40} onChange={e => setNova(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); criar(); } if (e.key === 'Escape') { setNovaAberta(false); setNova(''); } }}
             placeholder="nome da etiqueta"
-            style={{ flex: 1, padding: '6px 10px', border: '1px solid #cbd5e1', borderRadius: '2px', fontSize: '12.5px', outline: 'none' }}
+            style={{ flex: 1, padding: '6px 10px', border: '1px solid #dadce0', borderRadius: '8px', fontSize: '12.5px', outline: 'none' }}
           />
           <button type="button" onClick={criar} disabled={!nova.trim() || aCriar}
-            style={{ padding: '6px 12px', background: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', fontSize: '12.5px', fontWeight: 600, cursor: nova.trim() ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', gap: '5px' }}>
+            style={{ padding: '6px 12px', background: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: nova.trim() ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', gap: '5px' }}>
             {aCriar ? <Loader2 size={12} className="spin" /> : <Plus size={12} />} Criar
           </button>
           <button type="button" onClick={() => { setNovaAberta(false); setNova(''); }}
-            style={{ padding: '6px 10px', background: 'white', color: '#64748b', border: '1px solid #cbd5e1', borderRadius: '2px', fontSize: '12.5px', cursor: 'pointer' }}>
+            style={{ padding: '6px 10px', background: 'white', color: '#5f6368', border: '1px solid #dadce0', borderRadius: '8px', fontSize: '12.5px', cursor: 'pointer' }}>
             Cancelar
           </button>
         </div>
       )}
 
-      {erro && <div style={{ fontSize: '11.5px', color: '#BB0000', marginTop: '6px' }}>{erro}</div>}
+      {erro && <div style={{ fontSize: '11.5px', color: '#B3261E', marginTop: '6px' }}>{erro}</div>}
 
       <div style={{ marginTop: '10px', fontSize: '11px', color: '#666', lineHeight: 1.6 }}>
         {aRemover

@@ -24,8 +24,8 @@ const ACEITA: Record<string, { accept: string; nome: string }> = {
 
 const campo: React.CSSProperties = {
     width: '100%', boxSizing: 'border-box', padding: '8px 10px',
-    border: '1px solid #D5D7DA', borderRadius: '6px', fontSize: '12.5px',
-    outline: 'none', fontFamily: 'inherit', color: '#1D2D3E',
+    border: '1px solid #DADCE0', borderRadius: '6px', fontSize: '12.5px',
+    outline: 'none', fontFamily: 'inherit', color: '#1F1F1F',
 };
 
 export default function CampoFicheiro({ tipo, url, nome, aoMudar }: {
@@ -105,7 +105,7 @@ export default function CampoFicheiro({ tipo, url, nome, aoMudar }: {
                     desenha a bolha da conversa — nao uma imitacao dela. */}
                 <div style={{
                     padding: '9px', borderRadius: '8px',
-                    border: '1px solid #E2E8F0', background: '#EFE7DE',
+                    border: '1px solid #E3E3E3', background: '#EFE7DE',
                 }}>
                     <div style={{
                         background: '#fff', borderRadius: '7px', padding: '6px',
@@ -164,7 +164,7 @@ export default function CampoFicheiro({ tipo, url, nome, aoMudar }: {
                 style={{
                     width: '100%', padding: '9px', borderRadius: '6px',
                     border: '1px dashed #9FC4CC', background: '#fff',
-                    color: aCarregar ? '#7FA9B3' : '#0E5A6B',
+                    color: aCarregar ? '#7FA9B3' : '#0B57D0',
                     cursor: aCarregar ? 'default' : 'pointer',
                     fontSize: '12.5px', fontWeight: 600, fontFamily: 'inherit',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
@@ -178,9 +178,9 @@ export default function CampoFicheiro({ tipo, url, nome, aoMudar }: {
                 display: 'flex', alignItems: 'center', gap: '8px',
                 margin: '7px 0', fontSize: '10.5px', color: '#8696A0',
             }}>
-                <span style={{ flex: 1, height: '1px', background: '#E2E8F0' }} />
+                <span style={{ flex: 1, height: '1px', background: '#E3E3E3' }} />
                 OU
-                <span style={{ flex: 1, height: '1px', background: '#E2E8F0' }} />
+                <span style={{ flex: 1, height: '1px', background: '#E3E3E3' }} />
             </div>
 
             <div style={{ display: 'flex', gap: '6px' }}>
@@ -204,7 +204,7 @@ export default function CampoFicheiro({ tipo, url, nome, aoMudar }: {
                         onClick={usarEndereco}
                         style={{
                             padding: '0 13px', borderRadius: '6px', border: 'none',
-                            background: '#0E5A6B', color: '#fff', cursor: 'pointer',
+                            background: '#0B57D0', color: '#fff', cursor: 'pointer',
                             fontSize: '12.5px', fontWeight: 600, fontFamily: 'inherit', flexShrink: 0,
                         }}
                     >

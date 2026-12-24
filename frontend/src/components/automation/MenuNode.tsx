@@ -40,7 +40,7 @@ export default function MenuNode({ id, data, selected }: NodeProps) {
 
       <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
         {options.length === 0 && (
-          <div style={{ fontSize: '10px', color: '#94a3b8', fontStyle: 'italic' }}>Sem opções configuradas</div>
+          <div style={{ fontSize: '10px', color: '#80868b', fontStyle: 'italic' }}>Sem opções configuradas</div>
         )}
         {/* Como o cliente o lê: "1 - Ver preços". O número é o que ele escreve. */}
         {options.map((opt, i) => (
@@ -71,7 +71,7 @@ export default function MenuNode({ id, data, selected }: NodeProps) {
       {/* "Sem resposta": por onde segue quando o cliente, ao fim das
           tentativas, não escolheu nenhuma opção — por exemplo para "Passar a
           humano". Sem ligação, o menu despede-se e a conversa fica livre. */}
-      <div style={{ marginTop: '6px', textAlign: 'right', fontSize: '9.5px', color: '#94a3b8', paddingRight: '10px' }}>sem resposta →</div>
+      <div style={{ marginTop: '6px', textAlign: 'right', fontSize: '9.5px', color: '#80868b', paddingRight: '10px' }}>sem resposta →</div>
       <Handle
         type="source"
         id="fallback"

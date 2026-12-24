@@ -131,13 +131,13 @@ export default function ChatApp() {
   const renderSupervisionCard = (uiData: any) => {
       if (uiData.component === 'EmployeeDraftCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid var(--odoo-border)', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
+              <div style={{ background: '#fff', border: '1px solid var(--odoo-border)', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8A4B0B', marginBottom: '12px', fontWeight: 'bold' }}>
                       <ShieldAlert size={18} />
                       Ação Requer Aprovação
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>Por favor, verifique os dados antes de inserir no sistema:</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div><strong>Nome:</strong> {uiData.data.nome}</div>
                       <div><strong>Cargo:</strong> {uiData.data.cargo}</div>
                       <div><strong>Departamento:</strong> {uiData.data.departamento || '-'}</div>
@@ -147,7 +147,7 @@ export default function ChatApp() {
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('criar_funcionario_draft', uiData.data)}
-                          style={{ background: 'var(--odoo-teal)', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          style={{ background: 'var(--odoo-teal)', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <CheckCircle size={16} /> Confirmar e Guardar
                       </button>
                   </div>
@@ -155,13 +155,13 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'PaymentDraftCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #107E3E', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#107E3E', marginBottom: '12px', fontWeight: 'bold' }}>
+              <div style={{ background: '#fff', border: '1px solid #146C2E', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#146C2E', marginBottom: '12px', fontWeight: 'bold' }}>
                       <DollarSign size={18} />
                       Registar Pagamento & Contabilidade
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>Por favor, confirme o recebimento do pagamento. Será gerado um <strong>recibo</strong> e um <strong>lançamento contabilístico duplo</strong> (Diário de Tesouraria).</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div><strong>Negócio ID:</strong> #{uiData.data.negocio_id}</div>
                       <div><strong>Valor a Registar:</strong> {new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(uiData.data.valor)}</div>
                       <div><strong>Método:</strong> {uiData.data.metodo_pagamento || 'Transferência Bancária'}</div>
@@ -170,7 +170,7 @@ export default function ChatApp() {
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('registar_pagamento_crm', uiData.data)}
-                          style={{ background: '#107E3E', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          style={{ background: '#146C2E', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <CheckCircle size={16} /> Confirmar Recebimento
                       </button>
                   </div>
@@ -178,7 +178,7 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'MegaContractCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #5E4B8B', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
+              <div style={{ background: '#fff', border: '1px solid #5E4B8B', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#5E4B8B', marginBottom: '12px', fontWeight: 'bold' }}>
                       <Zap size={18} />
                       Mega Fluxo de Agente Operacional
@@ -195,7 +195,7 @@ export default function ChatApp() {
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('mega_fluxo_contratacao', uiData.data)}
-                          style={{ background: '#5E4B8B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#5E4B8B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <Zap size={16} /> Aprovar e Executar Mega Fluxo
                       </button>
                   </div>
@@ -203,19 +203,19 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'ExcelReportCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #107E3E', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#107E3E', marginBottom: '12px', fontWeight: 'bold' }}>
+              <div style={{ background: '#fff', border: '1px solid #146C2E', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#146C2E', marginBottom: '12px', fontWeight: 'bold' }}>
                       <CheckCircle size={18} />
                       Gerar Relatório Excel
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>O Agente extraiu os dados solicitados. Deseja criar e abrir o ficheiro <strong>{uiData.data.nome_ficheiro}</strong> no Microsoft Excel?</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div><strong>Tipo de Relatório:</strong> {uiData.data.tipo_dados}</div>
                   </div>
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('gerar_relatorio_excel', uiData.data)}
-                          style={{ background: '#107E3E', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#146C2E', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <CheckCircle size={16} /> Gerar e Abrir Excel
                       </button>
                   </div>
@@ -223,19 +223,19 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'PowerBIReportCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #8A4B0B', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
+              <div style={{ background: '#fff', border: '1px solid #8A4B0B', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8A4B0B', marginBottom: '12px', fontWeight: 'bold' }}>
                       <CheckCircle size={18} />
                       Gerar Relatório Power BI
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>O Agente extraiu os dados solicitados. Deseja criar o Dataset e abrir o ficheiro <strong>{uiData.data.nome_ficheiro}</strong> no Power BI Desktop?</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div><strong>Modelo de Dados:</strong> {uiData.data.tipo_dados}</div>
                   </div>
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('gerar_relatorio_powerbi', uiData.data)}
-                          style={{ background: '#8A4B0B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#8A4B0B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <CheckCircle size={16} /> Gerar e Abrir Power BI
                       </button>
                   </div>
@@ -243,19 +243,19 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'WordReportCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #0E5A6B', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0E5A6B', marginBottom: '12px', fontWeight: 'bold' }}>
+              <div style={{ background: '#fff', border: '1px solid #0B57D0', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0B57D0', marginBottom: '12px', fontWeight: 'bold' }}>
                       <CheckCircle size={18} />
                       Gerar Relatório Word
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>Deseja criar e abrir o ficheiro <strong>{uiData.data.nome_ficheiro}</strong> no Microsoft Word?</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div><strong>Título:</strong> {uiData.data.titulo}</div>
                   </div>
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('gerar_relatorio_word', uiData.data)}
-                          style={{ background: '#0E5A6B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#0B57D0', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <CheckCircle size={16} /> Gerar e Abrir Word
                       </button>
                   </div>
@@ -263,20 +263,20 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'PowerPointCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #8A4B0B', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
+              <div style={{ background: '#fff', border: '1px solid #8A4B0B', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8A4B0B', marginBottom: '12px', fontWeight: 'bold' }}>
                       <CheckCircle size={18} />
                       Gerar Apresentação PowerPoint
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>Deseja criar e abrir o ficheiro <strong>{uiData.data.nome_ficheiro}</strong> no Microsoft PowerPoint?</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <div><strong>Título:</strong> {uiData.data.titulo}</div>
                       <div><strong>Nº de Slides:</strong> {uiData.data.slides?.length || 0}</div>
                   </div>
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('gerar_relatorio_powerpoint', uiData.data)}
-                          style={{ background: '#8A4B0B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#8A4B0B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <CheckCircle size={16} /> Gerar e Abrir PowerPoint
                       </button>
                   </div>
@@ -284,19 +284,19 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'ImageGenerationCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #5E4B8B', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
+              <div style={{ background: '#fff', border: '1px solid #5E4B8B', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#5E4B8B', marginBottom: '12px', fontWeight: 'bold' }}>
                       <CheckCircle size={18} />
                       Gerar Imagem (DALL-E)
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>Deseja utilizar os créditos OpenAI para gerar esta imagem?</p>
-                  <div style={{ background: '#F5F6F7', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px', fontStyle: 'italic' }}>
+                  <div style={{ background: '#F1F3F4', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px', fontStyle: 'italic' }}>
                       "{uiData.data.prompt}"
                   </div>
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('gerar_imagem', uiData.data)}
-                          style={{ background: '#5E4B8B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#5E4B8B', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <CheckCircle size={16} /> Gerar Imagem
                       </button>
                   </div>
@@ -304,19 +304,19 @@ export default function ChatApp() {
           );
       } else if (uiData.component === 'WhatsAppCard') {
           return (
-              <div style={{ background: '#fff', border: '1px solid #25D366', borderRadius: '2px', padding: '16px', marginTop: '12px' }}>
+              <div style={{ background: '#fff', border: '1px solid #25D366', borderRadius: '8px', padding: '16px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#25D366', marginBottom: '12px', fontWeight: 'bold' }}>
                       <CheckCircle size={18} />
                       Aprovar Envio de WhatsApp
                   </div>
                   <p style={{ fontSize: '13px', marginBottom: '12px' }}>Confirma o envio da mensagem abaixo para o número <strong>{uiData.data.telefone}</strong>?</p>
-                  <div style={{ background: '#E1EEF0', padding: '12px', borderRadius: '2px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ background: '#D3E3FD', padding: '12px', borderRadius: '8px', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {uiData.data.mensagem}
                   </div>
                   <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
                       <button 
                           onClick={() => handleExecuteAction('enviar_mensagem_whatsapp', uiData.data)}
-                          style={{ background: '#25D366', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
+                          style={{ background: '#25D366', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold' }}>
                           <CheckCircle size={16} /> Enviar Mensagem
                       </button>
                   </div>
@@ -416,7 +416,7 @@ export default function ChatApp() {
   };
 
   return (
-    <div style={{ display: 'flex', height: '100%', background: '#F5F6F7' }}>
+    <div style={{ display: 'flex', height: '100%', background: '#F1F3F4' }}>
       
       {/* A coluna das conversas. Era uma pilha de caixas com borda, todas
           iguais, com os titulos a sair fora de uma coluna de 300px. */}
@@ -449,7 +449,7 @@ export default function ChatApp() {
                            if (line.trim().startsWith('![')) {
                               const match = line.match(/\((.*?)\)/);
                               if (match && match[1]) {
-                                 return <img key={i} src={match[1]} alt="Imagem Gerada" style={{ maxWidth: '100%', borderRadius: '2px', marginTop: '8px', border: '1px solid #e0e0e0' }} />;
+                                 return <img key={i} src={match[1]} alt="Imagem Gerada" style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '8px', border: '1px solid #e0e0e0' }} />;
                               }
                            }
                            // Bold styling naive replacement
@@ -503,7 +503,7 @@ export default function ChatApp() {
                 style={{ 
                   flex: 1, 
                   border: '1px solid var(--odoo-border)', 
-                  background: '#F5F6F7', 
+                  background: '#F1F3F4', 
                   padding: '12px 16px', 
                   borderRadius: '24px',
                   fontSize: '14px',
@@ -518,8 +518,8 @@ export default function ChatApp() {
                   type="button" 
                   onClick={toggleListen}
                   style={{ 
-                    background: isListening ? '#BB0000' : '#F5F6F7', 
-                    border: '1px solid ' + (isListening ? '#BB0000' : 'var(--odoo-border)'), 
+                    background: isListening ? '#B3261E' : '#F1F3F4', 
+                    border: '1px solid ' + (isListening ? '#B3261E' : 'var(--odoo-border)'), 
                     cursor: 'pointer', 
                     color: isListening ? '#fff' : 'var(--odoo-text-muted)',
                     width: '44px',
@@ -536,7 +536,7 @@ export default function ChatApp() {
                   {isListening ? <MicOff size={20} /> : <Mic size={20} />}
                 </button>
               <button type="submit" disabled={!inputMessage.trim() || loading} style={{ 
-                background: inputMessage.trim() && !loading ? 'var(--odoo-teal)' : '#D5D7DA', 
+                background: inputMessage.trim() && !loading ? 'var(--odoo-teal)' : '#DADCE0', 
                 border: 'none', 
                 cursor: inputMessage.trim() && !loading ? 'pointer' : 'default', 
                 color: inputMessage.trim() && !loading ? '#fff' : '#adb5bd',
@@ -565,13 +565,13 @@ export default function ChatApp() {
         .ia-msg {
           font-size: 15px;
           line-height: 1.65;
-          color: #1D2D3E;
+          color: #1F1F1F;
         }
 
         .ia-msg-user {
           padding: 11px 16px;
           border-radius: 18px;
-          background: #E1EEF0;
+          background: #D3E3FD;
           color: #0E3F4A;
         }
 
@@ -583,7 +583,7 @@ export default function ChatApp() {
         .ia-msg-system {
           padding: 0;
           font-size: 13px;
-          color: #5B738B;
+          color: #444746;
         }
 
         .ia-msg strong { font-weight: 700; }
@@ -612,13 +612,13 @@ export default function ChatApp() {
         .ia-escrever-barra {
           display: flex; gap: 8px; align-items: center;
           max-width: 760px; margin: 0 auto;
-          background: #F5F6F7;
+          background: #F1F3F4;
           border: 1px solid #E0E2E4;
           border-radius: 26px;
           padding: 5px 7px 5px 6px;
           transition: border-color .15s ease, background .15s ease;
         }
-        .ia-escrever-barra:focus-within { border-color: #0E5A6B; background: #fff; }
+        .ia-escrever-barra:focus-within { border-color: #0B57D0; background: #fff; }
         /* A caixa de texto ja esta dentro da barra: a borda e o fundo dela
            desenhavam uma segunda caixa dentro da primeira. */
         .ia-escrever-barra input[type="text"] {

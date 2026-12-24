@@ -12,10 +12,10 @@ function renderIcon(actionType: string) {
   if (actionType === 'SEND_AUDIO') return <MessageCircle size={15} color="#10b981" />;
   if (actionType === 'SEND_EMAIL') return <Mail size={15} color="#3b82f6" />;
   if (actionType === 'REPLY_MESSAGE') return <Send size={15} color="#0ea5e9" />;
-  if (actionType === 'DELAY') return <Clock size={15} color="#64748b" />;
+  if (actionType === 'DELAY') return <Clock size={15} color="#5f6368" />;
   if (actionType === 'WAIT_REPLY') return <MessageCircleQuestion size={15} color="#0891b2" />;
   if (actionType === 'GOTO_MENU') return <CornerUpLeft size={15} color="#0891b2" />;
-  if (actionType === 'SEND_TEMPLATE') return <LayoutTemplate size={15} color="#0E5A6B" />;
+  if (actionType === 'SEND_TEMPLATE') return <LayoutTemplate size={15} color="#0B57D0" />;
   if (actionType === 'CHECK_SLOTS') return <CalendarSearch size={15} color="#C9992E" />;
   if (actionType === 'CREATE_BOOKING') return <CalendarPlus size={15} color="#C9992E" />;
   if (actionType === 'LIST_BOOKINGS') return <CalendarDays size={15} color="#C9992E" />;
@@ -73,7 +73,7 @@ export default function ActionNode({ id, data, selected }: NodeProps) {
     <div className="automation-node-card" style={{
       width: 200,
       backgroundColor: 'white',
-      border: `1px solid ${selected ? '#0078D4' : '#e2e8f0'}`,
+      border: `1px solid ${selected ? '#0078D4' : '#e3e3e3'}`,
       borderRadius: '10px',
       padding: '10px',
       position: 'relative',

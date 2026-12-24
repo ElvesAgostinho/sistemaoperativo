@@ -588,7 +588,7 @@ function VendaModal({ produtos, onClose, onSaved }: { produtos: Produto[]; onClo
         </button>
 
         {semStock.length > 0 && (
-          <div style={{ padding: '9px 12px', background: 'var(--fin-warn-bg)', color: 'var(--fin-warn-fg)', borderRadius: '2px', fontSize: '12.5px', marginBottom: '12px', lineHeight: 1.6 }}>
+          <div style={{ padding: '9px 12px', background: 'var(--fin-warn-bg)', color: 'var(--fin-warn-fg)', borderRadius: '8px', fontSize: '12.5px', marginBottom: '12px', lineHeight: 1.6 }}>
             {semStock.map(([id, q]) => {
               const p = porId.get(id)!;
               return <div key={id}><b>{p.nome}</b>: só há {Number(p.stock)} em stock e está a vender {q}. A venda regista-se na mesma e o stock fica em {Number(p.stock) - q}.</div>;
@@ -637,7 +637,7 @@ function ResultadoVenda({ resultado, onClose, onWhatsApp }: { resultado: any; on
         <div style={{ fontSize: '14px' }}>Total: <b>{formatKz(resultado.total)}</b>. O stock foi atualizado e a venda entrou nas Transações.</div>
       </div>
       {(resultado.avisos || []).length > 0 && (
-        <div style={{ padding: '9px 12px', background: 'var(--fin-warn-bg)', color: 'var(--fin-warn-fg)', borderRadius: '2px', fontSize: '12.5px', marginBottom: '12px', lineHeight: 1.6 }}>
+        <div style={{ padding: '9px 12px', background: 'var(--fin-warn-bg)', color: 'var(--fin-warn-fg)', borderRadius: '8px', fontSize: '12.5px', marginBottom: '12px', lineHeight: 1.6 }}>
           {resultado.avisos.map((a: string, i: number) => <div key={i}>{a}</div>)}
         </div>
       )}

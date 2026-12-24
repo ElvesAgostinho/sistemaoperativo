@@ -1,201 +1,93 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
 :root {
-  /* Paleta corporativa (inspirada no SAP Fiori) — usada em toda a app via .odoo-* */
-  --odoo-purple: #5B738B;
-  --odoo-purple-hover: #4A5F73;
-  --odoo-teal: #0E5A6B;
-  --odoo-teal-hover: #0A4451;
-  --odoo-bg-gray: #F5F6F7;
-  --odoo-sheet-bg: #FFFFFF;
-  --odoo-border: #D5D7DA;
-  --odoo-text-dark: #1D2D3E;
-  --odoo-text-muted: #5B738B;
-  --odoo-danger: #BB0000;
-  --odoo-success: #107E3E;
-  --odoo-warning: #DF6E0C;
-  --odoo-shell: #0A3B47;
+  /* ── Linguagem visual BusinessOS (estilo das aplicações Google) ──────────
+     Uma só fonte de verdade: os módulos devem usar estas variáveis em vez de
+     cores escritas à mão. */
+  --os-accent: #0B57D0;
+  --os-accent-hover: #0842A0;
+  --os-accent-soft: #D3E3FD;
+  --os-accent-ink: #041E49;
+  --os-accent-8: rgba(11, 87, 208, 0.08);
+
+  --os-bg: #F8FAFD;
+  --os-surface: #FFFFFF;
+  --os-surface-2: #F1F3F4;
+  --os-search: #E9EEF6;
+  --os-hover: rgba(31, 31, 31, 0.06);
+
+  --os-text: #1F1F1F;
+  --os-text-2: #444746;
+  --os-text-3: #747775;
+
+  --os-border: #DADCE0;
+  --os-border-soft: #E3E3E3;
+  --os-outline: #C4C7C5;
+
+  --os-danger: #B3261E;
+  --os-danger-soft: #F9DEDC;
+  --os-success: #146C2E;
+  --os-success-soft: #E6F4EA;
+  --os-warning: #E37400;
+
+  --os-radius-s: 8px;
+  --os-radius-m: 12px;
+  --os-radius-l: 16px;
+  --os-shadow-1: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --os-shadow-2: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+
+  /* Nomes antigos, ainda usados pelos módulos: apontam para a paleta nova. */
+  --odoo-purple: var(--os-text-2);
+  --odoo-purple-hover: var(--os-text);
+  --odoo-teal: var(--os-accent);
+  --odoo-teal-hover: var(--os-accent-hover);
+  --odoo-bg-gray: var(--os-surface-2);
+  --odoo-sheet-bg: var(--os-surface);
+  --odoo-border: var(--os-border);
+  --odoo-text-dark: var(--os-text);
+  --odoo-text-muted: var(--os-text-2);
+  --odoo-danger: var(--os-danger);
+  --odoo-success: var(--os-success);
+  --odoo-warning: var(--os-warning);
+  --odoo-shell: var(--os-bg);
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C4C7C5 transparent;
+}
+
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--odoo-bg-gray);
-  color: var(--odoo-text-dark);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--os-bg);
+  color: var(--os-text);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Odoo Main Layout */
-.odoo-layout {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
-}
+/* ── Componentes comuns (classes .odoo-* usadas pelos módulos) ─────────── */
 
-/* Shell Bar */
-.odoo-topbar {
-  background: var(--odoo-shell);
-  color: white;
-  display: flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  z-index: 1000;
-}
-
-.odoo-app-switcher {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  margin-right: 16px;
-  border-radius: 2px;
-}
-.odoo-app-switcher:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-.odoo-app-switcher svg {
-  width: 20px;
-  height: 20px;
-  fill: white;
-}
-
-.sap-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-family: 'Roboto', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: white;
-  margin-right: 4px;
-}
-
-.odoo-topbar-brand {
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(255,255,255,0.85);
-  margin-right: 32px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.odoo-topnav {
-  display: flex;
-  gap: 2px;
-}
-
-.odoo-nav-link {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 13.5px;
-  font-weight: 500;
-  padding: 8px 14px;
-  cursor: pointer;
-  border-radius: 2px;
-  text-decoration: none;
-  transition: background-color 0.15s;
-}
-.odoo-nav-link:hover {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-.odoo-nav-link.active {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.18);
-  font-weight: 700;
-}
-
-/* Corpo: menu lateral em árvore (SAP Easy Access) + área principal */
-.sap-body {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-}
-.sap-sidebar {
-  width: 220px;
-  flex-shrink: 0;
-  background-color: var(--odoo-sheet-bg);
-  border-right: 1px solid var(--odoo-border);
-  overflow-y: auto;
-  padding: 12px 0;
-}
-.sap-sidebar-label {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--odoo-text-muted);
-  padding: 6px 18px 10px;
-}
-.sap-sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 18px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--odoo-text-dark);
-  cursor: pointer;
-  border-left: 3px solid transparent;
-  transition: background-color 0.1s;
-}
-.sap-sidebar-item svg { flex-shrink: 0; color: var(--odoo-text-muted); }
-.sap-sidebar-item:hover { background-color: var(--odoo-bg-gray); }
-.sap-sidebar-item.active {
-  background-color: #E1EEF0;
-  border-left-color: var(--odoo-teal);
-  font-weight: 700;
-  color: var(--odoo-teal);
-}
-.sap-sidebar-item.active svg { color: var(--odoo-teal); }
-
-.sap-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background-color: white;
-}
-.sap-welcome {
-  padding: 48px;
-}
-.sap-welcome h1 {
-  font-family: 'Roboto', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--odoo-text-dark);
-  margin: 0 0 8px;
-}
-.sap-welcome p {
-  font-size: 13.5px;
-  color: var(--odoo-text-muted);
-  margin: 0;
-}
-
-/* Submenu Bar (Control Panel) */
+/* Barra de título de um ecrã */
 .odoo-control-panel {
-  background-color: var(--odoo-sheet-bg);
-  border-bottom: 1px solid var(--odoo-border);
-  padding: 10px 16px;
+  background-color: var(--os-surface);
+  border-bottom: 1px solid var(--os-border-soft);
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 40px;
+  gap: 12px;
+  min-height: 64px;
+  flex-wrap: wrap;
 }
 .odoo-breadcrumb {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 400;
-  color: var(--odoo-text-dark);
+  color: var(--os-text);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -203,21 +95,22 @@ body {
 .odoo-control-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
-/* Main Content Area */
 .odoo-content-area {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 24px;
   display: flex;
   justify-content: center;
 }
 
-/* Form Sheet */
+/* Folha de formulário */
 .odoo-form-sheet {
-  background-color: var(--odoo-sheet-bg);
-  border: 1px solid var(--odoo-border);
+  background-color: var(--os-surface);
+  border: 1px solid var(--os-border-soft);
+  border-radius: var(--os-radius-m);
   width: 100%;
   max-width: 900px;
   padding: 24px 32px;
@@ -225,125 +118,206 @@ body {
   flex-direction: column;
 }
 
-/* Status Bar in Form */
 .odoo-statusbar {
   display: flex;
   justify-content: flex-end;
-  border-bottom: 1px solid var(--odoo-border);
+  gap: 4px;
+  border-bottom: 1px solid var(--os-border-soft);
   margin: -24px -32px 24px -32px;
-  padding: 8px 32px;
-  background-color: var(--odoo-bg-gray);
+  padding: 10px 24px;
+  background-color: var(--os-surface);
+  border-radius: var(--os-radius-m) var(--os-radius-m) 0 0;
 }
 .odoo-status-badge {
-  padding: 6px 16px;
+  padding: 6px 14px;
   background-color: transparent;
-  color: var(--odoo-text-muted);
-  font-size: 12.5px;
-  text-transform: uppercase;
+  color: var(--os-text-2);
+  font-size: 13px;
   font-weight: 500;
-  border-left: 1px solid var(--odoo-border);
-  position: relative;
+  border-radius: 16px;
 }
 .odoo-status-badge.active {
-  color: var(--odoo-teal);
-  font-weight: 700;
+  background-color: var(--os-accent-soft);
+  color: var(--os-accent-ink);
 }
 
-/* Buttons */
+/* Botões: contorno (normal) e cheio (principal), em forma de pílula */
 .odoo-btn {
-  background-color: var(--odoo-sheet-bg);
-  color: var(--odoo-text-dark);
-  border: 1px solid var(--odoo-border);
-  padding: 6px 14px;
-  font-size: 13.5px;
+  background-color: var(--os-surface);
+  color: var(--os-accent);
+  border: 1px solid var(--os-outline);
+  min-height: 36px;
+  padding: 7px 18px;
+  font-size: 14px;
   font-family: inherit;
-  cursor: pointer;
-  border-radius: 2px;
   font-weight: 500;
-  transition: background-color 0.1s, border-color 0.1s;
+  line-height: 20px;
+  cursor: pointer;
+  border-radius: 18px;
+  transition: background-color 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 .odoo-btn:hover {
-  background-color: var(--odoo-bg-gray);
-  border-color: var(--odoo-teal);
+  background-color: var(--os-accent-8);
+  border-color: var(--os-outline);
+}
+.odoo-btn:disabled {
+  color: rgba(31, 31, 31, 0.38);
+  border-color: rgba(31, 31, 31, 0.12);
+  background-color: transparent;
+  cursor: not-allowed;
 }
 .odoo-btn-primary {
-  background-color: var(--odoo-teal);
-  color: white;
-  border-color: var(--odoo-teal);
+  background-color: var(--os-accent);
+  color: #FFFFFF;
+  border-color: var(--os-accent);
 }
 .odoo-btn-primary:hover {
-  background-color: var(--odoo-teal-hover);
-  border-color: var(--odoo-teal-hover);
+  background-color: var(--os-accent-hover);
+  border-color: var(--os-accent-hover);
+  box-shadow: var(--os-shadow-1);
+}
+.odoo-btn-primary:disabled {
+  background-color: rgba(31, 31, 31, 0.12);
+  border-color: transparent;
+  color: rgba(31, 31, 31, 0.38);
+  box-shadow: none;
+}
+.odoo-btn:focus-visible {
+  outline: 2px solid var(--os-accent);
+  outline-offset: 2px;
 }
 
-/* Form Groups & Inputs */
+/* Campos */
 .odoo-form-group {
   display: flex;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   align-items: center;
 }
 .odoo-label {
   width: 30%;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--odoo-text-dark);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--os-text-2);
   padding-right: 16px;
   text-align: left;
 }
 .odoo-input, .odoo-textarea {
   flex: 1;
-  border: 1px solid var(--odoo-border);
-  border-radius: 2px;
-  padding: 6px 8px;
-  font-size: 13.5px;
+  border: 1px solid var(--os-outline);
+  border-radius: var(--os-radius-s);
+  padding: 9px 12px;
+  font-size: 14px;
   font-family: inherit;
-  color: var(--odoo-text-dark);
-  background: white;
-  transition: border-color 0.15s;
+  color: var(--os-text);
+  background: var(--os-surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.odoo-input:hover, .odoo-textarea:hover {
+  border-color: var(--os-text-3);
 }
 .odoo-input:focus, .odoo-textarea:focus {
   outline: none;
-  border-color: var(--odoo-teal);
+  border-color: var(--os-accent);
+  box-shadow: 0 0 0 1px var(--os-accent);
 }
 .odoo-textarea {
   resize: vertical;
-  min-height: 60px;
+  min-height: 72px;
 }
 .odoo-input[type="file"] {
   border: none;
   padding: 0;
   font-size: 13px;
+  box-shadow: none;
 }
 
-/* Tabelas (List View) */
+/* Tabelas (lista) */
 .odoo-table {
   width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  border: 1px solid var(--odoo-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--os-surface);
+  border: 1px solid var(--os-border-soft);
+  border-radius: var(--os-radius-m);
   margin-top: 16px;
 }
 .odoo-table th {
-  background-color: var(--odoo-bg-gray);
-  color: var(--odoo-text-muted);
-  font-weight: 700;
+  background-color: var(--os-surface);
+  color: var(--os-text-2);
+  font-weight: 500;
   text-align: left;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--odoo-border);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--os-border-soft);
+  font-size: 13px;
 }
+.odoo-table th:first-child { border-top-left-radius: var(--os-radius-m); }
+.odoo-table th:last-child { border-top-right-radius: var(--os-radius-m); }
 .odoo-table td {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--odoo-border);
-  color: var(--odoo-text-dark);
-  font-size: 13.5px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--os-border-soft);
+  color: var(--os-text);
+  font-size: 14px;
   vertical-align: middle;
 }
 .odoo-table tr:last-child td {
   border-bottom: none;
 }
-.odoo-table tr:hover {
-  background-color: var(--odoo-bg-gray);
+.odoo-table tr:last-child td:first-child { border-bottom-left-radius: var(--os-radius-m); }
+.odoo-table tr:last-child td:last-child { border-bottom-right-radius: var(--os-radius-m); }
+.odoo-table tbody tr:hover td {
+  background-color: var(--os-bg);
+}
+
+/* ── Avisos (substituem o alert) ───────────────────────────────────────── */
+.os-avisos {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(560px, calc(100vw - 48px));
+  pointer-events: none;
+}
+.os-aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 4px 8px 4px 16px;
+  background: #303030;
+  color: #F2F2F2;
+  border-radius: 4px;
+  box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2), 0 6px 10px rgba(0, 0, 0, 0.14), 0 1px 18px rgba(0, 0, 0, 0.12);
+  font: 14px/20px 'Roboto', sans-serif;
+  animation: os-aviso-entra 0.18s ease-out;
+  transition: opacity 0.18s;
+}
+.os-aviso.saindo { opacity: 0; }
+.os-aviso-texto {
+  flex: 1;
+  padding: 10px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.os-aviso-fechar {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #A8C7FA;
+  font: 500 14px 'Roboto', sans-serif;
+  cursor: pointer;
+}
+.os-aviso-fechar:hover { background: rgba(168, 199, 250, 0.12); }
+@keyframes os-aviso-entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .os-avisos { left: 8px; right: 8px; bottom: 8px; max-width: none; }
 }

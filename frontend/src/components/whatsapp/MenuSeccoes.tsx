@@ -55,8 +55,8 @@ export default function MenuSeccoes({ actual, aoEscolher, podeVerAuditoria }: {
         style={{
           display: 'inline-flex', alignItems: 'center', gap: '7px',
           padding: '6px 10px', borderRadius: '7px',
-          border: '1px solid ' + (aberto ? '#0E5A6B' : 'transparent'),
-          background: aberto ? '#E1EEF0' : 'transparent',
+          border: '1px solid ' + (aberto ? '#0B57D0' : 'transparent'),
+          background: aberto ? '#D3E3FD' : 'transparent',
           color: '#54656F', cursor: 'pointer', fontSize: '13px', fontFamily: 'inherit',
           transition: 'background .15s ease, border-color .15s ease',
         }}
@@ -70,7 +70,7 @@ export default function MenuSeccoes({ actual, aoEscolher, podeVerAuditoria }: {
       {aberto && (
         <div style={{
           position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 60,
-          background: '#fff', border: '1px solid #E7E9EB', borderRadius: '8px',
+          background: '#fff', border: '1px solid #E8EAED', borderRadius: '8px',
           boxShadow: '0 8px 24px rgba(11,20,26,.16)', padding: '5px', minWidth: '248px',
         }}>
           {visiveis.map(s => {
@@ -83,24 +83,24 @@ export default function MenuSeccoes({ actual, aoEscolher, podeVerAuditoria }: {
                 style={{
                   display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%',
                   padding: '9px 11px', borderRadius: '6px', border: 'none', textAlign: 'left',
-                  background: activa ? '#E1EEF0' : 'transparent',
+                  background: activa ? '#D3E3FD' : 'transparent',
                   cursor: 'pointer', fontFamily: 'inherit',
                   transition: 'background .12s ease',
                 }}
                 onMouseEnter={e => { if (!activa) e.currentTarget.style.background = '#F5F6F6'; }}
                 onMouseLeave={e => { if (!activa) e.currentTarget.style.background = 'transparent'; }}
               >
-                <Icone size={17} color={activa ? '#0E5A6B' : '#54656F'} style={{ flexShrink: 0, marginTop: '1px' }} />
+                <Icone size={17} color={activa ? '#0B57D0' : '#54656F'} style={{ flexShrink: 0, marginTop: '1px' }} />
                 <span style={{ minWidth: 0, flex: 1 }}>
                   <span style={{
                     display: 'block', fontSize: '13.5px',
-                    color: activa ? '#0E5A6B' : '#111B21', fontWeight: activa ? 700 : 500,
+                    color: activa ? '#0B57D0' : '#111B21', fontWeight: activa ? 700 : 500,
                   }}>{s.nome}</span>
                   <span style={{ display: 'block', fontSize: '11.5px', color: '#8696A0', marginTop: '1px' }}>
                     {s.nota}
                   </span>
                 </span>
-                {activa && <Check size={15} color="#0E5A6B" style={{ flexShrink: 0, marginTop: '2px' }} />}
+                {activa && <Check size={15} color="#0B57D0" style={{ flexShrink: 0, marginTop: '2px' }} />}
               </button>
             );
           })}

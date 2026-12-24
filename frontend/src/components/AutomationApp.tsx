@@ -208,7 +208,7 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
   };
 
   return (
-    <div style={{ display: 'flex', height: '100%', backgroundColor: '#F5F6F7', position: 'relative', overflow: 'hidden' }}>
+    <div style={{ display: 'flex', height: '100%', backgroundColor: '#F1F3F4', position: 'relative', overflow: 'hidden' }}>
 
       {/* Sidebar - Lista de Automações (colapsável, sobretudo útil em ecrãs estreitos/telemóvel) */}
       <div style={{
@@ -227,19 +227,19 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
             <button
               onClick={onVoltar}
               title="Voltar ao menu principal"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 10px', marginBottom: '12px', borderRadius: '2px', border: '1px solid var(--odoo-border)', background: 'white', color: '#1D2D3E', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 10px', marginBottom: '12px', borderRadius: '8px', border: '1px solid var(--odoo-border)', background: 'white', color: '#1F1F1F', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
             >
               <ArrowLeft size={14} /> Voltar
             </button>
           )}
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-            <h2 style={{ margin: 0, fontSize: '18px', color: '#1D2D3E', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Zap size={20} color="#0E5A6B" /> Autopilot
+            <h2 style={{ margin: 0, fontSize: '18px', color: '#1F1F1F', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Zap size={20} color="#0B57D0" /> Autopilot
             </h2>
             <button
               onClick={() => setHelpOpen(true)}
               title="Manual — como construir um fluxo"
-              style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#E1EEF0', border: '1px solid #bae6fd', color: '#0E5A6B', borderRadius: '2px', padding: '5px 9px', cursor: 'pointer', fontSize: '11px', fontWeight: 'bold' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#D3E3FD', border: '1px solid #bae6fd', color: '#0B57D0', borderRadius: '8px', padding: '5px 9px', cursor: 'pointer', fontSize: '11px', fontWeight: 'bold' }}
             >
               <HelpCircle size={13} /> Ajuda
             </button>
@@ -247,7 +247,7 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
           <button
             onClick={() => setDisparosAberto(true)}
             title="Pôr um fluxo a correr para um grupo de contactos, sem esperar que escrevam"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', width: '100%', marginTop: '10px', background: 'white', border: '1px solid #0E5A6B', color: '#0E5A6B', borderRadius: '2px', padding: '7px 9px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', width: '100%', marginTop: '10px', background: 'white', border: '1px solid #0B57D0', color: '#0B57D0', borderRadius: '8px', padding: '7px 9px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
           >
             <Send size={13} /> Disparar um fluxo
           </button>
@@ -260,9 +260,9 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
               key={auto.id}
               style={{
                 padding: '12px',
-                backgroundColor: selectedId === auto.id ? '#E1EEF0' : 'white',
-                border: selectedId === auto.id ? '1px solid #0E5A6B' : '1px solid var(--odoo-border)',
-                borderRadius: '2px',
+                backgroundColor: selectedId === auto.id ? '#D3E3FD' : 'white',
+                border: selectedId === auto.id ? '1px solid #0B57D0' : '1px solid var(--odoo-border)',
+                borderRadius: '8px',
                 marginBottom: '8px',
                 cursor: 'pointer',
                 display: 'flex',
@@ -275,15 +275,15 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
               <div
                 onClick={(e) => toggleAutomation(e, auto.id, auto.ativo)}
                 style={{
-                  backgroundColor: auto.ativo ? '#DCEEE2' : '#E7E9EB',
+                  backgroundColor: auto.ativo ? '#E6F4EA' : '#E8EAED',
                   padding: '8px',
                   borderRadius: '50%',
                   cursor: 'pointer',
-                  border: auto.ativo ? '1px solid #DCEEE2' : '1px solid #D5D7DA'
+                  border: auto.ativo ? '1px solid #E6F4EA' : '1px solid #DADCE0'
                 }}
                 title={auto.ativo ? 'Desativar Automação' : 'Ativar Automação'}
               >
-                <Zap size={16} color={auto.ativo ? '#107E3E' : '#8996A3'} />
+                <Zap size={16} color={auto.ativo ? '#146C2E' : '#747775'} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 {editingId === auto.id ? (
@@ -296,17 +296,17 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
                       onKeyDown={(e) => { if (e.key === 'Escape') cancelRenaming(); }}
                       disabled={isRenaming}
                       autoFocus
-                      style={{ flex: 1, minWidth: 0, fontSize: '13px', fontWeight: 'bold', padding: '4px 6px', borderRadius: '2px', border: '1px solid #0E5A6B' }}
+                      style={{ flex: 1, minWidth: 0, fontSize: '13px', fontWeight: 'bold', padding: '4px 6px', borderRadius: '8px', border: '1px solid #0B57D0' }}
                     />
-                    <button type="submit" disabled={isRenaming} title="Guardar nome" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', color: '#107E3E' }}>
+                    <button type="submit" disabled={isRenaming} title="Guardar nome" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', color: '#146C2E' }}>
                       <Check size={16} />
                     </button>
-                    <button type="button" onClick={cancelRenaming} title="Cancelar" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', color: '#8996A3' }}>
+                    <button type="button" onClick={cancelRenaming} title="Cancelar" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', color: '#747775' }}>
                       <X size={16} />
                     </button>
                   </form>
                 ) : (
-                  <div title={auto.nome} style={{ fontSize: '13px', fontWeight: 'bold', color: '#1D2D3E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} onDoubleClick={(e) => startRenaming(e, auto)}>
+                  <div title={auto.nome} style={{ fontSize: '13px', fontWeight: 'bold', color: '#1F1F1F', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} onDoubleClick={(e) => startRenaming(e, auto)}>
                     {auto.nome}
                   </div>
                 )}
@@ -316,14 +316,14 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
                 <>
                   <button
                     onClick={(e) => startRenaming(e, auto)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#5B738B', opacity: 0.7 }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#444746', opacity: 0.7 }}
                     title="Renomear Automação"
                   >
                     <Pencil size={15} />
                   </button>
                   <button
                     onClick={(e) => deleteAutomation(e, auto.id)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#BB0000', opacity: 0.7 }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#B3261E', opacity: 0.7 }}
                     title="Eliminar Automação"
                   >
                     <Trash2 size={16} />
@@ -358,8 +358,8 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
         style={{
           position: 'absolute', top: 16, left: sidebarOpen ? 316 : 16, zIndex: 20,
           width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'white', border: '1px solid var(--odoo-border)', borderRadius: '2px',
-          cursor: 'pointer', boxShadow: '0 2px 6px rgba(0,0,0,0.08)', color: '#5B738B',
+          background: 'white', border: '1px solid var(--odoo-border)', borderRadius: '8px',
+          cursor: 'pointer', boxShadow: '0 2px 6px rgba(0,0,0,0.08)', color: '#444746',
           transition: 'left 0.18s ease'
         }}
       >
@@ -374,7 +374,7 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
           // já posiciona de forma absoluta no seu próprio espaço.
           <div style={{
             margin: '12px 12px 0', flexShrink: 0,
-            background: '#FCEFDD', border: '1px solid #8A4B0B', borderRadius: '2px',
+            background: '#FCEFDD', border: '1px solid #8A4B0B', borderRadius: '8px',
             padding: '10px 14px', display: 'flex', alignItems: 'flex-start', gap: '10px',
             boxShadow: '0 2px 8px rgba(0,0,0,0.06)', fontSize: '12.5px', color: '#92400e'
           }}>
@@ -403,9 +403,9 @@ export default function AutomationApp({ onVoltar }: { onVoltar?: () => void }) {
             onSave={handleSaveGraph}
           />
         ) : (
-          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#8996A3' }}>
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#747775' }}>
             <Zap size={64} style={{ marginBottom: '16px', opacity: 0.5 }} />
-            <h3 style={{ margin: 0, color: '#5B738B' }}>Selecione um Fluxo</h3>
+            <h3 style={{ margin: 0, color: '#444746' }}>Selecione um Fluxo</h3>
             <p style={{ fontSize: '14px' }}>Ou crie uma nova automação para editar no canvas visual.</p>
           </div>
         )}

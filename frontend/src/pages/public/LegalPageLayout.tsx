@@ -4,11 +4,11 @@ import { LogoMark } from '../../components/BrandLogo';
 
 const FONT_DISPLAY = "'Roboto', 'Segoe UI', sans-serif";
 const FONT_BODY = "'Roboto', 'Segoe UI', sans-serif";
-const ACCENT = '#0E5A6B';
-const ACCENT_SOFT = '#E1EEF0';
-const INK = '#1D2D3E';
-const INK_MUTED = '#5B738B';
-const BORDER = '#D5D7DA';
+const ACCENT = '#0B57D0';
+const ACCENT_SOFT = '#D3E3FD';
+const INK = '#1F1F1F';
+const INK_MUTED = '#444746';
+const BORDER = '#DADCE0';
 
 interface LegalPageLayoutProps {
     titulo: string;
@@ -20,8 +20,8 @@ const linkStyle: CSSProperties = { color: ACCENT, fontWeight: 600, textDecoratio
 
 export default function LegalPageLayout({ titulo, ultimaAtualizacao, children }: LegalPageLayoutProps) {
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: '#F5F6F7', fontFamily: FONT_BODY, color: INK }}>
-            <header style={{ backgroundColor: '#0A3B47', padding: '18px 24px', display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div style={{ minHeight: '100vh', backgroundColor: '#F1F3F4', fontFamily: FONT_BODY, color: INK }}>
+            <header style={{ backgroundColor: '#062E6F', padding: '18px 24px', display: 'flex', alignItems: 'center', gap: '14px' }}>
                 <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'white', textDecoration: 'none' }}>
                     <LogoMark size={28} />
                     <span style={{ fontFamily: FONT_DISPLAY, fontSize: '16px', fontWeight: 700 }}>BusinessOS</span>
@@ -35,7 +35,7 @@ export default function LegalPageLayout({ titulo, ultimaAtualizacao, children }:
                 <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: '26px', fontWeight: 700, margin: '0 0 6px 0' }}>{titulo}</h1>
                 <p style={{ color: INK_MUTED, fontSize: '13.5px', margin: '0 0 28px 0' }}>Última atualização: {ultimaAtualizacao}</p>
 
-                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', backgroundColor: ACCENT_SOFT, border: `1px solid ${BORDER}`, borderRadius: '2px', padding: '16px 18px', marginBottom: '36px' }}>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', backgroundColor: ACCENT_SOFT, border: `1px solid ${BORDER}`, borderRadius: '8px', padding: '16px 18px', marginBottom: '36px' }}>
                     <ShieldAlert size={18} color={ACCENT} style={{ flexShrink: 0, marginTop: '2px' }} />
                     <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: INK }}>
                         Este documento é um modelo geral, escrito para refletir com precisão como o BusinessOS funciona hoje.

@@ -69,19 +69,19 @@ export default function AnexosPicker({ anexos, onChange }: { anexos: Anexo[]; on
       onDragLeave={() => setAArrastar(false)}
       onDrop={e => { e.preventDefault(); setAArrastar(false); if (e.dataTransfer.files?.length) carregar(e.dataTransfer.files); }}
       style={{
-        border: `1px dashed ${aArrastar ? '#0E5A6B' : '#D5D7DA'}`,
-        background: aArrastar ? '#E1EEF0' : 'transparent',
-        borderRadius: '2px', padding: '12px', transition: 'background 0.15s'
+        border: `1px dashed ${aArrastar ? '#0B57D0' : '#DADCE0'}`,
+        background: aArrastar ? '#D3E3FD' : 'transparent',
+        borderRadius: '8px', padding: '12px', transition: 'background 0.15s'
       }}
     >
       <input ref={input} type="file" multiple style={{ display: 'none' }} onChange={e => e.target.files && carregar(e.target.files)} />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
         <button type="button" onClick={() => input.current?.click()}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 12px', border: '1px solid #D5D7DA', background: 'white', borderRadius: '2px', cursor: 'pointer', fontSize: '13px', color: '#1D2D3E' }}>
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 12px', border: '1px solid #DADCE0', background: 'white', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', color: '#1F1F1F' }}>
           <Paperclip size={14} /> Anexar ficheiro
         </button>
-        <span style={{ fontSize: '12px', color: '#8996A3' }}>
+        <span style={{ fontSize: '12px', color: '#747775' }}>
           ou arraste para aqui{total > 0 ? ` · ${legivel(total)} no total` : ''}
         </span>
       </div>
@@ -89,26 +89,26 @@ export default function AnexosPicker({ anexos, onChange }: { anexos: Anexo[]; on
       {(anexos.length > 0 || aCarregar.length > 0) && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
           {anexos.map((a, i) => (
-            <div key={a.caminho + i} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 10px', background: '#F5F6F7', border: '1px solid #E7E9EB', borderRadius: '2px', maxWidth: '100%' }}>
-              {a.tipo?.startsWith('image/') ? <ImagemIcon size={14} color="#0E5A6B" /> : <FileText size={14} color="#5B738B" />}
-              <span style={{ fontSize: '12.5px', color: '#1D2D3E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '220px' }}>{a.nome}</span>
-              {!!a.tamanho && <span style={{ fontSize: '11px', color: '#8996A3' }}>{legivel(a.tamanho)}</span>}
+            <div key={a.caminho + i} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 10px', background: '#F1F3F4', border: '1px solid #E8EAED', borderRadius: '8px', maxWidth: '100%' }}>
+              {a.tipo?.startsWith('image/') ? <ImagemIcon size={14} color="#0B57D0" /> : <FileText size={14} color="#444746" />}
+              <span style={{ fontSize: '12.5px', color: '#1F1F1F', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '220px' }}>{a.nome}</span>
+              {!!a.tamanho && <span style={{ fontSize: '11px', color: '#747775' }}>{legivel(a.tamanho)}</span>}
               <button type="button" onClick={() => onChange(anexos.filter((_, j) => j !== i))} title="Tirar este anexo"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#8996A3', display: 'flex', padding: 0 }}>
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#747775', display: 'flex', padding: 0 }}>
                 <X size={13} />
               </button>
             </div>
           ))}
           {aCarregar.map(n => (
-            <div key={n} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 10px', background: '#F5F6F7', border: '1px solid #E7E9EB', borderRadius: '2px' }}>
-              <Loader size={13} className="spin" color="#0E5A6B" />
-              <span style={{ fontSize: '12.5px', color: '#5B738B' }}>{n}</span>
+            <div key={n} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 10px', background: '#F1F3F4', border: '1px solid #E8EAED', borderRadius: '8px' }}>
+              <Loader size={13} className="spin" color="#0B57D0" />
+              <span style={{ fontSize: '12.5px', color: '#444746' }}>{n}</span>
             </div>
           ))}
         </div>
       )}
 
-      {erro && <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#BB0000' }}>{erro}</div>}
+      {erro && <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#B3261E' }}>{erro}</div>}
     </div>
   );
 }

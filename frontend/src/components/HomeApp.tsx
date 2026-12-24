@@ -147,7 +147,7 @@ export default function HomeApp({ modules, onLaunch }: HomeAppProps) {
           <div style={{ height: '30px', marginTop: '15px', display: 'flex', alignItems: 'flex-end', gap: '4px' }}>
             {/* Fake Sparkline Graph */}
             {[40, 50, 35, 60, 45, 80, 100].map((h, i) => (
-              <div key={i} style={{ flex: 1, background: 'rgba(255,255,255,0.5)', borderRadius: '2px', height: `${h}%` }}></div>
+              <div key={i} style={{ flex: 1, background: 'rgba(255,255,255,0.5)', borderRadius: '8px', height: `${h}%` }}></div>
             ))}
           </div>
         </div>

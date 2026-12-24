@@ -3,13 +3,13 @@ import { Briefcase, MapPin, Clock, Search, ArrowRight, Wallet } from 'lucide-rea
 
 const FONT_DISPLAY = "'Roboto', 'Segoe UI', sans-serif";
 const FONT_BODY = "'Roboto', 'Segoe UI', sans-serif";
-const ACCENT = '#0E5A6B';
-const ACCENT_SOFT = '#E1EEF0';
-const INK = '#1D2D3E';
-const INK_MUTED = '#5B738B';
-const BORDER = '#D5D7DA';
-const CANVAS = '#F5F6F7';
-const SHELL = '#0A3B47';
+const ACCENT = '#0B57D0';
+const ACCENT_SOFT = '#D3E3FD';
+const INK = '#1F1F1F';
+const INK_MUTED = '#444746';
+const BORDER = '#DADCE0';
+const CANVAS = '#F1F3F4';
+const SHELL = '#062E6F';
 
 interface Vaga {
     id: string;
@@ -86,7 +86,7 @@ const PortalCarreiras = () => {
     }
     if (error) {
         return (
-            <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_BODY, color: '#BB0000', backgroundColor: 'white' }}>
+            <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_BODY, color: '#B3261E', backgroundColor: 'white' }}>
                 {error}
             </div>
         );

@@ -88,28 +88,28 @@ export default function PortalAfiliado() {
 
   if (!afiliado) {
     return (
-      <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F5F6F7', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ backgroundColor: 'white', padding: '40px', borderRadius: '2px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)', width: '100%', maxWidth: '400px' }}>
+      <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F1F3F4', fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ backgroundColor: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)', width: '100%', maxWidth: '400px' }}>
           <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-            <div style={{ display: 'inline-flex', padding: '12px', backgroundColor: '#107E3E', borderRadius: '2px', marginBottom: '16px' }}>
+            <div style={{ display: 'inline-flex', padding: '12px', backgroundColor: '#146C2E', borderRadius: '8px', marginBottom: '16px' }}>
               <TrendingUp color="white" size={32} />
             </div>
-            <h2 style={{ margin: 0, color: '#1D2D3E', fontSize: '24px' }}>Portal do Afiliado</h2>
-            <p style={{ margin: '8px 0 0 0', color: '#5B738B' }}>Aceda à sua área de parceiro</p>
+            <h2 style={{ margin: 0, color: '#1F1F1F', fontSize: '24px' }}>Portal do Afiliado</h2>
+            <p style={{ margin: '8px 0 0 0', color: '#444746' }}>Aceda à sua área de parceiro</p>
           </div>
           
-          {error && <div style={{ padding: '12px', backgroundColor: '#F6DEDE', color: '#BB0000', borderRadius: '2px', marginBottom: '20px', fontSize: '14px', textAlign: 'center' }}>{error}</div>}
+          {error && <div style={{ padding: '12px', backgroundColor: '#F9DEDC', color: '#B3261E', borderRadius: '8px', marginBottom: '20px', fontSize: '14px', textAlign: 'center' }}>{error}</div>}
           
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '14px', fontWeight: 500, color: '#5B738B', marginBottom: '8px' }}>Email</label>
-              <input required type="email" value={email} onChange={e => setEmail(e.target.value)} style={{ width: '100%', padding: '12px', borderRadius: '2px', border: '1px solid #D5D7DA', outline: 'none', transition: 'border 0.2s' }} />
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: 500, color: '#444746', marginBottom: '8px' }}>Email</label>
+              <input required type="email" value={email} onChange={e => setEmail(e.target.value)} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #DADCE0', outline: 'none', transition: 'border 0.2s' }} />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '14px', fontWeight: 500, color: '#5B738B', marginBottom: '8px' }}>Palavra-Passe</label>
-              <input required type="password" value={senha} onChange={e => setSenha(e.target.value)} style={{ width: '100%', padding: '12px', borderRadius: '2px', border: '1px solid #D5D7DA', outline: 'none' }} />
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: 500, color: '#444746', marginBottom: '8px' }}>Palavra-Passe</label>
+              <input required type="password" value={senha} onChange={e => setSenha(e.target.value)} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #DADCE0', outline: 'none' }} />
             </div>
-            <button type="submit" style={{ width: '100%', padding: '14px', backgroundColor: '#107E3E', color: 'white', border: 'none', borderRadius: '2px', fontWeight: 600, fontSize: '16px', cursor: 'pointer', marginTop: '10px' }}>
+            <button type="submit" style={{ width: '100%', padding: '14px', backgroundColor: '#146C2E', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 600, fontSize: '16px', cursor: 'pointer', marginTop: '10px' }}>
               Entrar
             </button>
           </form>
@@ -122,16 +122,16 @@ export default function PortalAfiliado() {
   const linkWa = `https://wa.me/244900000000?text=Olá, quero saber mais sobre o sistema. (Ref: ${afiliado.codigo_referencia})`;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#F5F6F7', fontFamily: 'Inter, sans-serif' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#F1F3F4', fontFamily: 'Inter, sans-serif' }}>
       {/* HEADER */}
-      <header style={{ backgroundColor: 'white', borderBottom: '1px solid #D5D7DA', padding: '16px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <header style={{ backgroundColor: 'white', borderBottom: '1px solid #DADCE0', padding: '16px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ padding: '8px', backgroundColor: '#107E3E', borderRadius: '2px' }}><TrendingUp color="white" size={20} /></div>
-          <h1 style={{ margin: 0, fontSize: '20px', color: '#1D2D3E' }}>Portal do Parceiro</h1>
+          <div style={{ padding: '8px', backgroundColor: '#146C2E', borderRadius: '8px' }}><TrendingUp color="white" size={20} /></div>
+          <h1 style={{ margin: 0, fontSize: '20px', color: '#1F1F1F' }}>Portal do Parceiro</h1>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <span style={{ fontWeight: 500, color: '#5B738B' }}>Olá, {afiliado.nome}</span>
-          <button onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px', backgroundColor: '#E7E9EB', color: '#5B738B', border: 'none', borderRadius: '2px', cursor: 'pointer', fontWeight: 500 }}>
+          <span style={{ fontWeight: 500, color: '#444746' }}>Olá, {afiliado.nome}</span>
+          <button onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px', backgroundColor: '#E8EAED', color: '#444746', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 500 }}>
             <LogOut size={16} /> Sair
           </button>
         </div>
@@ -141,30 +141,30 @@ export default function PortalAfiliado() {
         
         {/* STATS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '32px' }}>
-          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '2px', border: '1px solid #D5D7DA', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', border: '1px solid #DADCE0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div style={{ padding: '10px', backgroundColor: '#DCEEE2', borderRadius: '2px', color: '#107E3E' }}><DollarSign size={24} /></div>
-              <h3 style={{ margin: 0, fontSize: '16px', color: '#5B738B' }}>Ganhos Aprovados</h3>
+              <div style={{ padding: '10px', backgroundColor: '#E6F4EA', borderRadius: '8px', color: '#146C2E' }}><DollarSign size={24} /></div>
+              <h3 style={{ margin: 0, fontSize: '16px', color: '#444746' }}>Ganhos Aprovados</h3>
             </div>
-            <p style={{ fontSize: '32px', fontWeight: 'bold', margin: 0, color: '#1D2D3E' }}>
+            <p style={{ fontSize: '32px', fontWeight: 'bold', margin: 0, color: '#1F1F1F' }}>
               {new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(stats?.ganhos_aprovados || 0)}
             </p>
           </div>
-          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '2px', border: '1px solid #D5D7DA', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', border: '1px solid #DADCE0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div style={{ padding: '10px', backgroundColor: '#FCEFDD', borderRadius: '2px', color: '#8A4B0B' }}><TrendingUp size={24} /></div>
-              <h3 style={{ margin: 0, fontSize: '16px', color: '#5B738B' }}>Ganhos Pendentes</h3>
+              <div style={{ padding: '10px', backgroundColor: '#FCEFDD', borderRadius: '8px', color: '#8A4B0B' }}><TrendingUp size={24} /></div>
+              <h3 style={{ margin: 0, fontSize: '16px', color: '#444746' }}>Ganhos Pendentes</h3>
             </div>
-            <p style={{ fontSize: '32px', fontWeight: 'bold', margin: 0, color: '#1D2D3E' }}>
+            <p style={{ fontSize: '32px', fontWeight: 'bold', margin: 0, color: '#1F1F1F' }}>
               {new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(stats?.ganhos_pendentes || 0)}
             </p>
           </div>
-          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '2px', border: '1px solid #D5D7DA', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', border: '1px solid #DADCE0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div style={{ padding: '10px', backgroundColor: '#E1EEF0', borderRadius: '2px', color: '#0E5A6B' }}><Users size={24} /></div>
-              <h3 style={{ margin: 0, fontSize: '16px', color: '#5B738B' }}>Leads Gerados (Negócios)</h3>
+              <div style={{ padding: '10px', backgroundColor: '#D3E3FD', borderRadius: '8px', color: '#0B57D0' }}><Users size={24} /></div>
+              <h3 style={{ margin: 0, fontSize: '16px', color: '#444746' }}>Leads Gerados (Negócios)</h3>
             </div>
-            <p style={{ fontSize: '32px', fontWeight: 'bold', margin: 0, color: '#1D2D3E' }}>
+            <p style={{ fontSize: '32px', fontWeight: 'bold', margin: 0, color: '#1F1F1F' }}>
               {stats?.leads_gerados || 0}
             </p>
           </div>
@@ -173,29 +173,29 @@ export default function PortalAfiliado() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
           {/* LINKS DE RASTREIO */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '2px', border: '1px solid #D5D7DA' }}>
-              <h2 style={{ fontSize: '18px', margin: '0 0 16px 0', color: '#1D2D3E', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', border: '1px solid #DADCE0' }}>
+              <h2 style={{ fontSize: '18px', margin: '0 0 16px 0', color: '#1F1F1F', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <LinkIcon size={20} /> Os Seus Links de Afiliado
               </h2>
-              <p style={{ fontSize: '14px', color: '#5B738B', marginBottom: '24px' }}>
+              <p style={{ fontSize: '14px', color: '#444746', marginBottom: '24px' }}>
                 Partilhe os links abaixo para garantir que as suas vendas são rastreadas de forma automática.
               </p>
               
               <div style={{ marginBottom: '20px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#5B738B', marginBottom: '8px' }}>Link para Redes Sociais / Web</label>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#444746', marginBottom: '8px' }}>Link para Redes Sociais / Web</label>
                 <div style={{ display: 'flex', gap: '10px' }}>
-                  <input readOnly value={linkWeb} style={{ flex: 1, padding: '10px', borderRadius: '2px', border: '1px solid #D5D7DA', backgroundColor: '#F5F6F7', color: '#1D2D3E' }} />
-                  <button onClick={() => copyToClipboard(linkWeb)} style={{ padding: '10px 16px', backgroundColor: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <input readOnly value={linkWeb} style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #DADCE0', backgroundColor: '#F1F3F4', color: '#1F1F1F' }} />
+                  <button onClick={() => copyToClipboard(linkWeb)} style={{ padding: '10px 16px', backgroundColor: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {copied ? <CheckCircle size={16}/> : <Copy size={16}/>}
                   </button>
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#5B738B', marginBottom: '8px' }}>Link para WhatsApp Direto</label>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#444746', marginBottom: '8px' }}>Link para WhatsApp Direto</label>
                 <div style={{ display: 'flex', gap: '10px' }}>
-                  <input readOnly value={linkWa} style={{ flex: 1, padding: '10px', borderRadius: '2px', border: '1px solid #D5D7DA', backgroundColor: '#F5F6F7', color: '#1D2D3E' }} />
-                  <button onClick={() => copyToClipboard(linkWa)} style={{ padding: '10px 16px', backgroundColor: '#25D366', color: 'white', border: 'none', borderRadius: '2px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <input readOnly value={linkWa} style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #DADCE0', backgroundColor: '#F1F3F4', color: '#1F1F1F' }} />
+                  <button onClick={() => copyToClipboard(linkWa)} style={{ padding: '10px 16px', backgroundColor: '#25D366', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {copied ? <CheckCircle size={16}/> : <Copy size={16}/>}
                   </button>
                 </div>
@@ -203,21 +203,21 @@ export default function PortalAfiliado() {
             </div>
 
             {/* MATERIAIS DE MARKETING */}
-            <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '2px', border: '1px solid #D5D7DA' }}>
-              <h2 style={{ fontSize: '18px', margin: '0 0 16px 0', color: '#1D2D3E', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', border: '1px solid #DADCE0' }}>
+              <h2 style={{ fontSize: '18px', margin: '0 0 16px 0', color: '#1F1F1F', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Download size={20} /> Materiais de Marketing
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {materiais.length === 0 ? (
-                  <p style={{ color: '#5B738B', fontSize: '14px' }}>Nenhum material disponível de momento.</p>
+                  <p style={{ color: '#444746', fontSize: '14px' }}>Nenhum material disponível de momento.</p>
                 ) : (
                   materiais.map(m => (
-                    <div key={m.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', backgroundColor: '#F5F6F7', borderRadius: '2px', border: '1px solid #D5D7DA' }}>
+                    <div key={m.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', backgroundColor: '#F1F3F4', borderRadius: '8px', border: '1px solid #DADCE0' }}>
                       <div>
-                        <h4 style={{ margin: '0 0 4px 0', color: '#1D2D3E', fontSize: '15px' }}>{m.titulo}</h4>
-                        <p style={{ margin: 0, color: '#5B738B', fontSize: '13px' }}>{m.descricao}</p>
+                        <h4 style={{ margin: '0 0 4px 0', color: '#1F1F1F', fontSize: '15px' }}>{m.titulo}</h4>
+                        <p style={{ margin: 0, color: '#444746', fontSize: '13px' }}>{m.descricao}</p>
                       </div>
-                      <a href={m.url} target="_blank" rel="noreferrer" style={{ padding: '8px 16px', backgroundColor: '#D5D7DA', color: '#1D2D3E', borderRadius: '2px', textDecoration: 'none', fontWeight: 500, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <a href={m.url} target="_blank" rel="noreferrer" style={{ padding: '8px 16px', backgroundColor: '#DADCE0', color: '#1F1F1F', borderRadius: '8px', textDecoration: 'none', fontWeight: 500, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Download size={14} /> Download
                       </a>
                     </div>
@@ -228,25 +228,25 @@ export default function PortalAfiliado() {
           </div>
 
           {/* ULTIMAS COMISSOES */}
-          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '2px', border: '1px solid #D5D7DA' }}>
-            <h2 style={{ fontSize: '18px', margin: '0 0 20px 0', color: '#1D2D3E' }}>Histórico Recente</h2>
+          <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', border: '1px solid #DADCE0' }}>
+            <h2 style={{ fontSize: '18px', margin: '0 0 20px 0', color: '#1F1F1F' }}>Histórico Recente</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {recentes.length === 0 ? (
-                <p style={{ color: '#5B738B', fontSize: '14px', textAlign: 'center', padding: '20px 0' }}>Ainda não gerou comissões. Partilhe o seu link!</p>
+                <p style={{ color: '#444746', fontSize: '14px', textAlign: 'center', padding: '20px 0' }}>Ainda não gerou comissões. Partilhe o seu link!</p>
               ) : (
                 recentes.map(c => (
-                  <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '16px', borderBottom: '1px solid #E7E9EB' }}>
+                  <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '16px', borderBottom: '1px solid #E8EAED' }}>
                     <div>
-                      <div style={{ fontWeight: 500, color: '#1D2D3E', fontSize: '14px', marginBottom: '4px' }}>{c.negocio_titulo || 'Novo Lead/Venda'}</div>
-                      <div style={{ fontSize: '12px', color: '#5B738B' }}>{new Date(c.criado_em).toLocaleDateString('pt-PT')}</div>
+                      <div style={{ fontWeight: 500, color: '#1F1F1F', fontSize: '14px', marginBottom: '4px' }}>{c.negocio_titulo || 'Novo Lead/Venda'}</div>
+                      <div style={{ fontSize: '12px', color: '#444746' }}>{new Date(c.criado_em).toLocaleDateString('pt-PT')}</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontWeight: 600, color: '#107E3E', fontSize: '15px', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 600, color: '#146C2E', fontSize: '15px', marginBottom: '4px' }}>
                         {new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(c.valor_comissao)}
                       </div>
-                      {c.estado === 'Pendente' && <span style={{ padding: '2px 8px', backgroundColor: '#FCEFDD', color: '#8A4B0B', borderRadius: '2px', fontSize: '11px', fontWeight: 600 }}>Pendente</span>}
-                      {c.estado === 'Aprovada' && <span style={{ padding: '2px 8px', backgroundColor: '#E1EEF0', color: '#0E5A6B', borderRadius: '2px', fontSize: '11px', fontWeight: 600 }}>Aprovada</span>}
-                      {(c.estado === 'Paga' || c.estado === 'Processada') && <span style={{ padding: '2px 8px', backgroundColor: '#DCEEE2', color: '#107E3E', borderRadius: '2px', fontSize: '11px', fontWeight: 600 }}>Paga</span>}
+                      {c.estado === 'Pendente' && <span style={{ padding: '2px 8px', backgroundColor: '#FCEFDD', color: '#8A4B0B', borderRadius: '8px', fontSize: '11px', fontWeight: 600 }}>Pendente</span>}
+                      {c.estado === 'Aprovada' && <span style={{ padding: '2px 8px', backgroundColor: '#D3E3FD', color: '#0B57D0', borderRadius: '8px', fontSize: '11px', fontWeight: 600 }}>Aprovada</span>}
+                      {(c.estado === 'Paga' || c.estado === 'Processada') && <span style={{ padding: '2px 8px', backgroundColor: '#E6F4EA', color: '#146C2E', borderRadius: '8px', fontSize: '11px', fontWeight: 600 }}>Paga</span>}
                     </div>
                   </div>
                 ))

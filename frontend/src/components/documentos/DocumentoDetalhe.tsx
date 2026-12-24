@@ -16,7 +16,7 @@ function IconeDoc({ doc, size = 18 }: { doc: Doc; size?: number }) {
 
 export function BadgeCiclo({ ciclo }: { ciclo: string }) {
     const c = COR_CICLO[ciclo] || COR_CICLO.DRAFT;
-    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 8px', borderRadius: '2px', whiteSpace: 'nowrap' }}>{ROTULO_CICLO[ciclo] || ciclo}</span>;
+    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: c.c, background: c.bg, padding: '2px 8px', borderRadius: '8px', whiteSpace: 'nowrap' }}>{ROTULO_CICLO[ciclo] || ciclo}</span>;
 }
 
 export function IconeConfidencialidade({ nivel }: { nivel: string }) {
@@ -135,7 +135,7 @@ export default function DocumentoDetalhe({ doc: docInicial, tipos, pastas, onFec
                     </div>
                     <div style={{ fontSize: '11.5px', color: COR.muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{doc.nome_ficheiro} · {fmtTam(doc.tamanho || 0)}</div>
                 </div>
-                <button onClick={favorito} title={doc.favorito ? 'Tirar dos favoritos' : 'Marcar como favorito'} style={{ background: 'none', border: 'none', cursor: 'pointer', color: doc.favorito ? '#DF6E0C' : COR.faint }}><Star size={16} fill={doc.favorito ? '#DF6E0C' : 'none'} /></button>
+                <button onClick={favorito} title={doc.favorito ? 'Tirar dos favoritos' : 'Marcar como favorito'} style={{ background: 'none', border: 'none', cursor: 'pointer', color: doc.favorito ? '#E37400' : COR.faint }}><Star size={16} fill={doc.favorito ? '#E37400' : 'none'} /></button>
                 <button onClick={() => setEcraInteiro(true)} title="Ver em ecrã inteiro" style={{ background: 'none', border: 'none', cursor: 'pointer', color: COR.accent }}><Maximize2 size={15} /></button>
                 {podeEditar && <button onClick={() => setPartilhar(!partilhar)} title="Partilhar por link temporário" style={{ background: 'none', border: 'none', cursor: 'pointer', color: COR.accent }}><Link2 size={16} /></button>}
                 <button onClick={() => setEnvio(envio ? null : { para: '', assunto: `${doc.codigo ? doc.codigo + ' — ' : ''}${doc.titulo}`, mensagem: '' })} title="Enviar por email (fica registado)" style={{ background: 'none', border: 'none', cursor: 'pointer', color: COR.accent }}><Send size={16} /></button>
@@ -148,11 +148,11 @@ export default function DocumentoDetalhe({ doc: docInicial, tipos, pastas, onFec
                 {podeGerir && abaBtn('acesso', Users, 'Acesso')}
             </div>
 
-            {erro && <div style={{ margin: '10px 16px 0', padding: '8px 12px', background: '#F6DEDE', border: '1px solid #fecaca', borderRadius: '2px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
+            {erro && <div style={{ margin: '10px 16px 0', padding: '8px 12px', background: '#F9DEDC', border: '1px solid #fecaca', borderRadius: '8px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
             {partilhar && <Partilha doc={doc} setErro={setErro} onFechar={() => setPartilhar(false)} />}
             {ecraInteiro && <Visualizador doc={doc} onFechar={() => setEcraInteiro(false)} />}
             {envio && (
-                <div style={{ margin: '10px 16px 0', padding: '12px', border: `1px solid ${COR.accent}`, borderRadius: '2px', background: COR.canvas }}>
+                <div style={{ margin: '10px 16px 0', padding: '12px', border: `1px solid ${COR.accent}`, borderRadius: '8px', background: COR.canvas }}>
                     <div style={{ fontWeight: 700, fontSize: '13px', color: COR.ink, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}><Mail size={14} /> Enviar por email (pelo email da empresa)</div>
                     <label style={label}>Para</label><input value={envio.para} onChange={e => setEnvio({ ...envio, para: e.target.value })} placeholder="nome@empresa.ao" style={input} />
                     <label style={{ ...label, marginTop: '8px' }}>Assunto</label><input value={envio.assunto} onChange={e => setEnvio({ ...envio, assunto: e.target.value })} style={input} />
@@ -176,12 +176,12 @@ export default function DocumentoDetalhe({ doc: docInicial, tipos, pastas, onFec
 
                         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                             {doc.estado === 'erro' && (
-                                <div style={{ background: '#F6DEDE', border: '1px solid #fecaca', borderRadius: '2px', padding: '10px 12px', fontSize: '12.5px', color: COR.bad }}>
+                                <div style={{ background: '#F9DEDC', border: '1px solid #fecaca', borderRadius: '8px', padding: '10px 12px', fontSize: '12.5px', color: COR.bad }}>
                                     A leitura falhou: {doc.erro}<div style={{ marginTop: '8px' }}><button style={btn()} onClick={reprocessar}><RefreshCw size={13} /> Tentar de novo</button></div>
                                 </div>
                             )}
                             {doc.estado === 'por_rever' && (
-                                <div style={{ background: '#FCEFDD', border: '1px solid #DF6E0C', borderRadius: '2px', padding: '10px 12px', fontSize: '12.5px', color: '#92400e' }}>
+                                <div style={{ background: '#FCEFDD', border: '1px solid #E37400', borderRadius: '8px', padding: '10px 12px', fontSize: '12.5px', color: '#92400e' }}>
                                     Por rever — a IA sugeriu o que está abaixo com {Math.round((doc.confianca || 0) * 100)}% de confiança. Confirme ou corrija e arquive.
                                 </div>
                             )}
@@ -219,7 +219,7 @@ export default function DocumentoDetalhe({ doc: docInicial, tipos, pastas, onFec
 
                             {/* Metadados do tipo */}
                             {tipoSel && tipoSel.campos.length > 0 && (
-                                <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', padding: '12px', background: COR.canvas }}>
+                                <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', padding: '12px', background: COR.canvas }}>
                                     <label style={label}>Dados de {tipoSel.nome}</label>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                                         {tipoSel.campos.map(c => {
@@ -281,7 +281,7 @@ export default function DocumentoDetalhe({ doc: docInicial, tipos, pastas, onFec
                             {camposIA.length > 0 && (
                                 <div>
                                     <label style={label}>Tudo o que a IA leu</label>
-                                    <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', fontSize: '12.5px' }}>
+                                    <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', fontSize: '12.5px' }}>
                                         {camposIA.map(([k, v]) => (
                                             <div key={k} style={{ display: 'flex', padding: '6px 10px', borderBottom: `1px solid ${COR.borderSoft}` }}>
                                                 <span style={{ width: '130px', color: COR.faint, textTransform: 'capitalize' }}>{k.replace(/_/g, ' ')}</span>
@@ -363,7 +363,7 @@ function Versoes({ doc, podeEditar, onMudou, setErro }: { doc: Doc; podeEditar: 
     return (
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {podeEditar && (
-                <div style={{ border: `1px dashed ${COR.border}`, borderRadius: '2px', padding: '12px', background: COR.canvas }}>
+                <div style={{ border: `1px dashed ${COR.border}`, borderRadius: '8px', padding: '12px', background: COR.canvas }}>
                     <label style={label}>Nova versão</label>
                     <input value={comentario} onChange={e => setComentario(e.target.value)} placeholder="O que mudou? (ex: contrato renovado até 2028)" style={{ ...input, marginBottom: '8px' }} />
                     <button style={btn(true)} disabled={aEnviar} onClick={() => fileRef.current?.click()}>{aEnviar ? <Loader2 size={13} style={{ animation: 'spin 1s linear infinite' }} /> : <Upload size={13} />} Escolher ficheiro e carregar</button>
@@ -372,8 +372,8 @@ function Versoes({ doc, podeEditar, onMudou, setErro }: { doc: Doc; podeEditar: 
                 </div>
             )}
             {versoes.map(v => (
-                <div key={v.id} style={{ border: `1px solid ${v.numero === doc.versao_atual ? COR.accent : COR.borderSoft}`, borderRadius: '2px', padding: '10px 12px', display: 'flex', gap: '10px', alignItems: 'center' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '2px', background: v.numero === doc.versao_atual ? COR.accent : COR.borderSoft, color: v.numero === doc.versao_atual ? 'white' : COR.muted, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px', flexShrink: 0 }}>v{v.numero}</div>
+                <div key={v.id} style={{ border: `1px solid ${v.numero === doc.versao_atual ? COR.accent : COR.borderSoft}`, borderRadius: '8px', padding: '10px 12px', display: 'flex', gap: '10px', alignItems: 'center' }}>
+                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: v.numero === doc.versao_atual ? COR.accent : COR.borderSoft, color: v.numero === doc.versao_atual ? 'white' : COR.muted, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px', flexShrink: 0 }}>v{v.numero}</div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '13px', fontWeight: 600, color: COR.ink }}>{v.comentario || 'Sem comentário'}{v.numero === doc.versao_atual && <span style={{ fontSize: '10.5px', color: COR.accent, marginLeft: '8px' }}>ATUAL</span>}</div>
                         <div style={{ fontSize: '11.5px', color: COR.faint }}>{v.nome_ficheiro} · {fmtTam(v.tamanho || 0)} · {fmtDataHora(v.criado_em)}{v.restaurada_de ? ` · restaurada da v${v.restaurada_de}` : ''}</div>
@@ -438,7 +438,7 @@ function Acesso({ doc, utilizadores, setErro }: { doc: Doc; utilizadores: any[];
             <div style={{ fontSize: '12.5px', color: COR.muted, lineHeight: 1.5 }}>
                 Documento <strong>{doc.confidencialidade}</strong>. {doc.confidencialidade === 'Normal' ? 'Quem tem a área vê-o; os acessos abaixo dão mais do que isso (editar, gerir).' : 'Só administradores, o responsável e quem estiver nesta lista o conseguem abrir.'}
             </div>
-            <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', padding: '12px', background: COR.canvas, display: 'grid', gridTemplateColumns: '1fr 110px 140px auto', gap: '8px', alignItems: 'end' }}>
+            <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', padding: '12px', background: COR.canvas, display: 'grid', gridTemplateColumns: '1fr 110px 140px auto', gap: '8px', alignItems: 'end' }}>
                 <div><label style={label}>Utilizador</label><select value={novo.user_id} onChange={e => setNovo({ ...novo, user_id: e.target.value })} style={input}><option value="">Escolher...</option>{utilizadores.map(u => <option key={u.id} value={u.id}>{u.nome}</option>)}</select></div>
                 <div><label style={label}>Nível</label><select value={novo.nivel} onChange={e => setNovo({ ...novo, nivel: e.target.value })} style={input}><option value="ver">Ver</option><option value="editar">Editar</option><option value="gerir">Gerir</option></select></div>
                 <div><label style={label}>Expira</label><input type="date" value={novo.expira_em} onChange={e => setNovo({ ...novo, expira_em: e.target.value })} style={input} /></div>
@@ -448,7 +448,7 @@ function Acesso({ doc, utilizadores, setErro }: { doc: Doc; utilizadores: any[];
             {acessos.map(a => (
                 <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', borderBottom: `1px solid ${COR.borderSoft}` }}>
                     <div style={{ flex: 1 }}><div style={{ fontSize: '13px', fontWeight: 600, color: COR.ink }}>{a.nome}</div><div style={{ fontSize: '11.5px', color: COR.faint }}>{a.email}</div></div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: COR.accent, background: '#E1EEF0', padding: '2px 8px', borderRadius: '2px', textTransform: 'uppercase' }}>{a.nivel}</span>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: COR.accent, background: '#D3E3FD', padding: '2px 8px', borderRadius: '8px', textTransform: 'uppercase' }}>{a.nivel}</span>
                     <span style={{ fontSize: '11.5px', color: a.expira_em && new Date(a.expira_em) < new Date() ? COR.bad : COR.faint, width: '90px' }}>{a.expira_em ? `até ${fmtData(a.expira_em.slice(0, 10))}` : 'sem prazo'}</span>
                     <button style={{ ...btn(false, true), padding: '4px 8px' }} onClick={() => revogar(a.user_id)}><Trash2 size={12} /></button>
                 </div>

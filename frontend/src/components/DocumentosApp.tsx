@@ -37,10 +37,10 @@ function IconeEntidade({ tipo }: { tipo: string | null }) {
 function BadgeValidade({ validade }: { validade: string | null }) {
     const d = diasAte(validade);
     if (d === null) return null;
-    const cfg = d < 0 ? { c: COR.bad, bg: '#F6DEDE', t: `Caducou há ${-d} dia${-d === 1 ? '' : 's'}` }
+    const cfg = d < 0 ? { c: COR.bad, bg: '#F9DEDC', t: `Caducou há ${-d} dia${-d === 1 ? '' : 's'}` }
         : d <= 30 ? { c: COR.warn, bg: '#FCEFDD', t: d === 0 ? 'Caduca hoje' : `Caduca em ${d} dia${d === 1 ? '' : 's'}` }
-        : { c: COR.good, bg: '#DCEEE2', t: `Válido até ${fmtData(validade)}` };
-    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: cfg.c, background: cfg.bg, padding: '2px 7px', borderRadius: '2px', whiteSpace: 'nowrap' }}>{cfg.t}</span>;
+        : { c: COR.good, bg: '#E6F4EA', t: `Válido até ${fmtData(validade)}` };
+    return <span style={{ fontSize: '10.5px', fontWeight: 700, color: cfg.c, background: cfg.bg, padding: '2px 7px', borderRadius: '8px', whiteSpace: 'nowrap' }}>{cfg.t}</span>;
 }
 
 // Caminho legível de cada pasta ("RH / Contratos / 2026") para seletores.
@@ -174,7 +174,7 @@ export default function DocumentosApp({ onVoltar }: { onVoltar?: () => void }) {
     }
 
     const navItem = (ativo: boolean, onClick: () => void, icone: any, texto: string, badge?: number, badgeCor?: string, chave?: string) => (
-        <div key={chave} onClick={onClick} style={{ display: 'flex', alignItems: 'center', gap: '9px', padding: '6px 10px', borderRadius: '2px', cursor: 'pointer', fontSize: '12.5px', fontWeight: ativo ? 700 : 500, color: ativo ? COR.accent : COR.ink, background: ativo ? '#E1EEF0' : 'transparent' }}>
+        <div key={chave} onClick={onClick} style={{ display: 'flex', alignItems: 'center', gap: '9px', padding: '6px 10px', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: ativo ? 700 : 500, color: ativo ? COR.accent : COR.ink, background: ativo ? '#D3E3FD' : 'transparent' }}>
             {icone}<span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{texto}</span>
             {badge !== undefined && badge > 0 && <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'white', background: badgeCor || COR.muted, padding: '1px 7px', borderRadius: '9px' }}>{badge}</span>}
         </div>
@@ -189,7 +189,7 @@ export default function DocumentosApp({ onVoltar }: { onVoltar?: () => void }) {
                 <div style={{ padding: '0 10px', borderBottom: `1px solid ${COR.border}`, display: 'flex', alignItems: 'center', gap: '8px', height: '52px', boxSizing: 'border-box' }}>
                     {onVoltar && (
                         <button onClick={onVoltar} title="Voltar ao menu principal"
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 10px', borderRadius: '2px', border: `1px solid ${COR.border}`, background: 'white', color: COR.ink, fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}>
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 10px', borderRadius: '8px', border: `1px solid ${COR.border}`, background: 'white', color: COR.ink, fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}>
                             <ArrowLeft size={14} /> Voltar
                         </button>
                     )}
@@ -238,13 +238,13 @@ export default function DocumentosApp({ onVoltar }: { onVoltar?: () => void }) {
                     </div>
                 )}
                 {(resumo?.aProcessar > 0 || aEnviar) && (
-                    <div style={{ margin: '12px 20px 0', padding: '10px 14px', background: '#E1EEF0', border: `1px solid ${COR.accent}`, borderRadius: '2px', fontSize: '12.5px', color: COR.accent, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div style={{ margin: '12px 20px 0', padding: '10px 14px', background: '#D3E3FD', border: `1px solid ${COR.accent}`, borderRadius: '8px', fontSize: '12.5px', color: COR.accent, display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
                         {aEnviar ? `A enviar ${aEnviar.feitos}/${aEnviar.total} ficheiros...` : `${resumo.aProcessar} documento${resumo.aProcessar === 1 ? '' : 's'} a ser${resumo.aProcessar === 1 ? '' : 'em'} lido${resumo.aProcessar === 1 ? '' : 's'} pela IA — o arquivo atualiza-se sozinho.`}
                     </div>
                 )}
                 {avisoUpload && (
-                    <div style={{ margin: '12px 20px 0', padding: '10px 14px', background: '#FCEFDD', border: '1px solid #DF6E0C', borderRadius: '2px', fontSize: '12.5px', color: '#92400e', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ margin: '12px 20px 0', padding: '10px 14px', background: '#FCEFDD', border: '1px solid #E37400', borderRadius: '8px', fontSize: '12.5px', color: '#92400e', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span>{avisoUpload}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setAvisoUpload('')} />
                     </div>
                 )}
@@ -316,7 +316,7 @@ function ArvorePastas({ pastas, ativa, onEscolher, onMudou }: { pastas: any[]; a
         const sub = filhos(p.id); const aberta = abertas.has(p.id); const ehAtiva = ativa?.id === p.id;
         return (
             <div key={p.id}>
-                <div className="pasta-linha" title={`${p.nome} — clique no + para criar uma subpasta`} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 8px 5px ' + (8 + nivel * 14) + 'px', borderRadius: '2px', cursor: 'pointer', fontSize: '12.5px', fontWeight: ehAtiva ? 700 : 500, color: ehAtiva ? COR.accent : COR.ink, background: ehAtiva ? '#E1EEF0' : 'transparent' }}>
+                <div className="pasta-linha" title={`${p.nome} — clique no + para criar uma subpasta`} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 8px 5px ' + (8 + nivel * 14) + 'px', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: ehAtiva ? 700 : 500, color: ehAtiva ? COR.accent : COR.ink, background: ehAtiva ? '#D3E3FD' : 'transparent' }}>
                     <span onClick={() => alternar(p.id)} style={{ width: '14px', display: 'inline-flex', color: COR.faint }}>
                         {sub.length > 0 ? (aberta ? <ChevronDown size={12} /> : <ChevronRight size={12} />) : null}
                     </span>
@@ -341,7 +341,7 @@ function ArvorePastas({ pastas, ativa, onEscolher, onMudou }: { pastas: any[]; a
                 <span style={{ flex: 1 }}>Pastas</span>
                 <span title="Nova pasta" onClick={() => { setACriarEm('raiz'); setNome(''); }} style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px', color: COR.accent, textTransform: 'none', letterSpacing: 0, fontSize: '11px' }}><FolderPlus size={13} /> Nova</span>
             </div>
-            <div onClick={() => onEscolher(null)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 8px', borderRadius: '2px', cursor: 'pointer', fontSize: '12.5px', fontWeight: ativa === null ? 700 : 500, color: ativa === null ? COR.accent : COR.ink, background: ativa === null ? '#E1EEF0' : 'transparent' }}>
+            <div onClick={() => onEscolher(null)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 8px', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: ativa === null ? 700 : 500, color: ativa === null ? COR.accent : COR.ink, background: ativa === null ? '#D3E3FD' : 'transparent' }}>
                 <Folder size={13} color={COR.faint} /> Sem pasta
             </div>
             {aCriarEm === 'raiz' && <FormNova nivel={0} nome={nome} setNome={setNome} onOk={criar} onCancelar={() => setACriarEm(null)} />}
@@ -391,13 +391,13 @@ function ListaDocs({ vista, areaSel, pastaSel, entidadeSel, pastas, docs, loadin
             <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '0 20px 20px' }}>
                 {vista === 'pasta' && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px', alignItems: 'center' }}>
-                        {subpastas.map((p: any) => <button key={p.id} onClick={() => onAbrirPasta(p)} style={{ fontSize: '12px', color: COR.ink, background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '5px 10px', display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}><Folder size={12} color={COR.accent} /> {p.nome} <span style={{ color: COR.faint }}>{p.documentos}</span></button>)}
-                        <button onClick={onNovaSubpasta} style={{ fontSize: '12px', color: COR.accent, background: 'transparent', border: `1px dashed ${COR.accent}`, borderRadius: '2px', padding: '5px 10px', display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}><FolderPlus size={12} /> Nova subpasta{pastaSel ? ` em "${pastaSel.nome}"` : ''}</button>
+                        {subpastas.map((p: any) => <button key={p.id} onClick={() => onAbrirPasta(p)} style={{ fontSize: '12px', color: COR.ink, background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '5px 10px', display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}><Folder size={12} color={COR.accent} /> {p.nome} <span style={{ color: COR.faint }}>{p.documentos}</span></button>)}
+                        <button onClick={onNovaSubpasta} style={{ fontSize: '12px', color: COR.accent, background: 'transparent', border: `1px dashed ${COR.accent}`, borderRadius: '8px', padding: '5px 10px', display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}><FolderPlus size={12} /> Nova subpasta{pastaSel ? ` em "${pastaSel.nome}"` : ''}</button>
                     </div>
                 )}
                 {loading && <div style={{ color: COR.muted, fontSize: '13px', padding: '20px 0' }}>A carregar...</div>}
                 {!loading && docs.length === 0 && (
-                    <div style={{ border: `2px dashed ${COR.border}`, borderRadius: '2px', padding: '48px 20px', textAlign: 'center', color: COR.muted, fontSize: '13.5px', lineHeight: 1.6, cursor: 'pointer' }} onClick={onUpload}>
+                    <div style={{ border: `2px dashed ${COR.border}`, borderRadius: '8px', padding: '48px 20px', textAlign: 'center', color: COR.muted, fontSize: '13.5px', lineHeight: 1.6, cursor: 'pointer' }} onClick={onUpload}>
                         <Upload size={32} color={COR.border} style={{ marginBottom: '10px' }} />
                         <div style={{ fontWeight: 700, color: COR.ink }}>{vista === 'por_rever' ? 'Caixa de entrada vazia — nada por rever.' : 'Ainda não há documentos aqui.'}</div>
                         {vista !== 'por_rever' && <div>Arraste ficheiros para esta janela ou clique para carregar. A IA lê, classifica e arruma por si.</div>}
@@ -415,7 +415,7 @@ function ListaDocs({ vista, areaSel, pastaSel, entidadeSel, pastas, docs, loadin
 function CartaoDoc({ doc, porRever, onAbrir, onAtualizar }: { doc: Doc; porRever: boolean; onAbrir: () => void; onAtualizar: (id: string, a: any) => Promise<boolean> }) {
     const emErro = doc.estado === 'erro'; const aProcessar = doc.estado === 'a_processar';
     return (
-        <div onClick={onAbrir} style={{ background: 'white', border: `1px solid ${emErro ? '#fecaca' : COR.border}`, borderRadius: '2px', padding: '12px 14px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '6px', opacity: aProcessar ? 0.7 : 1 }}>
+        <div onClick={onAbrir} style={{ background: 'white', border: `1px solid ${emErro ? '#fecaca' : COR.border}`, borderRadius: '8px', padding: '12px 14px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '6px', opacity: aProcessar ? 0.7 : 1 }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                 <div style={{ marginTop: '1px' }}><IconeDoc doc={doc} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -479,14 +479,14 @@ function Pesquisa({ onAbrir }: { onAbrir: (d: Doc) => void }) {
                 {resultado && (
                     <div style={{ marginTop: '20px' }}>
                         {resultado.documentos.length === 0 ? (
-                            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', fontSize: '13.5px', color: COR.muted }}>Não encontrei nada no arquivo sobre isso. Se o documento existe, pode ainda não ter sido carregado — ou estar numa área ou nível de confidencialidade a que não tem acesso.</div>
+                            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', fontSize: '13.5px', color: COR.muted }}>Não encontrei nada no arquivo sobre isso. Se o documento existe, pode ainda não ter sido carregado — ou estar numa área ou nível de confidencialidade a que não tem acesso.</div>
                         ) : (
                             <>
-                                {resultado.resposta && <div style={{ background: '#E1EEF0', border: `1px solid ${COR.accent}`, borderRadius: '2px', padding: '14px 16px', fontSize: '14px', color: COR.ink, lineHeight: 1.6, display: 'flex', gap: '10px' }}><Sparkles size={16} color={COR.accent} style={{ flexShrink: 0, marginTop: '3px' }} /><div>{resultado.resposta}</div></div>}
+                                {resultado.resposta && <div style={{ background: '#D3E3FD', border: `1px solid ${COR.accent}`, borderRadius: '8px', padding: '14px 16px', fontSize: '14px', color: COR.ink, lineHeight: 1.6, display: 'flex', gap: '10px' }}><Sparkles size={16} color={COR.accent} style={{ flexShrink: 0, marginTop: '3px' }} /><div>{resultado.resposta}</div></div>}
                                 <div style={{ ...label, margin: '18px 0 8px' }}>Documentos encontrados</div>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                     {resultado.documentos.map((d: any) => (
-                                        <div key={d.id} onClick={() => onAbrir(d)} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '12px 14px', cursor: 'pointer' }}>
+                                        <div key={d.id} onClick={() => onAbrir(d)} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '12px 14px', cursor: 'pointer' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><FileText size={15} color={COR.muted} />{d.codigo && <span style={{ fontFamily: 'monospace', fontSize: '12px', color: COR.accent, fontWeight: 700 }}>{d.codigo}</span>}<span style={{ fontWeight: 700, fontSize: '13.5px', color: COR.ink, flex: 1 }}>{d.titulo}</span><span style={{ fontSize: '11px', color: COR.faint }}>{Math.round(d.relevancia * 100)}% relevante</span></div>
                                             <div style={{ fontSize: '12px', color: COR.faint, marginTop: '3px' }}>{d.tipo} · {d.area}{d.entidade_nome ? ` · ${d.entidade_nome}` : ''}{d.validade ? ` · válido até ${fmtData(d.validade)}` : ''}</div>
                                             {d.excertos?.[0] && <div style={{ fontSize: '12.5px', color: COR.muted, marginTop: '6px', lineHeight: 1.45, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{d.excertos[0]}</div>}
@@ -509,7 +509,7 @@ function Conformidade({ onAbrir }: { onAbrir: (d: Doc) => void }) {
     const [dados, setDados] = useState<any>(null);
     useEffect(() => { (async () => { const r = await authFetch(`${API}/api/documentos/conformidade`); const d = await r.json(); if (d.success) setDados(d); })(); }, []);
     const coluna = (titulo: string, cor: string, Icone: any, itens: any[], vazio: string) => (
-        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderTop: `3px solid ${cor}`, borderRadius: '2px', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderTop: `3px solid ${cor}`, borderRadius: '8px', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
             <div style={{ padding: '12px 14px', borderBottom: `1px solid ${COR.borderSoft}`, display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '13.5px', color: COR.ink }}><Icone size={16} color={cor} /> {titulo} <span style={{ marginLeft: 'auto', fontSize: '20px', color: cor }}>{itens.length}</span></div>
             <div style={{ overflowY: 'auto', flex: 1, minHeight: 0 }}>
                 {itens.length === 0 && <div style={{ padding: '18px 14px', fontSize: '12.5px', color: COR.faint }}>{vazio}</div>}
@@ -567,23 +567,23 @@ function Ativos({ onAbrirDoc }: { onAbrirDoc: (d: Doc) => void }) {
                 <div style={{ display: 'flex', alignItems: 'center', marginBottom: '6px' }}><h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: COR.ink, flex: 1 }}>Ativos</h2><button style={btn(true)} onClick={() => setForm({ categoria: 'Equipamento', estado: 'Ativo' })}><Plus size={14} /> Novo ativo</button></div>
                 <p style={{ margin: '0 0 14px', fontSize: '13px', color: COR.muted }}>Máquinas, viaturas, equipamento, instalações. Cada um tem o seu dossiê: manuais, manutenções, certificados, inspeções, apólices.</p>
                 {form && (
-                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '14px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '14px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
                         {campo('nome', 'Nome')}{campo('categoria', 'Categoria', 'select', ['Equipamento', 'Máquina', 'Viatura', 'Informática', 'Instalação', 'Mobiliário', 'Outro'])}{campo('estado', 'Estado', 'select', ['Ativo', 'Em manutenção', 'Desativado'])}
                         {campo('marca', 'Marca')}{campo('modelo', 'Modelo')}{campo('numero_serie', 'Nº de série / matrícula')}{campo('localizacao', 'Localização')}
                         <div style={{ gridColumn: 'span 2' }}><label style={label}>Notas</label><input value={form.notas || ''} onChange={e => setForm({ ...form, notas: e.target.value })} style={input} /></div>
                         <div style={{ gridColumn: 'span 3', display: 'flex', gap: '8px', justifyContent: 'flex-end' }}><button style={btn()} onClick={() => setForm(null)}>Cancelar</button><button style={btn(true)} onClick={guardar}>Guardar</button></div>
                     </div>
                 )}
-                <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px' }}>
+                <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                         <thead><tr style={{ background: COR.canvas }}>{['Nome', 'Categoria', 'Marca / modelo', 'Localização', 'Estado', 'Documentos', ''].map(h => <th key={h} style={{ padding: '10px 12px', textAlign: 'left', fontSize: '10.5px', fontWeight: 700, color: COR.faint, textTransform: 'uppercase' }}>{h}</th>)}</tr></thead>
                         <tbody>
                             {ativos.length === 0 && <tr><td colSpan={7} style={{ padding: '24px', textAlign: 'center', color: COR.faint }}>Ainda não há ativos registados.</td></tr>}
                             {ativos.map(a => (
-                                <tr key={a.id} onClick={() => setSel(a)} style={{ borderTop: `1px solid ${COR.borderSoft}`, cursor: 'pointer', background: sel?.id === a.id ? '#E1EEF0' : 'white' }}>
+                                <tr key={a.id} onClick={() => setSel(a)} style={{ borderTop: `1px solid ${COR.borderSoft}`, cursor: 'pointer', background: sel?.id === a.id ? '#D3E3FD' : 'white' }}>
                                     <td style={{ padding: '10px 12px', fontWeight: 600, color: COR.ink }}>{a.nome}</td><td style={{ padding: '10px 12px' }}>{a.categoria}</td>
                                     <td style={{ padding: '10px 12px' }}>{[a.marca, a.modelo].filter(Boolean).join(' ') || '—'}</td><td style={{ padding: '10px 12px' }}>{a.localizacao || '—'}</td>
-                                    <td style={{ padding: '10px 12px' }}><span style={{ fontSize: '11px', fontWeight: 700, padding: '2px 7px', borderRadius: '2px', color: a.estado === 'Ativo' ? COR.good : a.estado === 'Desativado' ? COR.faint : COR.warn, background: a.estado === 'Ativo' ? '#DCEEE2' : a.estado === 'Desativado' ? COR.borderSoft : '#FCEFDD' }}>{a.estado}</span></td>
+                                    <td style={{ padding: '10px 12px' }}><span style={{ fontSize: '11px', fontWeight: 700, padding: '2px 7px', borderRadius: '8px', color: a.estado === 'Ativo' ? COR.good : a.estado === 'Desativado' ? COR.faint : COR.warn, background: a.estado === 'Ativo' ? '#E6F4EA' : a.estado === 'Desativado' ? COR.borderSoft : '#FCEFDD' }}>{a.estado}</span></td>
                                     <td style={{ padding: '10px 12px' }}>{a.docs}{a.vencidos > 0 && <span style={{ color: COR.bad, fontWeight: 700 }}> · {a.vencidos} caducado{a.vencidos === 1 ? '' : 's'}</span>}</td>
                                     <td style={{ padding: '6px 12px', whiteSpace: 'nowrap' }} onClick={e => e.stopPropagation()}><button style={{ ...btn(), padding: '4px 8px', marginRight: '4px' }} onClick={() => setForm({ ...a })}>Editar</button><button style={{ ...btn(false, true), padding: '4px 8px' }} onClick={() => apagar(a)}><Trash2 size={12} /></button></td>
                                 </tr>
@@ -600,7 +600,7 @@ function Ativos({ onAbrirDoc }: { onAbrirDoc: (d: Doc) => void }) {
                     <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '0 10px 10px' }}>
                         {docsDoAtivo.length === 0 && <div style={{ padding: '10px 6px', fontSize: '12.5px', color: COR.faint }}>Sem documentos ligados. Ao carregar um manual, certificado ou fatura deste ativo, a IA liga-o aqui — ou ligue-o à mão no documento.</div>}
                         {docsDoAtivo.map(d => (
-                            <div key={d.id} onClick={() => onAbrirDoc(d)} style={{ padding: '9px 8px', borderRadius: '2px', cursor: 'pointer', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                            <div key={d.id} onClick={() => onAbrirDoc(d)} style={{ padding: '9px 8px', borderRadius: '8px', cursor: 'pointer', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                                 <IconeDoc doc={d} size={15} />
                                 <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13px', fontWeight: 600, color: COR.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.titulo}</div><div style={{ fontSize: '11.5px', color: COR.faint }}>{d.tipo} · {fmtData(d.data_documento || d.criado_em.slice(0, 10))}</div><BadgeValidade validade={d.validade} /></div>
                             </div>
@@ -626,7 +626,7 @@ function Auditoria() {
                 <input value={filtro} onChange={e => setFiltro(e.target.value)} placeholder="Filtrar por ação, utilizador, documento..." style={{ ...input, width: '320px' }} />
             </div>
             <p style={{ margin: '0 0 14px', fontSize: '13px', color: COR.muted }}>Quem fez o quê, quando e de onde. Registo imutável — nem administradores conseguem alterar ou apagar. Últimos 300 eventos.</p>
-            <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px' }}>
+            <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px' }}>
                 {!eventos && <div style={{ padding: '16px', color: COR.muted, fontSize: '13px' }}>A carregar...</div>}
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px' }}>
                     <thead><tr style={{ background: COR.canvas, position: 'sticky', top: 0 }}>{['Quando', 'Quem', 'Ação', 'Documento', 'Detalhes', 'IP'].map(h => <th key={h} style={{ padding: '9px 12px', textAlign: 'left', fontSize: '10.5px', fontWeight: 700, color: COR.faint, textTransform: 'uppercase' }}>{h}</th>)}</tr></thead>
@@ -673,20 +673,20 @@ function Definicoes({ tipos }: { tipos: TipoDoc[] }) {
     const limpar = async (userId: string) => { setAGuardar(userId); await authFetch(`${API}/api/documentos/definicoes/permissoes/${userId}`, { method: 'PUT', body: JSON.stringify({ areas: [] }) }); carregar(); setAGuardar(null); };
     if (!est) return <div style={{ padding: '20px', color: COR.muted, fontSize: '13px' }}>A carregar...</div>;
     const Toggle = ({ ligado, onClick, aGuardarEste }: any) => (
-        <div onClick={aGuardarEste ? undefined : onClick} style={{ width: '40px', height: '20px', borderRadius: '2px', background: ligado ? COR.accent : COR.border, position: 'relative', cursor: 'pointer', flexShrink: 0, opacity: aGuardarEste ? 0.5 : 1 }}><div style={{ width: '16px', height: '16px', background: 'white', borderRadius: '50%', position: 'absolute', top: '2px', left: ligado ? '22px' : '2px', transition: 'left 0.2s' }} /></div>
+        <div onClick={aGuardarEste ? undefined : onClick} style={{ width: '40px', height: '20px', borderRadius: '8px', background: ligado ? COR.accent : COR.border, position: 'relative', cursor: 'pointer', flexShrink: 0, opacity: aGuardarEste ? 0.5 : 1 }}><div style={{ width: '16px', height: '16px', background: 'white', borderRadius: '50%', position: 'absolute', top: '2px', left: ligado ? '22px' : '2px', transition: 'left 0.2s' }} /></div>
     );
     const naoAdmins = est.utilizadores.filter((u: any) => !['admin', 'superadmin'].includes(u.role));
     return (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '20px' }}>
             <div style={{ maxWidth: '980px' }}>
                 <h2 style={{ margin: '0 0 16px', fontSize: '18px', fontWeight: 700, color: COR.ink }}>Definições dos Documentos</h2>
-                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
                     <div style={{ fontWeight: 700, color: COR.ink, marginBottom: '12px' }}>Portas de entrada automáticas</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 0', borderBottom: `1px solid ${COR.borderSoft}` }}><Mail size={18} color={COR.muted} /><div style={{ flex: 1 }}><div style={{ fontSize: '13.5px', fontWeight: 600, color: COR.ink }}>Anexos de email</div><div style={{ fontSize: '12.5px', color: COR.muted }}>Todo o anexo que chegar à caixa de entrada da empresa (Email → Definições) é lido e arquivado automaticamente. Reencaminhe um email para lá e fica feito.</div></div><Toggle ligado={est.capturaEmail} aGuardarEste={aGuardar === 'email'} onClick={() => captura('email', !est.capturaEmail)} /></div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 0' }}><MessageSquare size={18} color={COR.muted} /><div style={{ flex: 1 }}><div style={{ fontSize: '13.5px', fontWeight: 600, color: COR.ink }}>Fotos e ficheiros pelo WhatsApp</div><div style={{ fontSize: '12.5px', color: COR.muted }}>Uma foto de um papel ou um PDF enviado para o WhatsApp da empresa vai para o arquivo. Desligado por omissão.</div></div><Toggle ligado={est.capturaWhatsapp} aGuardarEste={aGuardar === 'whatsapp'} onClick={() => captura('whatsapp', !est.capturaWhatsapp)} /></div>
                 </div>
 
-                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
                     <div style={{ fontWeight: 700, color: COR.ink, marginBottom: '12px' }}>Validação humana</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 0' }}><Sparkles size={18} color={COR.muted} /><div style={{ flex: 1 }}><div style={{ fontSize: '13.5px', fontWeight: 600, color: COR.ink }}>Arquivar automaticamente quando a IA tem confiança</div><div style={{ fontSize: '12.5px', color: COR.muted }}>Desligado (recomendado): todos os documentos entram por "Por rever" e uma pessoa confirma a proposta da IA antes de ficarem em vigor. Ligado: o que a IA lê com confiança alta (≥ 70%) é arquivado sozinho; só os duvidosos ficam por rever.</div></div><Toggle ligado={!!est.arquivoAutomatico} aGuardarEste={aGuardar === 'arquivo_automatico'} onClick={() => captura('arquivo_automatico', !est.arquivoAutomatico)} /></div>
                 </div>
@@ -697,7 +697,7 @@ function Definicoes({ tipos }: { tipos: TipoDoc[] }) {
 
                 <EquipaDefinicoes tipos={tipos} utilizadores={est.utilizadores || []} />
 
-                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px' }}>
+                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px' }}>
                     <div style={{ fontWeight: 700, color: COR.ink, marginBottom: '4px' }}>Quem vê que áreas</div>
                     <p style={{ margin: '0 0 12px', fontSize: '12.5px', color: COR.muted, lineHeight: 1.5 }}>Administradores veem tudo. Para os restantes, sem nenhuma área marcada veem todas; com áreas marcadas, veem só essas. Documentos <strong>Confidenciais</strong> e <strong>Restritos</strong> exigem ainda acesso explícito, dado no próprio documento (separador "Acesso").</p>
                     <div style={{ overflowX: 'auto' }}>

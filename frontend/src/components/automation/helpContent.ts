@@ -348,7 +348,7 @@ export const HELP_ITEMS: HelpItem[] = [
     id: 'delay',
     titulo: 'Aguardar',
     categoria: 'Avançado',
-    cor: '#64748b',
+    cor: '#5f6368',
     oQueFaz: 'Pausa o fluxo por alguns segundos ou minutos antes de continuar. Limitado a 15 minutos (é uma espera técnica, não um agendamento de longo prazo).',
     quandoUsar: 'Pequenos intervalos entre mensagens, para não parecer um robô a disparar tudo de uma vez — varia o tempo consoante a resposta (uma confirmação rápida não precisa da mesma espera que uma explicação longa).',
     campos: [{ label: 'Tempo de espera', explicacao: 'De 1 segundo a 15 minutos (900 segundos), com atalhos rápidos para os valores mais comuns.' }],
@@ -358,7 +358,7 @@ export const HELP_ITEMS: HelpItem[] = [
     id: 'simulador',
     titulo: 'Simulador — testar sem enviar',
     categoria: 'Conceitos',
-    cor: '#0E5A6B',
+    cor: '#0B57D0',
     oQueFaz: 'O botão "Simular" (canto superior direito) abre uma conversa de teste que corre o fluxo a sério, mas sem enviar nada ao cliente nem gravar nada. Mostra as respostas, o caminho que o fluxo seguiu e destaca o bloco onde a conversa está.',
     quandoUsar: 'Sempre que montar ou mudar um fluxo, antes de o ligar. É a forma mais rápida de perceber porque é que um caminho não foi o esperado: o simulador escreve o que a condição leu e com o que comparou (ex: "Condição: NÃO — Olá == sim").',
     campos: [
@@ -375,7 +375,7 @@ export const HELP_ITEMS: HelpItem[] = [
     id: 'send_template',
     titulo: 'Enviar template',
     categoria: 'Mensagens',
-    cor: '#0E5A6B',
+    cor: '#0B57D0',
     oQueFaz: 'Envia um dos modelos criados em WhatsApp → Templates, com as variáveis preenchidas a partir do fluxo.',
     quandoUsar: 'Mensagens que se repetem sempre iguais (confirmação de reserva, lembrete de pagamento, boas-vindas) e, no número oficial da Meta, sempre que precisar de escrever primeiro a um cliente que não fala consigo há mais de 24 horas — fora dessa janela a Meta só deixa enviar templates aprovados.',
     campos: [
@@ -430,7 +430,7 @@ export const HELP_ITEMS: HelpItem[] = [
     id: 'end',
     titulo: 'Fim do Fluxo',
     categoria: 'Estrutura',
-    cor: '#64748b',
+    cor: '#5f6368',
     oQueFaz: 'Marca visualmente onde um ramo do fluxo termina. É opcional — um nó sem nenhuma saída ligada já encerra o fluxo sozinho.',
     quandoUsar: 'Para deixar o desenho do fluxo mais claro e organizado, sobretudo em fluxos com muitos ramos.',
     exemplo: { cenario: 'Fechar visualmente um ramo "Não" de uma condição que não continua para mais lado nenhum.', passos: ['Ligar a saída NÃO da condição a um nó "Fim do Fluxo"'] }

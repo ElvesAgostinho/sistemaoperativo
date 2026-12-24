@@ -8,14 +8,14 @@ const authFetch = (url: string, options: any = {}) => {
   if (options.body) headers['Content-Type'] = 'application/json';
   return fetch(url, { ...options, headers });
 };
-const COR = { accent: '#0E5A6B', ink: '#1D2D3E', muted: '#5B738B', faint: '#8996A3', border: '#D5D7DA', canvas: '#F5F6F7', good: '#107E3E', warn: '#DF6E0C', bad: '#BB0000' };
+const COR = { accent: '#0B57D0', ink: '#1F1F1F', muted: '#444746', faint: '#747775', border: '#DADCE0', canvas: '#F1F3F4', good: '#146C2E', warn: '#E37400', bad: '#B3261E' };
 
 const ROTULO_ESTADO: Record<string, { t: string; c: string; f: string }> = {
-  APPROVED: { t: 'Aprovado', c: COR.good, f: '#DCEEE2' },
+  APPROVED: { t: 'Aprovado', c: COR.good, f: '#E6F4EA' },
   PENDING: { t: 'À espera da Meta', c: COR.warn, f: '#FCEFDD' },
-  REJECTED: { t: 'Recusado', c: COR.bad, f: '#F6DEDE' },
+  REJECTED: { t: 'Recusado', c: COR.bad, f: '#F9DEDC' },
   PAUSED: { t: 'Pausado', c: COR.warn, f: '#FCEFDD' },
-  LOCAL: { t: 'Pronto a usar', c: COR.accent, f: '#E1EEF0' }
+  LOCAL: { t: 'Pronto a usar', c: COR.accent, f: '#D3E3FD' }
 };
 
 const partes = (componentes: any[]) => {
@@ -100,7 +100,7 @@ export default function SeletorTemplate({ conversaId, canalProvider, nomeContact
 
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(10,59,71,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }} onClick={onFechar}>
-      <div onClick={e => e.stopPropagation()} style={{ background: 'white', width: '860px', maxWidth: '95vw', maxHeight: '86vh', borderRadius: '2px', display: 'flex', flexDirection: 'column' }}>
+      <div onClick={e => e.stopPropagation()} style={{ background: 'white', width: '860px', maxWidth: '95vw', maxHeight: '86vh', borderRadius: '8px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 18px', borderBottom: `1px solid ${COR.border}` }}>
           <LayoutTemplate size={17} color={COR.accent} />
           <div style={{ flex: 1 }}>
@@ -118,7 +118,7 @@ export default function SeletorTemplate({ conversaId, canalProvider, nomeContact
             <div style={{ padding: '10px', borderBottom: `1px solid ${COR.border}`, position: 'relative' }}>
               <Search size={14} color={COR.faint} style={{ position: 'absolute', left: '20px', top: '20px' }} />
               <input value={procura} onChange={e => setProcura(e.target.value)} placeholder="Procurar template…"
-                style={{ width: '100%', padding: '8px 10px 8px 32px', border: `1px solid ${COR.border}`, borderRadius: '2px', fontSize: '13px', boxSizing: 'border-box' }} />
+                style={{ width: '100%', padding: '8px 10px 8px 32px', border: `1px solid ${COR.border}`, borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box' }} />
             </div>
             <div style={{ flex: 1, overflowY: 'auto' }}>
               {lista === null && <div style={{ padding: '14px', fontSize: '12.5px', color: COR.muted }}>A carregar…</div>}
@@ -133,11 +133,11 @@ export default function SeletorTemplate({ conversaId, canalProvider, nomeContact
                 return (
                   <div key={t.id} onClick={() => escolher(t)} style={{
                     padding: '10px 12px', borderBottom: '1px solid #EEF1F2', cursor: 'pointer',
-                    background: sel?.id === t.id ? '#E1EEF0' : 'white', opacity: bloqueado ? 0.6 : 1
+                    background: sel?.id === t.id ? '#D3E3FD' : 'white', opacity: bloqueado ? 0.6 : 1
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span style={{ fontFamily: 'monospace', fontSize: '12.5px', fontWeight: 700, color: COR.ink, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
-                      <span style={{ fontSize: '10px', fontWeight: 700, color: e.c, background: e.f, padding: '1px 6px', borderRadius: '2px', whiteSpace: 'nowrap' }}>{e.t}</span>
+                      <span style={{ fontSize: '10px', fontWeight: 700, color: e.c, background: e.f, padding: '1px 6px', borderRadius: '8px', whiteSpace: 'nowrap' }}>{e.t}</span>
                     </div>
                     <div style={{ fontSize: '11.5px', color: COR.muted, marginTop: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{partes(t.components).body}</div>
                   </div>
@@ -154,7 +154,7 @@ export default function SeletorTemplate({ conversaId, canalProvider, nomeContact
                 <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'grid', gridTemplateColumns: '1fr 280px', gap: '18px' }}>
                   <div>
                     {oficial && sel.status !== 'APPROVED' && (
-                      <div style={{ display: 'flex', gap: '8px', padding: '10px', background: '#FCEFDD', border: '1px solid #DF6E0C', borderRadius: '2px', fontSize: '12.5px', color: '#8A4B0B', marginBottom: '12px' }}>
+                      <div style={{ display: 'flex', gap: '8px', padding: '10px', background: '#FCEFDD', border: '1px solid #E37400', borderRadius: '8px', fontSize: '12.5px', color: '#8A4B0B', marginBottom: '12px' }}>
                         <AlertTriangle size={15} style={{ flexShrink: 0 }} />
                         <span>Este template está <b>{(ROTULO_ESTADO[sel.status] || ROTULO_ESTADO.LOCAL).t.toLowerCase()}</b> na Meta. Num número oficial, só os aprovados podem ser enviados.{sel.motivo_rejeicao ? ` Motivo: ${sel.motivo_rejeicao}` : ''}</span>
                       </div>
@@ -172,9 +172,9 @@ export default function SeletorTemplate({ conversaId, canalProvider, nomeContact
                             <div style={{ display: 'flex', gap: '6px' }}>
                               <input value={valores[i] || ''} onChange={e => { const v = [...valores]; v[i] = e.target.value; setValores(v); }}
                                 placeholder={p.exemplos[i] || `valor de {{${i + 1}}}`}
-                                style={{ flex: 1, padding: '8px 10px', border: `1px solid ${COR.border}`, borderRadius: '2px', fontSize: '13px' }} />
+                                style={{ flex: 1, padding: '8px 10px', border: `1px solid ${COR.border}`, borderRadius: '8px', fontSize: '13px' }} />
                               {nomeContacto && <button title="Usar o nome do contacto" onClick={() => { const v = [...valores]; v[i] = nomeContacto; setValores(v); }}
-                                style={{ padding: '0 9px', border: `1px solid ${COR.border}`, background: 'white', borderRadius: '2px', cursor: 'pointer', fontSize: '11.5px', color: COR.accent }}>nome</button>}
+                                style={{ padding: '0 9px', border: `1px solid ${COR.border}`, background: 'white', borderRadius: '8px', cursor: 'pointer', fontSize: '11.5px', color: COR.accent }}>nome</button>}
                             </div>
                           </div>
                         ))}
@@ -215,12 +215,12 @@ export default function SeletorTemplate({ conversaId, canalProvider, nomeContact
                   </span>
                   {!oficial && (
                     <button onClick={() => { onInserirTexto(textoFinal); onFechar(); }}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', border: `1px solid ${COR.border}`, background: 'white', borderRadius: '2px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: COR.ink }}>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', border: `1px solid ${COR.border}`, background: 'white', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: COR.ink }}>
                       <PenLine size={13} /> Escrever por cima
                     </button>
                   )}
                   <button onClick={enviar} disabled={!podeEnviar || aEnviar}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', border: 'none', background: podeEnviar ? COR.accent : COR.border, color: 'white', borderRadius: '2px', cursor: podeEnviar ? 'pointer' : 'not-allowed', fontSize: '12.5px', fontWeight: 600 }}>
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', border: 'none', background: podeEnviar ? COR.accent : COR.border, color: 'white', borderRadius: '8px', cursor: podeEnviar ? 'pointer' : 'not-allowed', fontSize: '12.5px', fontWeight: 600 }}>
                     {aEnviar ? <Loader2 size={13} /> : <Send size={13} />} Enviar
                   </button>
                 </div>

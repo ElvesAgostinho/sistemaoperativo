@@ -41,14 +41,14 @@ export default function MenuAccoesConversa({
       style={{
         display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 14px',
         background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
-        fontSize: '13.5px', color: '#1D2D3E'
+        fontSize: '13.5px', color: '#1F1F1F'
       }}
-      onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#F5F6F7')}
+      onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#F1F3F4')}
       onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'transparent')}
     >
-      <span style={{ display: 'flex', color: '#5B738B', flexShrink: 0 }}>{icone}</span>
+      <span style={{ display: 'flex', color: '#444746', flexShrink: 0 }}>{icone}</span>
       <span style={{ flex: 1 }}>{texto}</span>
-      {nota && <span style={{ fontSize: '11.5px', color: '#8996A3' }}>{nota}</span>}
+      {nota && <span style={{ fontSize: '11.5px', color: '#747775' }}>{nota}</span>}
     </button>
   );
 
@@ -59,8 +59,8 @@ export default function MenuAccoesConversa({
         title="Mais acções"
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center', width: '34px', height: '34px',
-          background: aberto ? '#D5D7DA' : 'transparent', border: 'none', borderRadius: '2px',
-          cursor: 'pointer', color: '#5B738B'
+          background: aberto ? '#DADCE0' : 'transparent', border: 'none', borderRadius: '8px',
+          cursor: 'pointer', color: '#444746'
         }}
       >
         <MoreVertical size={18} />
@@ -69,7 +69,7 @@ export default function MenuAccoesConversa({
       {aberto && (
         <div style={{
           position: 'absolute', top: '38px', right: 0, zIndex: 50, width: '250px',
-          background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px',
+          background: 'white', border: '1px solid #DADCE0', borderRadius: '8px',
           boxShadow: '0 6px 20px rgba(0,0,0,0.15)', padding: '4px 0'
         }}>
           {item(<IdCard size={16} />, fichaAberta ? 'Fechar a ficha' : 'Ficha do contacto', onFicha)}
@@ -79,7 +79,7 @@ export default function MenuAccoesConversa({
             onHistorico
           )}
           {(podeDelegar || podeVerAuditoria) && (
-            <div style={{ height: '1px', background: '#E7E9EB', margin: '4px 0' }} />
+            <div style={{ height: '1px', background: '#E8EAED', margin: '4px 0' }} />
           )}
           {podeDelegar && item(<UserPlus size={16} />, 'Delegar a um agente', onDelegar)}
           {podeVerAuditoria && item(<ClipboardList size={16} />, 'Ver auditoria', onAuditoria)}

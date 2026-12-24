@@ -43,7 +43,7 @@ export default function DocumentosTipos() {
     const chaveDe = (rotulo: string) => rotulo.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
 
     return (
-        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
                 <div style={{ fontWeight: 700, color: COR.ink, flex: 1 }}>Tipos de documento</div>
                 <button style={btn(true)} onClick={novo}><Plus size={13} /> Novo tipo</button>
@@ -53,7 +53,7 @@ export default function DocumentosTipos() {
             </p>
 
             {edit && (
-                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '2px', padding: '14px', marginBottom: '14px', background: COR.canvas }}>
+                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '8px', padding: '14px', marginBottom: '14px', background: COR.canvas }}>
                     <div style={{ display: 'grid', gridTemplateColumns: '2fr 90px 1.4fr 1.2fr 110px', gap: '10px', marginBottom: '12px' }}>
                         <div><label style={label}>Nome</label><input value={edit.nome} onChange={e => setEdit({ ...edit, nome: e.target.value })} style={input} /></div>
                         <div><label style={label}>Prefixo</label><input value={edit.prefixo} maxLength={6} onChange={e => setEdit({ ...edit, prefixo: e.target.value.toUpperCase().replace(/[^A-Z]/g, '') })} placeholder="CTR" style={input} /></div>

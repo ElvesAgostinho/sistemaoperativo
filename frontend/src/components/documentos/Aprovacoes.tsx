@@ -36,16 +36,16 @@ export default function Aprovacoes({ onAbrir, onMudou }: { onAbrir: (d: Doc) => 
             <div style={{ maxWidth: '900px' }}>
                 <h2 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: 700, color: COR.ink, display: 'flex', alignItems: 'center', gap: '8px' }}><CheckSquare size={18} color={COR.accent} /> O meu trabalho</h2>
                 <p style={{ margin: '0 0 16px', fontSize: '12.5px', color: COR.muted }}>Tudo o que espera por si: tarefas, aprovações e assinaturas. Pode decidir aqui mesmo, ou abrir o documento para o ler primeiro.{atrasadas.length > 0 && <strong style={{ color: COR.bad }}> {atrasadas.length} aprovação(ões) fora de prazo.</strong>}</p>
-                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px 16px', marginBottom: '16px' }}>
+                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px 16px', marginBottom: '16px' }}>
                     <Tarefas utilizadores={utilizadores} onAbrirDoc={abrir} titulo="As minhas tarefas" />
                 </div>
-                {erro && <div style={{ marginBottom: '12px', padding: '8px 12px', background: '#F6DEDE', border: '1px solid #fecaca', borderRadius: '2px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
+                {erro && <div style={{ marginBottom: '12px', padding: '8px 12px', background: '#F9DEDC', border: '1px solid #fecaca', borderRadius: '8px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
 
                 {assinaturas.length > 0 && (
                     <div style={{ marginBottom: '16px' }}>
                         <div style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}><PenLine size={14} color={COR.accent} /> Assinaturas pedidas a si ({assinaturas.length})</div>
                         {assinaturas.map(a => (
-                            <div key={a.id} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '12px 16px', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            <div key={a.id} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '12px 16px', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
                                 <FileText size={18} color={COR.muted} />
                                 <div style={{ flex: 1, minWidth: 0 }}>
                                     <div style={{ fontWeight: 700, color: COR.ink }}>{a.documento?.codigo && <span style={{ fontFamily: 'monospace', color: COR.accent, marginRight: '6px' }}>{a.documento.codigo}</span>}{a.documento?.titulo || '—'}</div>
@@ -58,18 +58,18 @@ export default function Aprovacoes({ onAbrir, onMudou }: { onAbrir: (d: Doc) => 
                 )}
                 {tarefas === null && <div style={{ color: COR.muted, fontSize: '13px' }}>A carregar...</div>}
                 {tarefas && tarefas.length === 0 && assinaturas.length === 0 && (
-                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '40px', textAlign: 'center' }}>
+                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '40px', textAlign: 'center' }}>
                         <CheckSquare size={32} color={COR.good} style={{ marginBottom: '8px' }} />
                         <div style={{ fontWeight: 700, color: COR.ink }}>Nenhuma aprovação ou assinatura à sua espera.</div>
                         <div style={{ fontSize: '12.5px', color: COR.muted }}>Quando alguém submeter um documento para a sua aprovação, aparece aqui e recebe uma notificação.</div>
                     </div>
                 )}
-                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px 16px', marginTop: '16px' }}>
+                <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px 16px', marginTop: '16px' }}>
                     <Ausencias utilizadores={utilizadores} />
                 </div>
                 {tarefas && tarefas.length > 0 && <div style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}><CheckSquare size={14} color={COR.accent} /> Aprovações pedidas a si ({tarefas.length})</div>}
                 {(tarefas || []).map(t => (
-                    <div key={t.id} style={{ background: 'white', border: `1px solid ${t.atrasada ? COR.bad : COR.border}`, borderRadius: '2px', padding: '14px 16px', marginBottom: '10px' }}>
+                    <div key={t.id} style={{ background: 'white', border: `1px solid ${t.atrasada ? COR.bad : COR.border}`, borderRadius: '8px', padding: '14px 16px', marginBottom: '10px' }}>
                         <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                             <FileText size={20} color={COR.muted} style={{ marginTop: '2px', flexShrink: 0 }} />
                             <div style={{ flex: 1, minWidth: 0 }}>
@@ -121,14 +121,14 @@ export function Notificacoes({ naoLidas, onAbrirDoc, onLidas }: { naoLidas: numb
 
     return (
         <div style={{ position: 'relative' }}>
-            <button onClick={aberto ? () => setAberto(false) : abrir} title="Notificações" style={{ position: 'relative', background: 'none', border: `1px solid ${COR.border}`, borderRadius: '2px', width: '32px', height: '32px', cursor: 'pointer', color: COR.ink, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+            <button onClick={aberto ? () => setAberto(false) : abrir} title="Notificações" style={{ position: 'relative', background: 'none', border: `1px solid ${COR.border}`, borderRadius: '8px', width: '32px', height: '32px', cursor: 'pointer', color: COR.ink, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Bell size={15} />
                 {naoLidas > 0 && <span style={{ position: 'absolute', top: '-6px', right: '-6px', minWidth: '16px', height: '16px', borderRadius: '8px', background: COR.bad, color: 'white', fontSize: '10px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px' }}>{naoLidas > 99 ? '99+' : naoLidas}</span>}
             </button>
             {aberto && (
                 <>
                     <div onClick={() => setAberto(false)} style={{ position: 'fixed', inset: 0, zIndex: 30 }} />
-                    <div style={{ position: 'absolute', top: '38px', left: 0, width: '360px', maxHeight: '440px', overflowY: 'auto', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', boxShadow: '0 4px 12px rgba(0,0,0,0.12)', zIndex: 31 }}>
+                    <div style={{ position: 'absolute', top: '38px', left: 0, width: '360px', maxHeight: '440px', overflowY: 'auto', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.12)', zIndex: 31 }}>
                         <div style={{ display: 'flex', alignItems: 'center', padding: '10px 12px', borderBottom: `1px solid ${COR.border}` }}>
                             <span style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', flex: 1 }}>Notificações</span>
                             {lista && lista.some(n => !n.lida) && <button style={{ ...btn(), padding: '3px 8px', fontSize: '11px' }} onClick={marcarTodas}>Marcar todas como lidas</button>}

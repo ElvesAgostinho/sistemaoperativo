@@ -47,7 +47,7 @@ export function Assinaturas({ doc, utilizadores, podeEditar, onMudou, setErro }:
     return (
         <div style={{ padding: '14px 16px 16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {dados.podePedir && podeEditar && pendentes.length === 0 && (
-                <div style={{ border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '12px' }}>
+                <div style={{ border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '12px' }}>
                     <div style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', marginBottom: '4px' }}>Pedir assinatura</div>
                     <div style={{ fontSize: '12px', color: COR.muted, marginBottom: '8px', lineHeight: 1.45 }}>{adaptador?.nota}</div>
                     <label style={label}>Signatários (utilizadores do sistema)</label>
@@ -71,11 +71,11 @@ export function Assinaturas({ doc, utilizadores, podeEditar, onMudou, setErro }:
 
             {dados.assinaturas.length === 0 && <div style={{ fontSize: '12.5px', color: COR.faint }}>Este documento nunca teve pedidos de assinatura.</div>}
             {dados.assinaturas.map((a: any) => (
-                <div key={a.id} style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', padding: '10px 12px' }}>
+                <div key={a.id} style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', padding: '10px 12px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px' }}>
                         <PenLine size={13} color={cor[a.estado]} />
                         <span style={{ fontWeight: 700, color: COR.ink, flex: 1 }}>{a.signatario_nome}</span>
-                        <span style={{ fontSize: '10.5px', fontWeight: 700, color: cor[a.estado], background: COR.canvas, padding: '2px 7px', borderRadius: '2px' }}>{rot[a.estado]}</span>
+                        <span style={{ fontSize: '10.5px', fontWeight: 700, color: cor[a.estado], background: COR.canvas, padding: '2px 7px', borderRadius: '8px' }}>{rot[a.estado]}</span>
                     </div>
                     <div style={{ fontSize: '11.5px', color: COR.faint, marginTop: '3px' }}>v{a.versao} · {a.fornecedor === 'interna' ? 'confirmação no sistema' : 'fornecedor externo'} · pedido {fmtDataHora(a.pedido_em)}{a.concluido_em ? ` · ${rot[a.estado].toLowerCase()} ${fmtDataHora(a.concluido_em)}` : ''}</div>
                     {a.estado === 'assinada' && a.evidencia && <div style={{ fontSize: '11px', color: COR.muted, marginTop: '3px', fontFamily: 'monospace', wordBreak: 'break-all' }}>IP {a.evidencia.ip || '—'} · sha256 {String(a.evidencia.hash || a.hash_documento).slice(0, 16)}…</div>}
@@ -117,7 +117,7 @@ export function Partilha({ doc, setErro, onFechar }: { doc: Doc; setErro: (s: st
     const revogar = async (id: number) => { await authFetch(`${API}/api/documentos/${doc.id}/partilhas/${id}`, { method: 'DELETE' }); carregar(); };
     const copiar = (t: string) => { navigator.clipboard?.writeText(t).catch(() => {}); };
     return (
-        <div style={{ margin: '10px 16px 0', padding: '12px', border: `1px solid ${COR.accent}`, borderRadius: '2px', background: COR.canvas }}>
+        <div style={{ margin: '10px 16px 0', padding: '12px', border: `1px solid ${COR.accent}`, borderRadius: '8px', background: COR.canvas }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}><Link2 size={14} color={COR.accent} /><span style={{ fontWeight: 700, fontSize: '13px', color: COR.ink, flex: 1 }}>Partilhar por link temporário</span><X size={14} style={{ cursor: 'pointer' }} onClick={onFechar} /></div>
             {doc.confidencialidade === 'Restrito' ? <div style={{ fontSize: '12.5px', color: COR.bad }}>Documentos Restritos não se partilham por link.</div> : (
                 <>
@@ -128,7 +128,7 @@ export function Partilha({ doc, setErro, onFechar }: { doc: Doc; setErro: (s: st
                         <div><label style={label}>Senha (opcional)</label><input value={f.senha} onChange={e => setF({ ...f, senha: e.target.value })} placeholder="quem abre tem de a saber" style={input} /></div>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}><button style={btn(true)} disabled={aCriar} onClick={criar}><Link2 size={13} /> {aCriar ? 'A criar...' : 'Criar link'}</button></div>
-                    {novo && <div style={{ marginTop: '8px', padding: '8px 10px', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', fontSize: '12px', display: 'flex', gap: '8px', alignItems: 'center' }}><span style={{ flex: 1, wordBreak: 'break-all', fontFamily: 'monospace' }}>{novo}</span><button style={{ ...btn(), padding: '4px 8px' }} onClick={() => copiar(novo)}><Copy size={12} /> Copiar</button></div>}
+                    {novo && <div style={{ marginTop: '8px', padding: '8px 10px', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', fontSize: '12px', display: 'flex', gap: '8px', alignItems: 'center' }}><span style={{ flex: 1, wordBreak: 'break-all', fontFamily: 'monospace' }}>{novo}</span><button style={{ ...btn(), padding: '4px 8px' }} onClick={() => copiar(novo)}><Copy size={12} /> Copiar</button></div>}
                 </>
             )}
             {lista && lista.length > 0 && (
@@ -171,7 +171,7 @@ export function ArquivoFisico({ doc, podeEditar, podeGerir, onMudou, setErro }: 
         const r = await authFetch(`${API}/api/documentos/${doc.id}/etiqueta`); const d = await r.json();
         if (!d.success) { setErro(d.error || ''); return; }
         const w = window.open('', '_blank', 'width=420,height=360'); if (!w) return;
-        w.document.write(`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Etiqueta ${d.codigo}</title><style>body{font-family:Roboto,Arial,sans-serif;margin:0;padding:16px;display:flex;gap:16px;align-items:center}@media print{button{display:none}}.t{font-size:13px;color:#1D2D3E}.c{font-family:monospace;font-size:16px;font-weight:700;color:#0E5A6B}.l{font-size:11px;color:#5B738B;margin-top:4px}</style></head><body>${d.svg}<div><div class="c">${d.codigo}</div><div class="t">${d.titulo.replace(/</g, '&lt;')}</div><div class="l">${d.localizacao || 'Sem localização'}</div><div class="l">Leia o QR para abrir no BusinessOS</div><br><button onclick="print()">Imprimir</button></div></body></html>`);
+        w.document.write(`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Etiqueta ${d.codigo}</title><style>body{font-family:Roboto,Arial,sans-serif;margin:0;padding:16px;display:flex;gap:16px;align-items:center}@media print{button{display:none}}.t{font-size:13px;color:#1F1F1F}.c{font-family:monospace;font-size:16px;font-weight:700;color:#0B57D0}.l{font-size:11px;color:#444746;margin-top:4px}</style></head><body>${d.svg}<div><div class="c">${d.codigo}</div><div class="t">${d.titulo.replace(/</g, '&lt;')}</div><div class="l">${d.localizacao || 'Sem localização'}</div><div class="l">Leia o QR para abrir no BusinessOS</div><br><button onclick="print()">Imprimir</button></div></body></html>`);
         w.document.close();
     };
     const decidirRetencao = async (decisao: 'manter' | 'eliminar') => {
@@ -182,9 +182,9 @@ export function ArquivoFisico({ doc, podeEditar, podeGerir, onMudou, setErro }: 
     };
 
     return (
-        <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', padding: '10px 12px' }}>
+        <div style={{ border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', padding: '10px 12px' }}>
             {doc.ciclo === 'RETENTION_PENDING' && (
-                <div style={{ marginBottom: '10px', padding: '10px', background: '#FCEFDD', border: '1px solid #DF6E0C', borderRadius: '2px', fontSize: '12.5px', color: '#8A4B0B' }}>
+                <div style={{ marginBottom: '10px', padding: '10px', background: '#FCEFDD', border: '1px solid #E37400', borderRadius: '8px', fontSize: '12.5px', color: '#8A4B0B' }}>
                     <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}><Clock size={13} /> Prazo de retenção atingido{doc.retencao_ate ? ` (${fmtData(doc.retencao_ate)})` : ''}</div>
                     <div style={{ marginTop: '3px' }}>Decida: manter em arquivo por mais um período, ou eliminar (fica recuperável durante o período de segurança).</div>
                     {podeGerir && <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}><button style={{ ...btn(true), padding: '5px 10px' }} onClick={() => decidirRetencao('manter')}>Manter em arquivo</button><button style={{ ...btn(false, true), padding: '5px 10px' }} onClick={() => decidirRetencao('eliminar')}>Eliminar</button></div>}
@@ -227,7 +227,7 @@ export function Visualizador({ doc, onFechar }: { doc: Doc; onFechar: () => void
                 {doc.url && <a href={doc.url} target="_blank" rel="noreferrer" style={{ color: 'white', fontSize: '12.5px' }}>Abrir noutro separador</a>}
                 <X size={20} style={{ cursor: 'pointer' }} onClick={onFechar} />
             </div>
-            <div style={{ flex: 1, minHeight: 0, margin: '0 16px 16px', background: 'white', borderRadius: '2px', overflow: 'auto' }} onClick={e => e.stopPropagation()}>
+            <div style={{ flex: 1, minHeight: 0, margin: '0 16px 16px', background: 'white', borderRadius: '8px', overflow: 'auto' }} onClick={e => e.stopPropagation()}>
                 {ehPdf && doc.url && <iframe title="pdf" src={doc.url} style={{ width: '100%', height: '100%', border: 'none' }} />}
                 {ehImg && doc.url && <div style={{ display: 'flex', justifyContent: 'center', padding: '16px' }}><img src={doc.url} alt={doc.titulo} style={{ maxWidth: '100%' }} /></div>}
                 {!ehPdf && !ehImg && <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '13.5px', padding: '24px', color: COR.ink, lineHeight: 1.55 }}>{doc.texto || 'Sem pré-visualização para este formato. Descarregue o ficheiro.'}</pre>}

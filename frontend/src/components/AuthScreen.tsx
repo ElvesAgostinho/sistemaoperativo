@@ -12,12 +12,12 @@ const MENSAGENS_PENDENTE = [
 
 const FONT_DISPLAY = "'Roboto', 'Segoe UI', sans-serif";
 const FONT_BODY = "'Roboto', 'Segoe UI', sans-serif";
-const ACCENT = '#0E5A6B';
-const ACCENT_HOVER = '#0A4451';
-const ACCENT_SOFT = '#E1EEF0';
-const INK = '#1D2D3E';
-const INK_MUTED = '#5B738B';
-const BORDER = '#D5D7DA';
+const ACCENT = '#0B57D0';
+const ACCENT_HOVER = '#0842A0';
+const ACCENT_SOFT = '#D3E3FD';
+const INK = '#1F1F1F';
+const INK_MUTED = '#444746';
+const BORDER = '#DADCE0';
 
 interface AuthScreenProps {
   onLogin: (user: any, token: string, refreshToken?: string) => void;
@@ -123,9 +123,9 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
 
   if (pendingMessage) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', width: '100vw', backgroundColor: '#F5F6F7', fontFamily: FONT_BODY, padding: '24px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', width: '100vw', backgroundColor: '#F1F3F4', fontFamily: FONT_BODY, padding: '24px' }}>
         <div style={{ width: '100%', maxWidth: '420px', textAlign: 'center', backgroundColor: 'white', border: `1px solid ${BORDER}`, padding: '44px 36px' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '2px', backgroundColor: ACCENT_SOFT, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+          <div style={{ width: '56px', height: '56px', borderRadius: '8px', backgroundColor: ACCENT_SOFT, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
             <Clock size={28} color={ACCENT} />
           </div>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: '19px', fontWeight: 700, color: INK, margin: '0 0 10px 0' }}>
@@ -136,7 +136,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
           </p>
           <button
             onClick={() => { setPendingMessage(''); setPassword(''); }}
-            style={{ padding: '10px 22px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '2px', fontSize: '13.5px', fontWeight: 700, fontFamily: FONT_BODY, cursor: 'pointer' }}
+            style={{ padding: '10px 22px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '8px', fontSize: '13.5px', fontWeight: 700, fontFamily: FONT_BODY, cursor: 'pointer' }}
           >
             Voltar ao login
           </button>
@@ -146,7 +146,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
   }
 
   const inputStyle: React.CSSProperties = {
-    width: '100%', padding: '11px 16px 11px 46px', border: `1px solid ${BORDER}`, borderRadius: '2px',
+    width: '100%', padding: '11px 16px 11px 46px', border: `1px solid ${BORDER}`, borderRadius: '8px',
     fontSize: '14px', outline: 'none', transition: 'border-color 0.15s',
     boxSizing: 'border-box', fontFamily: FONT_BODY, background: '#FFFFFF', color: INK
   };
@@ -159,7 +159,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
 
       <button
         onClick={onBack}
-        style={{ position: 'absolute', top: '24px', left: '24px', display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.25)', color: 'white', fontWeight: 600, fontFamily: FONT_BODY, cursor: 'pointer', padding: '9px 16px', borderRadius: '2px', transition: 'background-color 0.15s', zIndex: 10, fontSize: '13.5px' }}
+        style={{ position: 'absolute', top: '24px', left: '24px', display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.25)', color: 'white', fontWeight: 600, fontFamily: FONT_BODY, cursor: 'pointer', padding: '9px 16px', borderRadius: '8px', transition: 'background-color 0.15s', zIndex: 10, fontSize: '13.5px' }}
         onMouseOver={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.18)'; }}
         onMouseOut={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.1)'; }}
       >
@@ -168,7 +168,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
       </button>
 
       {/* Lado Esquerdo - Branding */}
-      <div style={{ flex: 1, position: 'relative', background: '#0A3B47', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '60px', paddingTop: '110px', color: 'white', overflow: 'hidden' }}>
+      <div style={{ flex: 1, position: 'relative', background: '#062E6F', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '60px', paddingTop: '110px', color: 'white', overflow: 'hidden' }}>
         <div style={{ zIndex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '44px' }}>
             <LogoMark size={40} />
@@ -205,13 +205,13 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
           </div>
 
           {error && (
-            <div style={{ padding: '12px 16px', backgroundColor: '#F6DEDE', borderLeft: '3px solid #BB0000', color: '#BB0000', fontSize: '13.5px', marginBottom: '22px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ padding: '12px 16px', backgroundColor: '#F9DEDC', borderLeft: '3px solid #B3261E', color: '#B3261E', fontSize: '13.5px', marginBottom: '22px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <ShieldCheck size={17} /> {error}
             </div>
           )}
 
           {success && (
-            <div style={{ padding: '12px 16px', backgroundColor: '#DCEEE2', borderLeft: '3px solid #107E3E', color: '#107E3E', fontSize: '13.5px', marginBottom: '22px' }}>
+            <div style={{ padding: '12px 16px', backgroundColor: '#E6F4EA', borderLeft: '3px solid #146C2E', color: '#146C2E', fontSize: '13.5px', marginBottom: '22px' }}>
               {success}
             </div>
           )}
@@ -219,7 +219,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
           {modoRecuperar && (
             <>
               {recuperado ? (
-                <div style={{ padding: '16px', backgroundColor: '#DCEEE2', borderLeft: '3px solid #107E3E', color: '#107E3E', fontSize: '13.5px', lineHeight: 1.65 }}>
+                <div style={{ padding: '16px', backgroundColor: '#E6F4EA', borderLeft: '3px solid #146C2E', color: '#146C2E', fontSize: '13.5px', lineHeight: 1.65 }}>
                   {recuperado}
                 </div>
               ) : (
@@ -227,7 +227,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                   <div>
                     <label style={labelStyle}>Email da conta</label>
                     <div style={{ position: 'relative' }}>
-                      <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><Mail size={17} /></div>
+                      <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><Mail size={17} /></div>
                       <input
                         type="email" required autoFocus placeholder="nome@empresa.com"
                         value={email} onChange={e => setEmail(e.target.value)}
@@ -237,7 +237,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                   </div>
                   <button
                     type="submit" disabled={loading}
-                    style={{ padding: '12px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '2px', fontSize: '14px', fontWeight: 700, fontFamily: FONT_BODY, cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}
+                    style={{ padding: '12px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: 700, fontFamily: FONT_BODY, cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}
                   >
                     {loading ? <Loader2 size={17} className="spin" /> : <>Enviar instruções <ArrowRight size={17} /></>}
                   </button>
@@ -262,14 +262,14 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                   <button
                     type="button"
                     onClick={() => setIsCompany(false)}
-                    style={{ flex: 1, padding: '10px', borderRadius: '2px', border: isCompany ? `1px solid ${BORDER}` : `2px solid ${ACCENT}`, background: isCompany ? '#FFFFFF' : ACCENT_SOFT, color: isCompany ? INK_MUTED : ACCENT, fontWeight: 700, fontFamily: FONT_BODY, fontSize: '13px', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '10px', borderRadius: '8px', border: isCompany ? `1px solid ${BORDER}` : `2px solid ${ACCENT}`, background: isCompany ? '#FFFFFF' : ACCENT_SOFT, color: isCompany ? INK_MUTED : ACCENT, fontWeight: 700, fontFamily: FONT_BODY, fontSize: '13px', cursor: 'pointer' }}
                   >
                     Sou Funcionário
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsCompany(true)}
-                    style={{ flex: 1, padding: '10px', borderRadius: '2px', border: !isCompany ? `1px solid ${BORDER}` : `2px solid ${ACCENT}`, background: !isCompany ? '#FFFFFF' : ACCENT_SOFT, color: !isCompany ? INK_MUTED : ACCENT, fontWeight: 700, fontFamily: FONT_BODY, fontSize: '13px', cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '10px', borderRadius: '8px', border: !isCompany ? `1px solid ${BORDER}` : `2px solid ${ACCENT}`, background: !isCompany ? '#FFFFFF' : ACCENT_SOFT, color: !isCompany ? INK_MUTED : ACCENT, fontWeight: 700, fontFamily: FONT_BODY, fontSize: '13px', cursor: 'pointer' }}
                   >
                     Criar Empresa
                   </button>
@@ -280,7 +280,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                     <div>
                       <label style={labelStyle}>Nome da sua Empresa</label>
                       <div style={{ position: 'relative' }}>
-                        <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><ShieldCheck size={17} /></div>
+                        <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><ShieldCheck size={17} /></div>
                         <input
                           type="text" required placeholder="Ex: Apple Angola"
                           value={empresaNome} onChange={e => setEmpresaNome(e.target.value)}
@@ -289,16 +289,16 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                       </div>
                     </div>
                     <div>
-                      <label style={labelStyle}>Telefone da Empresa <span style={{ fontWeight: 400, color: '#8996A3' }}>(opcional)</span></label>
+                      <label style={labelStyle}>Telefone da Empresa <span style={{ fontWeight: 400, color: '#747775' }}>(opcional)</span></label>
                       <div style={{ position: 'relative' }}>
-                        <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><Phone size={17} /></div>
+                        <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><Phone size={17} /></div>
                         <input
                           type="tel" placeholder="Ex: 244 923 000 000"
                           value={telefone} onChange={e => setTelefone(e.target.value)}
                           style={inputStyle} onFocus={focusIn} onBlur={focusOut}
                         />
                       </div>
-                      <div style={{ fontSize: '11.5px', color: '#8996A3', marginTop: '6px', lineHeight: 1.5 }}>
+                      <div style={{ fontSize: '11.5px', color: '#747775', marginTop: '6px', lineHeight: 1.5 }}>
                         Estes dados entram sozinhos em Definições &rarr; Dados da Empresa. Pode alterá-los lá quando quiser.
                       </div>
                     </div>
@@ -309,7 +309,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                   <div>
                     <label style={labelStyle}>Código de Convite da Empresa</label>
                     <div style={{ position: 'relative' }}>
-                      <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><Lock size={17} /></div>
+                      <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><Lock size={17} /></div>
                       <input
                         type="text" required placeholder="Ex: EMP-A1B2C3"
                         value={codigoConvite} onChange={e => setCodigoConvite(e.target.value.toUpperCase())}
@@ -322,7 +322,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                 <div>
                   <label style={labelStyle}>Seu Nome Completo</label>
                   <div style={{ position: 'relative' }}>
-                    <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><User size={17} /></div>
+                    <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><User size={17} /></div>
                     <input
                       type="text" required placeholder="Ex: João Silva"
                       value={nome} onChange={e => setNome(e.target.value)}
@@ -336,7 +336,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
             <div>
               <label style={labelStyle}>Email Profissional</label>
               <div style={{ position: 'relative' }}>
-                <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><Mail size={17} /></div>
+                <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><Mail size={17} /></div>
                 <input
                   type="email" required placeholder="nome@empresa.com"
                   value={email} onChange={e => setEmail(e.target.value)}
@@ -359,7 +359,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
                 )}
               </div>
               <div style={{ position: 'relative' }}>
-                <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#8996A3' }}><Lock size={17} /></div>
+                <div style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)', color: '#747775' }}><Lock size={17} /></div>
                 <input
                   type="password" required placeholder="••••••••"
                   value={password} onChange={e => setPassword(e.target.value)}
@@ -380,7 +380,7 @@ export default function AuthScreen({ onLogin, onBack }: AuthScreenProps) {
             <button
               type="submit"
               disabled={loading}
-              style={{ padding: '12px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '2px', fontSize: '14px', fontWeight: 700, fontFamily: FONT_BODY, cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', transition: 'background-color 0.15s', marginTop: '6px' }}
+              style={{ padding: '12px', backgroundColor: ACCENT, color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: 700, fontFamily: FONT_BODY, cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', transition: 'background-color 0.15s', marginTop: '6px' }}
               onMouseOver={e => { if (!loading) e.currentTarget.style.backgroundColor = ACCENT_HOVER; }}
               onMouseOut={e => { if (!loading) e.currentTarget.style.backgroundColor = ACCENT; }}
             >

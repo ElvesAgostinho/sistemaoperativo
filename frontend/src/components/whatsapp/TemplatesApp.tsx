@@ -12,18 +12,18 @@ const authFetch = (url: string, options: any = {}) => {
   return fetch(url, { ...options, headers });
 };
 
-const COR = { accent: '#0E5A6B', ink: '#1D2D3E', muted: '#5B738B', faint: '#8996A3', border: '#D5D7DA', borderSoft: '#E7E9EB', canvas: '#F5F6F7', good: '#107E3E', warn: '#DF6E0C', bad: '#BB0000' };
+const COR = { accent: '#0B57D0', ink: '#1F1F1F', muted: '#444746', faint: '#747775', border: '#DADCE0', borderSoft: '#E8EAED', canvas: '#F1F3F4', good: '#146C2E', warn: '#E37400', bad: '#B3261E' };
 const btn = (primario = false, perigo = false): React.CSSProperties => ({
-  display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '2px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
+  display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
   border: primario ? 'none' : `1px solid ${perigo ? '#fecaca' : COR.border}`, background: primario ? COR.accent : 'white', color: primario ? 'white' : perigo ? COR.bad : COR.ink
 });
-const input: React.CSSProperties = { width: '100%', padding: '9px 11px', borderRadius: '2px', border: `1px solid ${COR.border}`, fontSize: '13px', fontFamily: 'inherit', boxSizing: 'border-box' };
+const input: React.CSSProperties = { width: '100%', padding: '9px 11px', borderRadius: '8px', border: `1px solid ${COR.border}`, fontSize: '13px', fontFamily: 'inherit', boxSizing: 'border-box' };
 const label: React.CSSProperties = { display: 'block', fontSize: '11px', fontWeight: 700, color: COR.muted, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '5px', marginTop: '12px' };
 
 const ESTADOS: Record<string, { cor: string; fundo: string; texto: string; ajuda: string }> = {
-  APPROVED: { cor: COR.good, fundo: '#DCEEE2', texto: 'Aprovado', ajuda: 'Pode ser enviado.' },
+  APPROVED: { cor: COR.good, fundo: '#E6F4EA', texto: 'Aprovado', ajuda: 'Pode ser enviado.' },
   PENDING: { cor: COR.warn, fundo: '#FCEFDD', texto: 'À espera da Meta', ajuda: 'A Meta está a rever. Costuma demorar de minutos a algumas horas.' },
-  REJECTED: { cor: COR.bad, fundo: '#F6DEDE', texto: 'Recusado pela Meta', ajuda: 'Corrija o conteúdo e crie de novo.' },
+  REJECTED: { cor: COR.bad, fundo: '#F9DEDC', texto: 'Recusado pela Meta', ajuda: 'Corrija o conteúdo e crie de novo.' },
   LOCAL: { cor: COR.muted, fundo: COR.borderSoft, texto: 'Só neste sistema', ajuda: 'O número está ligado por QR (API não oficial): o modelo é enviado como mensagem normal.' },
   PAUSED: { cor: COR.warn, fundo: '#FCEFDD', texto: 'Pausado', ajuda: 'A Meta pausou o template por baixa qualidade.' }
 };
@@ -137,8 +137,8 @@ export default function TemplatesApp() {
             : ' Este número está ligado por QR (API não oficial), onde a Meta não tem templates: o modelo fica guardado aqui e é enviado como mensagem normal, com o mesmo conteúdo.'}
         </p>
 
-        {erro && <div style={{ marginBottom: '12px', padding: '9px 12px', background: '#F6DEDE', border: '1px solid #fecaca', borderRadius: '2px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
-        {aviso && <div style={{ marginBottom: '12px', padding: '9px 12px', background: '#E1EEF0', border: `1px solid ${COR.accent}`, borderRadius: '2px', fontSize: '12.5px', color: COR.accent, display: 'flex', justifyContent: 'space-between' }}><span>{aviso}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setAviso('')} /></div>}
+        {erro && <div style={{ marginBottom: '12px', padding: '9px 12px', background: '#F9DEDC', border: '1px solid #fecaca', borderRadius: '8px', fontSize: '12.5px', color: COR.bad, display: 'flex', justifyContent: 'space-between' }}><span>{erro}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setErro('')} /></div>}
+        {aviso && <div style={{ marginBottom: '12px', padding: '9px 12px', background: '#D3E3FD', border: `1px solid ${COR.accent}`, borderRadius: '8px', fontSize: '12.5px', color: COR.accent, display: 'flex', justifyContent: 'space-between' }}><span>{aviso}</span><X size={14} style={{ cursor: 'pointer' }} onClick={() => setAviso('')} /></div>}
 
         {edit
           ? <Editor edit={edit} setEdit={setEdit} onGuardar={guardar} onCancelar={() => { setEdit(null); setErro(''); }} aGuardar={aGuardar} canal={canal} />
@@ -156,7 +156,7 @@ function Lista({ lista, onNovo, onApagar }: any) {
   return (
     <>
       {lista.length === 0 && (
-        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '28px', textAlign: 'center', marginBottom: '16px' }}>
+        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '28px', textAlign: 'center', marginBottom: '16px' }}>
           <LayoutTemplate size={30} color={COR.border} style={{ marginBottom: '8px' }} />
           <div style={{ fontWeight: 700, color: COR.ink }}>Ainda não há templates.</div>
           <div style={{ fontSize: '12.5px', color: COR.muted }}>Comece por um modelo pronto aqui em baixo, ou crie um de raiz.</div>
@@ -166,10 +166,10 @@ function Lista({ lista, onNovo, onApagar }: any) {
         {lista.map((t: any) => {
           const e = ESTADOS[t.status] || ESTADOS.LOCAL;
           return (
-            <div key={t.id} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px' }}>
+            <div key={t.id} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ fontFamily: 'monospace', fontWeight: 700, color: COR.ink, fontSize: '13px', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
-                <span style={{ fontSize: '10.5px', fontWeight: 700, color: e.cor, background: e.fundo, padding: '2px 7px', borderRadius: '2px', whiteSpace: 'nowrap' }}>{e.texto}</span>
+                <span style={{ fontSize: '10.5px', fontWeight: 700, color: e.cor, background: e.fundo, padding: '2px 7px', borderRadius: '8px', whiteSpace: 'nowrap' }}>{e.texto}</span>
               </div>
               <div style={{ fontSize: '11.5px', color: COR.faint, marginTop: '2px' }}>{t.language} · {t.category}</div>
               {t.motivo_rejeicao && <div style={{ fontSize: '11.5px', color: COR.bad, marginTop: '4px' }}>Motivo: {t.motivo_rejeicao}</div>}
@@ -217,7 +217,7 @@ function Editor({ edit, setEdit, onGuardar, onCancelar, aGuardar, canal }: any) 
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 320px', gap: '20px', alignItems: 'start' }}>
-      <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px' }}>
+      <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '10px' }}>
           <div>
             <label style={{ ...label, marginTop: 0 }}>Nome (só minúsculas e _)</label>
@@ -342,7 +342,7 @@ function Previsualizacao({ t }: { t: any }) {
       {botoes.length > 0 && (
         <div style={{ maxWidth: '260px', marginTop: '3px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
           {botoes.map((b: any, i: number) => (
-            <div key={i} style={{ background: 'white', borderRadius: '8px', padding: '9px', textAlign: 'center', color: '#0E5A6B', fontSize: '13.5px', fontWeight: 500, boxShadow: '0 1px 1px rgba(0,0,0,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+            <div key={i} style={{ background: 'white', borderRadius: '8px', padding: '9px', textAlign: 'center', color: '#0B57D0', fontSize: '13.5px', fontWeight: 500, boxShadow: '0 1px 1px rgba(0,0,0,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
               {b.type === 'URL' ? <Link2 size={13} /> : b.type === 'PHONE_NUMBER' ? <Phone size={13} /> : null}
               {b.text || 'Botão'}
             </div>

@@ -20,11 +20,11 @@ interface NodeConfigPanelProps {
 }
 
 const fieldStyle: React.CSSProperties = {
-  width: '100%', padding: '7px 9px', borderRadius: '6px', border: '1px solid #cbd5e1',
+  width: '100%', padding: '7px 9px', borderRadius: '6px', border: '1px solid #dadce0',
   fontSize: '13px', boxSizing: 'border-box'
 };
 const labelStyle: React.CSSProperties = {
-  display: 'block', fontSize: '11px', fontWeight: 'bold', color: '#475569', marginBottom: '4px', marginTop: '12px'
+  display: 'block', fontSize: '11px', fontWeight: 'bold', color: '#444746', marginBottom: '4px', marginTop: '12px'
 };
 
 export default function NodeConfigPanel({ node, todosOsNos = [], automations, currentAutomationId, onChangeData, onDelete, onClose }: NodeConfigPanelProps) {
@@ -114,7 +114,7 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
           </select>
 
           {d.triggerKind === 'manual' && (
-            <div style={{ marginTop: '10px', padding: '11px 13px', background: '#E1EEF0', borderRadius: '2px', fontSize: '11.5px', color: '#0E5A6B', lineHeight: 1.65 }}>
+            <div style={{ marginTop: '10px', padding: '11px 13px', background: '#D3E3FD', borderRadius: '8px', fontSize: '11.5px', color: '#0B57D0', lineHeight: 1.65 }}>
               Este fluxo <b>nunca responde sozinho</b> a mensagens, esteja ligado ou não.
               Só corre quando o escolher no chat de um cliente e carregar em <b>Começar agora</b>,
               ou quando o usar num <b>disparo</b> para um grupo.
@@ -163,7 +163,7 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                 placeholder="whatsapp"
               />
               <div style={{ marginTop: '6px', fontSize: '11px', color: '#666' }}>
-                Aguarda POST em <code style={{ backgroundColor: '#f1f5f9', padding: '2px 4px', borderRadius: '4px' }}>/api/automation/webhook/{d.webhookSource || '...'}</code>
+                Aguarda POST em <code style={{ backgroundColor: '#f1f3f4', padding: '2px 4px', borderRadius: '4px' }}>/api/automation/webhook/{d.webhookSource || '...'}</code>
               </div>
             </>
           )}
@@ -278,10 +278,10 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
           <textarea style={{ ...fieldStyle, minHeight: '70px' }} value={d.pergunta || ''} onChange={e => updateData({ pergunta: e.target.value })}
             placeholder="Como posso ajudar? Responda com o número da opção." />
 
-          <div style={{ marginTop: '16px', fontSize: '11px', fontWeight: 'bold', color: '#475569' }}>OPÇÕES</div>
+          <div style={{ marginTop: '16px', fontSize: '11px', fontWeight: 'bold', color: '#444746' }}>OPÇÕES</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px' }}>
             {options.map((opt, i) => (
-              <div key={opt.id} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '8px 10px', position: 'relative' }}>
+              <div key={opt.id} style={{ border: '1px solid #e3e3e3', borderRadius: '8px', padding: '8px 10px', position: 'relative' }}>
                 <button
                   onClick={() => removeOption(opt.id)}
                   title="Remover opção"
@@ -309,7 +309,7 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
           </button>
 
           <label style={labelStyle}>Chega ao cliente assim</label>
-          <div style={{ whiteSpace: 'pre-wrap', padding: '9px 11px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', fontSize: '12px', color: '#1D2D3E', lineHeight: 1.55 }}>
+          <div style={{ whiteSpace: 'pre-wrap', padding: '9px 11px', background: '#F8F9FA', border: '1px solid #E3E3E3', borderRadius: '6px', fontSize: '12px', color: '#1F1F1F', lineHeight: 1.55 }}>
             {comoChega}
           </div>
           <div style={{ fontSize: '11px', color: '#666', marginTop: '4px', lineHeight: 1.5 }}>
@@ -354,8 +354,8 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                 aoMudar={(b: Bloco[]) => updateConfig({ blocos: b })}
               />
               <div style={{
-                marginTop: '10px', paddingTop: '12px', borderTop: '1px solid #E7E9EB',
-                fontSize: '11px', fontWeight: 700, letterSpacing: '.04em', color: '#475569',
+                marginTop: '10px', paddingTop: '12px', borderTop: '1px solid #E8EAED',
+                fontSize: '11px', fontWeight: 700, letterSpacing: '.04em', color: '#444746',
               }}>
                 E DEPOIS, O QUE ESTE NÓ FAZ
               </div>
@@ -440,14 +440,14 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                     onChange={e => updateConfig({ legenda: e.target.value })}
                     placeholder={d.actionType === 'SEND_IMAGE' ? 'Ex: Camisa Azul — 5.000 Kz' : 'Texto que acompanha o ficheiro'}
                   />
-                  <div style={{ marginTop: '4px', fontSize: '11px', color: '#94a3b8' }}>
+                  <div style={{ marginTop: '4px', fontSize: '11px', color: '#80868b' }}>
                     Aparece junto com o ficheiro no WhatsApp — útil para descrever um produto e o preço, por exemplo.
                   </div>
                 </>
               )}
 
               <details style={{ marginTop: '10px' }}>
-                <summary style={{ fontSize: '11px', color: '#94a3b8', cursor: 'pointer' }}>Avançado: indicar caminho manualmente</summary>
+                <summary style={{ fontSize: '11px', color: '#80868b', cursor: 'pointer' }}>Avançado: indicar caminho manualmente</summary>
                 <input style={{ ...fieldStyle, marginTop: '8px' }} type="text" value={config.ficheiro || ''} onChange={e => updateConfig({ ficheiro: e.target.value })} placeholder="C:\Caminho\para\ficheiro..." />
               </details>
             </>
@@ -508,7 +508,7 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                   <label style={labelStyle}>Campos próprios da empresa</label>
                   {(agendaConfig.campos || []).map((c: any) => (
                     <div key={c.chave} style={{ marginBottom: '6px' }}>
-                      <div style={{ fontSize: '11px', color: '#475569' }}>{c.rotulo}{c.obrigatorio ? ' *' : ''}{c.tipo === 'selecao' && c.opcoes?.length ? ` (${c.opcoes.join(' / ')})` : ''}</div>
+                      <div style={{ fontSize: '11px', color: '#444746' }}>{c.rotulo}{c.obrigatorio ? ' *' : ''}{c.tipo === 'selecao' && c.opcoes?.length ? ` (${c.opcoes.join(' / ')})` : ''}</div>
                       <input style={fieldStyle} value={(config.campos || {})[c.chave] || ''}
                         onChange={e => updateConfig({ campos: { ...(config.campos || {}), [c.chave]: e.target.value } })}
                         placeholder={`valor ou variável, ex: {{${c.chave}}}`} />
@@ -555,7 +555,7 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                 </select>
                 {templates.length === 0 && <div style={{ fontSize: '11px', color: '#b45309', marginTop: '6px' }}>Ainda não há templates. Crie em WhatsApp → Templates.</div>}
                 {escolhido && (
-                  <div style={{ marginTop: '10px', padding: '9px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', fontSize: '12px', color: '#475569', whiteSpace: 'pre-wrap' }}>
+                  <div style={{ marginTop: '10px', padding: '9px', background: '#f8f9fa', border: '1px solid #e3e3e3', borderRadius: '6px', fontSize: '12px', color: '#444746', whiteSpace: 'pre-wrap' }}>
                     {corpoDoTemplate(escolhido)}
                   </div>
                 )}
@@ -665,9 +665,9 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                         onClick={() => guardar(a.d, a.u)}
                         style={{
                           padding: '5px 11px', borderRadius: '999px', fontSize: '12px', cursor: 'pointer',
-                          border: ativo ? '1px solid #0E5A6B' : '1px solid #cbd5e1',
-                          background: ativo ? '#E1EEF0' : '#fff',
-                          color: ativo ? '#0E5A6B' : '#475569',
+                          border: ativo ? '1px solid #0B57D0' : '1px solid #dadce0',
+                          background: ativo ? '#D3E3FD' : '#fff',
+                          color: ativo ? '#0B57D0' : '#444746',
                           fontWeight: ativo ? 700 : 500,
                         }}
                       >
@@ -678,10 +678,10 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
                 </div>
 
                 <div style={{
-                  marginTop: '12px', padding: '11px 13px', borderRadius: '2px',
-                  background: guardada ? '#E1EEF0' : '#f8fafc',
+                  marginTop: '12px', padding: '11px 13px', borderRadius: '8px',
+                  background: guardada ? '#D3E3FD' : '#f8f9fa',
                   fontSize: '11.5px', lineHeight: 1.65,
-                  color: guardada ? '#0E5A6B' : '#475569'
+                  color: guardada ? '#0B57D0' : '#444746'
                 }}>
                   O fluxo continua <b>{pausaPorExtenso(segundos)}</b> depois deste bloco.
                   <br /><br />
@@ -842,7 +842,7 @@ export default function NodeConfigPanel({ node, todosOsNos = [], automations, cu
     }}>
       <div style={{ padding: '16px', borderBottom: '1px solid var(--odoo-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h3 style={{ margin: 0, fontSize: '14px', color: '#1a1a1a' }}>Configurar Nó</h3>
-        <X size={18} style={{ cursor: 'pointer', color: '#64748b' }} onClick={onClose} />
+        <X size={18} style={{ cursor: 'pointer', color: '#5f6368' }} onClick={onClose} />
       </div>
 
       <div style={{ padding: '16px', overflowY: 'auto', flex: 1 }}>

@@ -49,7 +49,7 @@ export function Conversa({ doc, utilizadores, setErro }: { doc: Doc; utilizadore
                 <div style={{ position: 'relative', marginTop: '8px' }}>
                     <textarea value={texto} onChange={e => aoEscrever(e.target.value)} rows={2} placeholder="Escreva um comentário… (@nome para mencionar)" style={{ ...input, resize: 'vertical' }} onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) enviar(); }} />
                     {sugestoes.length > 0 && (
-                        <div style={{ position: 'absolute', left: 0, bottom: '100%', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', boxShadow: '0 2px 8px rgba(0,0,0,0.12)', zIndex: 5, minWidth: '220px' }}>
+                        <div style={{ position: 'absolute', left: 0, bottom: '100%', background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.12)', zIndex: 5, minWidth: '220px' }}>
                             {sugestoes.map(u => <div key={u.id} onClick={() => mencionar(u)} style={{ padding: '6px 10px', fontSize: '12.5px', cursor: 'pointer', color: COR.ink }}>@{u.nome || u.email}</div>)}
                         </div>
                     )}
@@ -87,7 +87,7 @@ export function EquipaDefinicoes({ tipos, utilizadores }: { tipos: TipoDoc[]; ut
 
     return (
         <>
-            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
                 <div style={{ fontWeight: 700, color: COR.ink, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}><UserCheck size={15} color={COR.accent} /> Quem é responsável por quê</div>
                 <p style={{ margin: '0 0 12px', fontSize: '12.5px', color: COR.muted, lineHeight: 1.5 }}>Cada documento que entra fica atribuído automaticamente ao responsável da sua <strong>área</strong> — ou do seu <strong>tipo</strong>, que tem prioridade (ex.: "RH é do Carlos, mas Contratos de trabalho são da Ana"). O responsável é avisado, vê o documento em "Por rever → só os meus", recebe as tarefas de renovação e é quem decide na retenção. Se estiver ausente, vai para o substituto.</p>
                 {erro && <div style={{ color: COR.bad, fontSize: '12.5px', marginBottom: '8px' }}>{erro}</div>}
@@ -115,7 +115,7 @@ export function EquipaDefinicoes({ tipos, utilizadores }: { tipos: TipoDoc[]; ut
                 </div>
             </div>
 
-            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
                 <div style={{ fontWeight: 700, color: COR.ink, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}><Users size={15} color={COR.accent} /> Carga de trabalho por pessoa</div>
                 <p style={{ margin: '0 0 12px', fontSize: '12.5px', color: COR.muted }}>O que cada um tem pendente neste momento. Use para redistribuir (as tarefas passam-se na própria tarefa; aprovações delegam-se na caixa de cada um; ausências abaixo).</p>
                 {carga === null ? <div style={{ fontSize: '12.5px', color: COR.muted }}>A calcular...</div> : (
@@ -139,7 +139,7 @@ export function EquipaDefinicoes({ tipos, utilizadores }: { tipos: TipoDoc[]; ut
                 )}
             </div>
 
-            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
                 <Ausencias utilizadores={utilizadores} todas />
             </div>
         </>

@@ -58,25 +58,25 @@ export default class ErrorBoundary extends Component<Props, State> {
         if (this.state.hasError) {
             const { compact } = this.props;
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: compact ? '100%' : '100vh', height: compact ? '100%' : undefined, width: '100%', backgroundColor: '#f8fafc', fontFamily: 'Inter, sans-serif', padding: '24px', textAlign: 'center', boxSizing: 'border-box' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: compact ? '100%' : '100vh', height: compact ? '100%' : undefined, width: '100%', backgroundColor: '#f8f9fa', fontFamily: 'Inter, sans-serif', padding: '24px', textAlign: 'center', boxSizing: 'border-box' }}>
                     <AlertTriangle size={48} color="#ef4444" style={{ marginBottom: '16px' }} />
-                    <h2 style={{ color: '#0f172a', marginBottom: '8px' }}>{compact ? 'Este módulo encontrou um problema' : 'Ocorreu um problema inesperado'}</h2>
-                    <p style={{ color: '#475569', maxWidth: '420px', lineHeight: 1.5, marginBottom: '24px' }}>
+                    <h2 style={{ color: '#1f1f1f', marginBottom: '8px' }}>{compact ? 'Este módulo encontrou um problema' : 'Ocorreu um problema inesperado'}</h2>
+                    <p style={{ color: '#444746', maxWidth: '420px', lineHeight: 1.5, marginBottom: '24px' }}>
                         {compact
                             ? 'Algo correu mal ao carregar este módulo. Pode tentar outro módulo no menu à esquerda, ou recarregar a página.'
                             : 'Algo correu mal ao carregar esta página. Tente recarregar. Se o problema persistir, contacte o suporte.'}
                     </p>
                     <button
                         onClick={this.handleReload}
-                        style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', backgroundColor: '#0f172a', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 500, marginBottom: '20px' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', backgroundColor: '#1f1f1f', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 500, marginBottom: '20px' }}
                     >
                         <RefreshCw size={16} /> Recarregar
                     </button>
                     {this.state.error && (
                         <details style={{ maxWidth: '640px', width: '100%', textAlign: 'left' }}>
-                            <summary style={{ cursor: 'pointer', color: '#94a3b8', fontSize: '12px' }}>Detalhes técnicos (para o suporte)</summary>
+                            <summary style={{ cursor: 'pointer', color: '#80868b', fontSize: '12px' }}>Detalhes técnicos (para o suporte)</summary>
                             <pre style={{
-                                marginTop: '10px', padding: '12px', background: '#0f172a', color: '#f1f5f9', borderRadius: '6px',
+                                marginTop: '10px', padding: '12px', background: '#1f1f1f', color: '#f1f3f4', borderRadius: '6px',
                                 fontSize: '11px', lineHeight: 1.5, overflowX: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-word', textAlign: 'left'
                             }}>
                                 {this.state.error.name}: {this.state.error.message}

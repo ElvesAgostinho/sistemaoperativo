@@ -282,7 +282,7 @@ export default function WhatsAppChatApp({ podeFazer }: { podeFazer?: (accao: str
 
     const CAMPO_META: React.CSSProperties = {
         width: '100%', boxSizing: 'border-box', padding: '10px 12px',
-        border: '1px solid #D5D7DA', borderRadius: '2px', fontSize: '14px', outline: 'none',
+        border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '14px', outline: 'none',
     };
     const AJUDA_META: React.CSSProperties = {
         fontSize: '11.5px', color: '#8696A0', marginTop: '5px', lineHeight: 1.55,
@@ -1018,9 +1018,9 @@ ${data.diagnostico}` : '')
     if (currentView === 'templates') {
         return (
             <div style={{ display: 'flex', flexDirection: 'column', height: '100%', width: '100%' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 16px', borderBottom: '1px solid #D5D7DA', background: 'white' }}>
-                    <button onClick={() => setCurrentView('chats')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 12px', border: '1px solid #D5D7DA', background: 'white', borderRadius: '2px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: '#1D2D3E' }}>← Conversas</button>
-                    <span style={{ fontWeight: 700, color: '#1D2D3E' }}>Templates de mensagem</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 16px', borderBottom: '1px solid #DADCE0', background: 'white' }}>
+                    <button onClick={() => setCurrentView('chats')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 12px', border: '1px solid #DADCE0', background: 'white', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: '#1F1F1F' }}>← Conversas</button>
+                    <span style={{ fontWeight: 700, color: '#1F1F1F' }}>Templates de mensagem</span>
                 </div>
                 <TemplatesApp />
             </div>
@@ -1028,7 +1028,7 @@ ${data.diagnostico}` : '')
     }
 
     return (
-        <div style={{ display: 'flex', height: '100%', width: '100%', backgroundColor: '#F5F6F7' }}>
+        <div style={{ display: 'flex', height: '100%', width: '100%', backgroundColor: '#F1F3F4' }}>
         {/* Estilos da conversa. Vivem aqui, no que esta sempre montado:
             estavam dentro do <style> do spinner do QR Code, que so existe
             enquanto se gera o codigo — por isso nunca chegavam a aplicar-se. */}
@@ -1089,7 +1089,7 @@ ${data.diagnostico}` : '')
 
                 .wa-enviar {
                     width: 38px; height: 38px; flex-shrink: 0;
-                    border: none; border-radius: 50%; background: #0E5A6B;
+                    border: none; border-radius: 50%; background: #0B57D0;
                     cursor: pointer; display: grid; place-items: center;
                     /* Aparece a crescer em vez de saltar para o sitio: e a
                        diferenca entre parecer vivo e parecer avariado. */
@@ -1134,7 +1134,7 @@ ${data.diagnostico}` : '')
                 }
                 .wa-procura:focus-within {
                     background: #fff;
-                    border-color: #0E5A6B;
+                    border-color: #0B57D0;
                 }
                 .wa-procura input::placeholder { color: #8696A0; }
 
@@ -1152,8 +1152,8 @@ ${data.diagnostico}` : '')
                 }
                 .wa-pastilha:hover { background: #F5F6F6; }
                 .wa-pastilha-activa {
-                    background: #E1EEF0; border-color: #CFE3E7;
-                    color: #0E5A6B; font-weight: 600;
+                    background: #D3E3FD; border-color: #CFE3E7;
+                    color: #0B57D0; font-weight: 600;
                 }
 
                 /* A lista corre muito: uma barra fina incomoda menos. */
@@ -1293,17 +1293,17 @@ ${data.diagnostico}` : '')
                 }
 `}</style>
 
-            <div style={{ width: '30%', minWidth: '300px', borderRight: '1px solid #D5D7DA', display: 'flex', flexDirection: 'column', backgroundColor: 'white' }}>
+            <div style={{ width: '30%', minWidth: '300px', borderRight: '1px solid #DADCE0', display: 'flex', flexDirection: 'column', backgroundColor: 'white' }}>
                 <div className="wa-topo-seccoes" style={{
-                    padding: '10px 14px', background: '#F5F6F7', display: 'flex',
+                    padding: '10px 14px', background: '#F1F3F4', display: 'flex',
                     justifyContent: 'space-between', alignItems: 'center', gap: '10px',
-                    height: '59px', borderBottom: '1px solid #D5D7DA',
+                    height: '59px', borderBottom: '1px solid #DADCE0',
                 }}>
                     <div style={{
-                        fontWeight: 600, color: '#1D2D3E', display: 'flex', alignItems: 'center',
+                        fontWeight: 600, color: '#1F1F1F', display: 'flex', alignItems: 'center',
                         gap: '8px', minWidth: 0,
                     }}>
-                        <MessageSquare size={20} color="#0E5A6B" style={{ flexShrink: 0 }} />
+                        <MessageSquare size={20} color="#0B57D0" style={{ flexShrink: 0 }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>WhatsApp</span>
                     </div>
 
@@ -1437,10 +1437,10 @@ ${data.diagnostico}` : '')
                                                             : <span style={{ color: '#8696A0' }}>{formatPhoneNumber(conv.phone_number)}</span>}
                                                     </span>
                                                     <span className="wa-conversa-sinais">
-                                                        {conv.status === 'bot' && <span title="O bot esta a responder"><Bot size={14} color="#0E5A6B" /></span>}
+                                                        {conv.status === 'bot' && <span title="O bot esta a responder"><Bot size={14} color="#0B57D0" /></span>}
                                                         {conv.assigned_to && (
                                                             <span title={agents.find(a => a.id === conv.assigned_to)?.nome || 'Delegada'}>
-                                                                <UserPlus size={13} color="#0E5A6B" />
+                                                                <UserPlus size={13} color="#0B57D0" />
                                                             </span>
                                                         )}
                                                     </span>
@@ -1453,7 +1453,7 @@ ${data.diagnostico}` : '')
                                                         ))}
                                                         {(conv as any).etiquetas.length > 3 && (
                                                             <span title={(conv as any).etiquetas.map((e: any) => e.nome).join(', ')}
-                                                                className="wa-etiqueta" style={{ background: '#E7E9EB', color: '#5B738B' }}>
+                                                                className="wa-etiqueta" style={{ background: '#E8EAED', color: '#444746' }}>
                                                                 +{(conv as any).etiquetas.length - 3}
                                                             </span>
                                                         )}
@@ -1468,8 +1468,8 @@ ${data.diagnostico}` : '')
                     </>
                 ) : (
                     <div style={{ padding: '18px 16px', flex: 1, overflowY: 'auto', backgroundColor: '#fff' }}>
-                        <h3 style={{ margin: '0 0 8px 0', color: '#1D2D3E', fontSize: '15px' }}>Gestão de Canais</h3>
-                        <p style={{ margin: 0, fontSize: '12.5px', color: '#5B738B', lineHeight: 1.65 }}>
+                        <h3 style={{ margin: '0 0 8px 0', color: '#1F1F1F', fontSize: '15px' }}>Gestão de Canais</h3>
+                        <p style={{ margin: 0, fontSize: '12.5px', color: '#444746', lineHeight: 1.65 }}>
                             As definições abriram ao lado, onde há espaço para elas. Use o menu
                             aqui em cima para voltar às conversas.
                         </p>
@@ -1477,15 +1477,15 @@ ${data.diagnostico}` : '')
                 )}
             </div>
 
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', backgroundImage: 'url(https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png)', backgroundRepeat: 'repeat', backgroundColor: '#F5F6F7' }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', backgroundImage: 'url(https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png)', backgroundRepeat: 'repeat', backgroundColor: '#F1F3F4' }}>
                 {currentView === 'chats' && activeConv ? (
                     <>
-                        <div className="wa-topo" style={{ padding: '10px 16px', backgroundColor: '#F5F6F7', display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '59px', gap: '12px', flexShrink: 0 }}>
+                        <div className="wa-topo" style={{ padding: '10px 16px', backgroundColor: '#F1F3F4', display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '59px', gap: '12px', flexShrink: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
                                 <div
                                     onClick={() => setFichaAberta(v => !v)}
                                     title="Ver a ficha deste contacto"
-                                    style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#D5D7DA', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer' }}>
+                                    style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#DADCE0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer' }}>
                                     {activeConv.contact_picture && !brokenPictures.has(activeConv.id) ? (
                                         <img src={activeConv.contact_picture} alt={displayContactName(activeConv.contact_name, activeConv.phone_number)} onError={() => markPictureBroken(activeConv.id)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                     ) : (
@@ -1497,10 +1497,10 @@ ${data.diagnostico}` : '')
                                     title="Ver a ficha deste contacto"
                                     style={{ display: 'flex', flexDirection: 'column', cursor: 'pointer', minWidth: 0 }}
                                 >
-                                    <div style={{ fontWeight: 600, color: '#1D2D3E', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    <div style={{ fontWeight: 600, color: '#1F1F1F', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                         {displayContactName(activeConv.contact_name, activeConv.phone_number)}
                                     </div>
-                                    <div style={{ fontSize: '12.5px', color: '#5B738B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    <div style={{ fontSize: '12.5px', color: '#444746', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                         {formatPhoneNumber(activeConv.phone_number)}{(() => {
                                             // "(por ligar)" era o nome provisório de um canal Meta que
                                             // ainda não tinha sido confirmado. Mostrá-lo numa conversa a
@@ -1526,15 +1526,15 @@ ${data.diagnostico}` : '')
                                 />
 
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span className="wa-bot-rotulo" style={{ fontSize: '13px', color: '#5B738B', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                                    <span className="wa-bot-rotulo" style={{ fontSize: '13px', color: '#444746', fontWeight: 500, whiteSpace: 'nowrap' }}>
                                         {isBotPaused ? 'Bot pausado' : 'Bot ativo'}
                                     </span>
                                     <div
                                         onClick={toggleBotStatus}
                                         title={isBotPaused ? 'Retomar as respostas automáticas' : 'Pausar as respostas automáticas'}
                                         style={{
-                                            width: '40px', height: '20px', borderRadius: '2px', flexShrink: 0,
-                                            backgroundColor: isBotPaused ? '#D5D7DA' : '#0E5A6B',
+                                            width: '40px', height: '20px', borderRadius: '8px', flexShrink: 0,
+                                            backgroundColor: isBotPaused ? '#DADCE0' : '#0B57D0',
                                             position: 'relative', cursor: 'pointer', transition: 'background-color 0.3s'
                                         }}
                                     >
@@ -1560,7 +1560,7 @@ ${data.diagnostico}` : '')
 
                         <div className="wa-fundo" style={{ flex: 1, overflowY: 'auto', padding: '14px 7%', display: 'flex', flexDirection: 'column' }}>
                             {avisoHistorico && (
-                                <div style={{ alignSelf: 'center', backgroundColor: '#E1EEF0', color: '#0E5A6B', fontSize: '12.5px', padding: '6px 14px', borderRadius: '2px' }}>
+                                <div style={{ alignSelf: 'center', backgroundColor: '#D3E3FD', color: '#0B57D0', fontSize: '12.5px', padding: '6px 14px', borderRadius: '8px' }}>
                                     {avisoHistorico}
                                 </div>
                             )}
@@ -1604,13 +1604,13 @@ ${data.diagnostico}` : '')
                                                     
                                                     let mediaElement = null;
                                                     if (mimeType.startsWith('image/')) {
-                                                        mediaElement = <img src={dataUri} alt="media" title={downloadName} style={{ maxWidth: '100%', maxHeight: '300px', borderRadius: '2px', marginTop: cleanText ? '8px' : '0' }} />;
+                                                        mediaElement = <img src={dataUri} alt="media" title={downloadName} style={{ maxWidth: '100%', maxHeight: '300px', borderRadius: '8px', marginTop: cleanText ? '8px' : '0' }} />;
                                                     } else if (mimeType.startsWith('video/')) {
-                                                        mediaElement = <video src={dataUri} controls style={{ maxWidth: '100%', maxHeight: '300px', borderRadius: '2px', marginTop: cleanText ? '8px' : '0' }} />;
+                                                        mediaElement = <video src={dataUri} controls style={{ maxWidth: '100%', maxHeight: '300px', borderRadius: '8px', marginTop: cleanText ? '8px' : '0' }} />;
                                                     } else if (mimeType.startsWith('audio/')) {
                                                         mediaElement = <VoiceNotePlayer src={dataUri} outbound={msg.direction === 'outbound'} />;
                                                     } else {
-                                                        mediaElement = <a href={dataUri} download={downloadName} style={{ display: 'block', marginTop: cleanText ? '8px' : '0', color: '#0E5A6B', textDecoration: 'underline' }}>Descarregar {downloadName}</a>;
+                                                        mediaElement = <a href={dataUri} download={downloadName} style={{ display: 'block', marginTop: cleanText ? '8px' : '0', color: '#0B57D0', textDecoration: 'underline' }}>Descarregar {downloadName}</a>;
                                                     }
                                                     return (<>{cleanText && <div>{cleanText}</div>}{mediaElement}</>);
                                                 }
@@ -1626,13 +1626,13 @@ ${data.diagnostico}` : '')
                                                     '[Media]': 'Tipo de mensagem não suportado',
                                                 };
                                                 if (UNAVAILABLE_LABELS[content]) {
-                                                    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#8996A3', fontStyle: 'italic' }}><AlertCircle size={14} /> {UNAVAILABLE_LABELS[content]}</span>;
+                                                    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#747775', fontStyle: 'italic' }}><AlertCircle size={14} /> {UNAVAILABLE_LABELS[content]}</span>;
                                                 }
                                                 if (content.startsWith('[Documento]')) {
-                                                    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#8996A3', fontStyle: 'italic' }}><AlertCircle size={14} /> Documento indisponível</span>;
+                                                    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#747775', fontStyle: 'italic' }}><AlertCircle size={14} /> Documento indisponível</span>;
                                                 }
                                                 if (content === '[Localização]') {
-                                                    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#5B738B' }}>📍 Localização partilhada</span>;
+                                                    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#444746' }}>📍 Localização partilhada</span>;
                                                 }
 
                                                 return content;
@@ -1652,7 +1652,7 @@ ${data.diagnostico}` : '')
                                                         {msg.status === 'sent' && <Check size={15} color="#8696a0" />}
                                                         {(msg.status === 'delivered' || !msg.status) && <CheckCheck size={16} color="#8696a0" />}
                                                         {msg.status === 'read' && <CheckCheck size={16} color="#53bdeb" />}
-                                                        {msg.status === 'failed' && <AlertCircle size={14} color="#BB0000" />}
+                                                        {msg.status === 'failed' && <AlertCircle size={14} color="#B3261E" />}
                                                     </>
                                                 )}
                                             </span>
@@ -1681,11 +1681,11 @@ ${data.diagnostico}` : '')
                                             type="text" 
                                             placeholder="Janela de 24h fechada. O cliente deve responder primeiro." 
                                             disabled 
-                                            style={{ flex: 1, padding: '12px', border: '1px solid #D5D7DA', borderRadius: '2px', fontSize: '15px', backgroundColor: '#D5D7DA', color: '#8996A3', cursor: 'not-allowed' }}
+                                            style={{ flex: 1, padding: '12px', border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '15px', backgroundColor: '#DADCE0', color: '#747775', cursor: 'not-allowed' }}
                                         />
                                         <button 
                                             onClick={() => setShowTemplateModal(true)}
-                                            style={{ padding: '0 16px', backgroundColor: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}
+                                            style={{ padding: '0 16px', backgroundColor: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}
                                         >
                                             Usar Template
                                         </button>
@@ -1693,7 +1693,7 @@ ${data.diagnostico}` : '')
                                 ) : (
                                     <>
                                         <div style={{ position: 'relative' }}>
-                                            <Smile size={24} color={showEmojiPicker ? '#0E5A6B' : '#5B738B'} style={{ cursor: 'pointer' }} onClick={() => setShowEmojiPicker(!showEmojiPicker)} />
+                                            <Smile size={24} color={showEmojiPicker ? '#0B57D0' : '#444746'} style={{ cursor: 'pointer' }} onClick={() => setShowEmojiPicker(!showEmojiPicker)} />
                                             {showEmojiPicker && (
                                                 <div style={{ position: 'absolute', bottom: '40px', left: 0, zIndex: 100 }}>
                                                     <EmojiPicker 
@@ -1705,10 +1705,10 @@ ${data.diagnostico}` : '')
                                             )}
                                         </div>
                                         <input type="file" ref={fileInputRef} style={{ display: 'none' }} onChange={handleSendMedia} accept="image/*,video/*,audio/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                                        <Paperclip size={24} color="#5B738B" style={{ cursor: 'pointer' }} onClick={() => fileInputRef.current?.click()} />
+                                        <Paperclip size={24} color="#444746" style={{ cursor: 'pointer' }} onClick={() => fileInputRef.current?.click()} />
                                         <button
                                             onClick={() => setShowTemplateModal(true)}
-                                            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 12px', background: 'white', color: '#0E5A6B', border: '1px solid #0E5A6B', borderRadius: '2px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}
+                                            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 12px', background: 'white', color: '#0B57D0', border: '1px solid #0B57D0', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}
                                             title="Usar um template criado em WhatsApp -> Templates"
                                         >
                                             <LayoutTemplate size={14} /> Template
@@ -1733,11 +1733,11 @@ ${data.diagnostico}` : '')
                     </>
                 ) : (
                     currentView === 'chats' ? (
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#5B738B' }}>
-                            <div style={{ backgroundColor: '#F5F6F7', padding: '24px', borderRadius: '50%', marginBottom: '24px' }}>
-                                <MessageSquare size={64} color="#0E5A6B" />
+                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#444746' }}>
+                            <div style={{ backgroundColor: '#F1F3F4', padding: '24px', borderRadius: '50%', marginBottom: '24px' }}>
+                                <MessageSquare size={64} color="#0B57D0" />
                             </div>
-                            <h2 style={{ fontWeight: 300, color: '#5B738B', fontSize: '32px', marginBottom: '16px' }}>WhatsApp Web Omnichannel</h2>
+                            <h2 style={{ fontWeight: 300, color: '#444746', fontSize: '32px', marginBottom: '16px' }}>WhatsApp Web Omnichannel</h2>
                             <p style={{ fontSize: '14px', maxWidth: '400px', textAlign: 'center', lineHeight: '20px' }}>
                                 Envie e receba mensagens das suas APIs Evolution ou Meta. O Bot AI trata das respostas automáticas configuradas nos Workflows.
                             </p>
@@ -1750,19 +1750,19 @@ ${data.diagnostico}` : '')
                         <div style={{ flex: 1, overflowY: 'auto', backgroundColor: '#fff' }}>
                             <div style={{ maxWidth: '780px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
                             <div style={{ padding: '24px 20px' }}>
-                                <h3 style={{ margin: '0 0 20px 0', color: '#1D2D3E', fontSize: '19px' }}>Gestão de Canais</h3>
+                                <h3 style={{ margin: '0 0 20px 0', color: '#1F1F1F', fontSize: '19px' }}>Gestão de Canais</h3>
 
                                 {/* Como os menus chegam ao cliente em cada numero: lista
                                     numerada na Evolution, botoes so pela Meta. */}
                                 <TesteDosBotoes />
 
                                 {hasChatLicense ? (
-                                    <div style={{ border: `1px solid ${aiFallbackEnabled ? '#D5D7DA' : '#F6DEDE'}`, borderRadius: '2px', padding: '16px', marginBottom: '20px', backgroundColor: aiFallbackEnabled ? 'white' : '#F6DEDE' }}>
+                                    <div style={{ border: `1px solid ${aiFallbackEnabled ? '#DADCE0' : '#F9DEDC'}`, borderRadius: '8px', padding: '16px', marginBottom: '20px', backgroundColor: aiFallbackEnabled ? 'white' : '#F9DEDC' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                            <Bot size={22} color={aiFallbackEnabled ? '#0E5A6B' : '#8996A3'} />
+                                            <Bot size={22} color={aiFallbackEnabled ? '#0B57D0' : '#747775'} />
                                             <div style={{ flex: 1 }}>
-                                                <h4 style={{ margin: 0, fontSize: '15px', color: '#1D2D3E' }}>Assistente IA Automático</h4>
-                                                <p style={{ margin: '2px 0 0', fontSize: '12.5px', color: '#5B738B', lineHeight: 1.4 }}>
+                                                <h4 style={{ margin: 0, fontSize: '15px', color: '#1F1F1F' }}>Assistente IA Automático</h4>
+                                                <p style={{ margin: '2px 0 0', fontSize: '12.5px', color: '#444746', lineHeight: 1.4 }}>
                                                     Responde sozinho no WhatsApp sempre que nenhuma automação do Autopilot apanha a mensagem
                                                     (usa tokens da OpenAI a cada resposta). <strong>Desativar uma automação não desliga isto.</strong>
                                                 </p>
@@ -1770,8 +1770,8 @@ ${data.diagnostico}` : '')
                                             <div
                                                 onClick={savingAiFallback ? undefined : toggleAiFallback}
                                                 style={{
-                                                    width: '40px', height: '20px', borderRadius: '2px', flexShrink: 0,
-                                                    backgroundColor: aiFallbackEnabled ? '#0E5A6B' : '#D5D7DA',
+                                                    width: '40px', height: '20px', borderRadius: '8px', flexShrink: 0,
+                                                    backgroundColor: aiFallbackEnabled ? '#0B57D0' : '#DADCE0',
                                                     position: 'relative', cursor: savingAiFallback ? 'wait' : 'pointer', transition: 'background-color 0.3s'
                                                 }}
                                                 title={aiFallbackEnabled ? 'Desativar Assistente IA no WhatsApp' : 'Ativar Assistente IA no WhatsApp'}
@@ -1783,101 +1783,101 @@ ${data.diagnostico}` : '')
                                             </div>
                                         </div>
                                         {!aiFallbackEnabled && (
-                                            <p style={{ margin: '10px 0 0', fontSize: '12px', color: '#BB0000', fontWeight: 600 }}>
+                                            <p style={{ margin: '10px 0 0', fontSize: '12px', color: '#B3261E', fontWeight: 600 }}>
                                                 Desativado — as mensagens que não caírem numa automação ficam sem resposta automática.
                                             </p>
                                         )}
                                     </div>
                                 ) : (
-                                    <div style={{ border: '1px solid #D5D7DA', borderRadius: '2px', padding: '16px', marginBottom: '20px', backgroundColor: '#F5F6F7' }}>
+                                    <div style={{ border: '1px solid #DADCE0', borderRadius: '8px', padding: '16px', marginBottom: '20px', backgroundColor: '#F1F3F4' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                            <Bot size={22} color="#8996A3" />
+                                            <Bot size={22} color="#747775" />
                                             <div style={{ flex: 1 }}>
-                                                <h4 style={{ margin: 0, fontSize: '15px', color: '#1D2D3E' }}>Assistente IA Automático</h4>
-                                                <p style={{ margin: '2px 0 0', fontSize: '12.5px', color: '#5B738B', lineHeight: 1.4 }}>
+                                                <h4 style={{ margin: 0, fontSize: '15px', color: '#1F1F1F' }}>Assistente IA Automático</h4>
+                                                <p style={{ margin: '2px 0 0', fontSize: '12.5px', color: '#444746', lineHeight: 1.4 }}>
                                                     Não incluído no seu plano atual. Contacte o suporte para ativar este módulo.
                                                 </p>
                                             </div>
-                                            <span style={{ fontSize: '11px', fontWeight: 700, color: '#5B738B', backgroundColor: '#D5D7DA', padding: '4px 10px', borderRadius: '2px', flexShrink: 0 }}>Bloqueado</span>
+                                            <span style={{ fontSize: '11px', fontWeight: 700, color: '#444746', backgroundColor: '#DADCE0', padding: '4px 10px', borderRadius: '8px', flexShrink: 0 }}>Bloqueado</span>
                                         </div>
                                     </div>
                                 )}
 
-                                <div style={{ border: '1px solid #D5D7DA', borderRadius: '2px', padding: '16px', marginBottom: '20px' }}>
+                                <div style={{ border: '1px solid #DADCE0', borderRadius: '8px', padding: '16px', marginBottom: '20px' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                                        <QrCode size={24} color="#0E5A6B" />
-                                        <h4 style={{ margin: 0, fontSize: '16px', color: '#1D2D3E' }}>Evolution API (QR Code / Pareamento)</h4>
+                                        <QrCode size={24} color="#0B57D0" />
+                                        <h4 style={{ margin: 0, fontSize: '16px', color: '#1F1F1F' }}>Evolution API (QR Code / Pareamento)</h4>
                                         {evolutionStatus === 'connected' && (
-                                            <span style={{ marginLeft: 'auto', backgroundColor: '#DCEEE2', color: '#107E3E', padding: '4px 12px', borderRadius: '2px', fontSize: '12px', fontWeight: 'bold' }}>Ligado</span>
+                                            <span style={{ marginLeft: 'auto', backgroundColor: '#E6F4EA', color: '#146C2E', padding: '4px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold' }}>Ligado</span>
                                         )}
                                     </div>
-                                    <p style={{ fontSize: '13px', color: '#5B738B', marginBottom: '16px' }}>
+                                    <p style={{ fontSize: '13px', color: '#444746', marginBottom: '16px' }}>
                                         Ligue o seu número do WhatsApp diretamente capturando o QR Code.
                                     </p>
                             
                                     {evolutionStatus === 'connected' ? (
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                                            <div style={{ padding: '16px', backgroundColor: '#DCEEE2', border: '1px solid #DCEEE2', borderRadius: '2px' }}>
-                                                <h5 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#107E3E' }}>WhatsApp Conectado com Sucesso</h5>
-                                                <p style={{ fontSize: '13px', color: '#107E3E', marginBottom: '12px', lineHeight: '1.4' }}>
+                                            <div style={{ padding: '16px', backgroundColor: '#E6F4EA', border: '1px solid #E6F4EA', borderRadius: '8px' }}>
+                                                <h5 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#146C2E' }}>WhatsApp Conectado com Sucesso</h5>
+                                                <p style={{ fontSize: '13px', color: '#146C2E', marginBottom: '12px', lineHeight: '1.4' }}>
                                                     O seu telemóvel está sincronizado e as mensagens já chegam ao sistema. O interruptor
                                                     "Assistente IA Automático" acima controla se a IA responde sozinha quando nenhuma automação apanha a mensagem.
                                                 </p>
                                                 <button 
                                                     onClick={handleEvolutionDisconnect}
-                                                    style={{ padding: '8px 16px', backgroundColor: '#BB0000', color: 'white', border: 'none', borderRadius: '2px', cursor: 'pointer', fontSize: '13px', fontWeight: 500 }}
+                                                    style={{ padding: '8px 16px', backgroundColor: '#B3261E', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500 }}
                                                 >
                                                     Desconectar WhatsApp
                                                 </button>
                                             </div>
 
-                                            <div style={{ padding: '16px', backgroundColor: '#F5F6F7', border: '1px solid #D5D7DA', borderRadius: '2px' }}>
-                                                <h5 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#1D2D3E' }}>Sincronização Histórica</h5>
-                                                <p style={{ fontSize: '13px', color: '#5B738B', marginBottom: '12px', lineHeight: '1.4' }}>
+                                            <div style={{ padding: '16px', backgroundColor: '#F1F3F4', border: '1px solid #DADCE0', borderRadius: '8px' }}>
+                                                <h5 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#1F1F1F' }}>Sincronização Histórica</h5>
+                                                <p style={{ fontSize: '13px', color: '#444746', marginBottom: '12px', lineHeight: '1.4' }}>
                                                     Importe manualmente as conversas mais recentes do seu telemóvel para visualizar o histórico de mensagens e as fotos de perfil dos contactos aqui no CRM.
                                                 </p>
                                                 <button 
                                                     onClick={handleSyncChats}
                                                     disabled={isSyncingChats}
-                                                    style={{ padding: '8px 16px', backgroundColor: isSyncingChats ? '#8996A3' : '#1D2D3E', color: 'white', border: 'none', borderRadius: '2px', cursor: isSyncingChats ? 'wait' : 'pointer', fontSize: '13px', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '6px' }}
+                                                    style={{ padding: '8px 16px', backgroundColor: isSyncingChats ? '#747775' : '#1F1F1F', color: 'white', border: 'none', borderRadius: '8px', cursor: isSyncingChats ? 'wait' : 'pointer', fontSize: '13px', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '6px' }}
                                                 >
                                                     {isSyncingChats ? 'A Sincronizar...' : 'Sincronizar Conversas Antigas'}
                                                 </button>
                                             </div>
                                         </div>
                                     ) : (
-                                        <button onClick={() => { setConnectMode('qr'); setShowQr(true); }} style={{ width: '100%', padding: '10px', backgroundColor: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', cursor: 'pointer', fontWeight: 500, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
+                                        <button onClick={() => { setConnectMode('qr'); setShowQr(true); }} style={{ width: '100%', padding: '10px', backgroundColor: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 500, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
                                             <Plus size={16} /> Ligar WhatsApp
                                         </button>
                                     )}
                                 </div>
 
-                                <div style={{ border: '1px solid #D5D7DA', borderRadius: '2px', padding: '24px' }}>
+                                <div style={{ border: '1px solid #DADCE0', borderRadius: '8px', padding: '24px' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-                                        <Key size={24} color="#0E5A6B" />
-                                        <h4 style={{ margin: 0, fontSize: '18px', color: '#1D2D3E' }}>Meta Cloud API (Oficial)</h4>
+                                        <Key size={24} color="#0B57D0" />
+                                        <h4 style={{ margin: 0, fontSize: '18px', color: '#1F1F1F' }}>Meta Cloud API (Oficial)</h4>
                                 
                                         {metaStatus === 'connected' && (
-                                            <span style={{ marginLeft: 'auto', backgroundColor: '#DCEEE2', color: '#107E3E', padding: '4px 12px', borderRadius: '2px', fontSize: '12px', fontWeight: 'bold' }}>Ligado</span>
+                                            <span style={{ marginLeft: 'auto', backgroundColor: '#E6F4EA', color: '#146C2E', padding: '4px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold' }}>Ligado</span>
                                         )}
                                         {metaStatus === 'disconnected' && (
-                                            <span style={{ marginLeft: 'auto', backgroundColor: '#E7E9EB', color: '#5B738B', padding: '4px 12px', borderRadius: '2px', fontSize: '12px', fontWeight: 'bold' }}>Desligado</span>
+                                            <span style={{ marginLeft: 'auto', backgroundColor: '#E8EAED', color: '#444746', padding: '4px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold' }}>Desligado</span>
                                         )}
                                     </div>
-                                    <p style={{ fontSize: '14px', color: '#5B738B', marginBottom: '24px' }}>
+                                    <p style={{ fontSize: '14px', color: '#444746', marginBottom: '24px' }}>
                                         {metaStatus === 'connected' 
-                                            ? <>A API do WhatsApp Business está ligada. Conectado ao negócio: <strong style={{color:'#1D2D3E'}}>{metaBusinessInfo?.name} ({metaBusinessInfo?.phone})</strong></>
+                                            ? <>A API do WhatsApp Business está ligada. Conectado ao negócio: <strong style={{color:'#1F1F1F'}}>{metaBusinessInfo?.name} ({metaBusinessInfo?.phone})</strong></>
                                             : 'A API está desligada. Preencha os dados e guarde para conectar o canal oficial.'}
                                     </p>
                             
                                     {metaStatus === 'connected' && (
-                                        <div style={{ marginBottom: '24px', padding: '16px', backgroundColor: '#E1EEF0', border: '1px solid #E1EEF0', borderRadius: '2px' }}>
-                                            <h5 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#0E5A6B' }}>Gestão de Templates</h5>
-                                            <p style={{ fontSize: '13px', color: '#0E5A6B', marginBottom: '12px' }}>Sincronize os templates pré-aprovados na sua conta Meta.</p>
+                                        <div style={{ marginBottom: '24px', padding: '16px', backgroundColor: '#D3E3FD', border: '1px solid #D3E3FD', borderRadius: '8px' }}>
+                                            <h5 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#0B57D0' }}>Gestão de Templates</h5>
+                                            <p style={{ fontSize: '13px', color: '#0B57D0', marginBottom: '12px' }}>Sincronize os templates pré-aprovados na sua conta Meta.</p>
                                             <button 
                                                 onClick={handleSyncTemplates} 
                                                 disabled={isSyncingTemplates}
-                                                style={{ padding: '8px 16px', backgroundColor: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', cursor: isSyncingTemplates ? 'wait' : 'pointer', fontSize: '13px', fontWeight: 500 }}
+                                                style={{ padding: '8px 16px', backgroundColor: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: isSyncingTemplates ? 'wait' : 'pointer', fontSize: '13px', fontWeight: 500 }}
                                             >
                                                 {isSyncingTemplates ? 'A Sincronizar...' : `Sincronizar Templates (${templates.length} ativos)`}
                                             </button>
@@ -1886,17 +1886,17 @@ ${data.diagnostico}` : '')
                             
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
                                         <div>
-                                            <label style={{ display: 'block', fontSize: '13px', color: '#5B738B', marginBottom: '6px', fontWeight: 500 }}>ID do número de telefone</label>
+                                            <label style={{ display: 'block', fontSize: '13px', color: '#444746', marginBottom: '6px', fontWeight: 500 }}>ID do número de telefone</label>
                                             <input type="text" value={metaConfig.phoneNumberId} onChange={e => setMetaConfig({ ...metaConfig, phoneNumberId: e.target.value })} placeholder="Ex: 1108136615719262" style={CAMPO_META} />
                                             <div style={AJUDA_META}>Está no painel da Meta, em WhatsApp &rsaquo; Configuração da API.</div>
                                         </div>
                                         <div>
-                                            <label style={{ display: 'block', fontSize: '13px', color: '#5B738B', marginBottom: '6px', fontWeight: 500 }}>ID da conta WhatsApp Business</label>
+                                            <label style={{ display: 'block', fontSize: '13px', color: '#444746', marginBottom: '6px', fontWeight: 500 }}>ID da conta WhatsApp Business</label>
                                             <input type="text" value={metaConfig.wabaId} onChange={e => setMetaConfig({ ...metaConfig, wabaId: e.target.value })} placeholder="Ex: 993787080042283" style={CAMPO_META} />
                                             <div style={AJUDA_META}>É com este que os templates são lidos. Sem ele, a sincronização de templates não funciona.</div>
                                         </div>
                                         <div>
-                                            <label style={{ display: 'block', fontSize: '13px', color: '#5B738B', marginBottom: '6px', fontWeight: 500 }}>Token de acesso permanente</label>
+                                            <label style={{ display: 'block', fontSize: '13px', color: '#444746', marginBottom: '6px', fontWeight: 500 }}>Token de acesso permanente</label>
                                             <div style={{ position: 'relative' }}>
                                                 <input
                                                     type={metaVerToken ? 'text' : 'password'}
@@ -1909,7 +1909,7 @@ ${data.diagnostico}` : '')
                                                     type="button"
                                                     onClick={() => setMetaVerToken(v => !v)}
                                                     title={metaVerToken ? 'Esconder' : 'Mostrar'}
-                                                    style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#5B738B', padding: 0, display: 'flex' }}
+                                                    style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#444746', padding: 0, display: 'flex' }}
                                                 >
                                                     {metaVerToken ? <EyeOff size={16} /> : <Eye size={16} />}
                                                 </button>
@@ -1921,12 +1921,12 @@ ${data.diagnostico}` : '')
                                             </div>
                                         </div>
                                         <div>
-                                            <label style={{ display: 'block', fontSize: '13px', color: '#5B738B', marginBottom: '6px', fontWeight: 500 }}>Token de verificação do webhook</label>
+                                            <label style={{ display: 'block', fontSize: '13px', color: '#444746', marginBottom: '6px', fontWeight: 500 }}>Token de verificação do webhook</label>
                                             <input type="text" value={metaConfig.verifyToken} onChange={e => setMetaConfig({ ...metaConfig, verifyToken: e.target.value })} placeholder="Crie um token de verificação personalizado" style={CAMPO_META} />
                                             <div style={AJUDA_META}>Uma palavra-passe criada por si. Tem de ser igual à que puser nas configurações do webhook da Meta.</div>
                                         </div>
                                         <div>
-                                            <label style={{ display: 'block', fontSize: '13px', color: '#5B738B', marginBottom: '6px', fontWeight: 500 }}>Chave secreta da aplicação (App Secret)</label>
+                                            <label style={{ display: 'block', fontSize: '13px', color: '#444746', marginBottom: '6px', fontWeight: 500 }}>Chave secreta da aplicação (App Secret)</label>
                                             <input
                                                 type="password"
                                                 value={metaConfig.appSecret}
@@ -1942,9 +1942,9 @@ ${data.diagnostico}` : '')
                                             </div>
                                         </div>
                                         <div>
-                                            <label style={{ display: 'block', fontSize: '13px', color: '#5B738B', marginBottom: '6px', fontWeight: 500 }}>URL de callback do webhook</label>
+                                            <label style={{ display: 'block', fontSize: '13px', color: '#444746', marginBottom: '6px', fontWeight: 500 }}>URL de callback do webhook</label>
                                             <div style={{ display: 'flex', gap: '8px' }}>
-                                                <input type="text" value={metaConfig.webhookUrl} readOnly style={{ ...CAMPO_META, backgroundColor: '#E7E9EB', color: '#5B738B' }} />
+                                                <input type="text" value={metaConfig.webhookUrl} readOnly style={{ ...CAMPO_META, backgroundColor: '#E8EAED', color: '#444746' }} />
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -1953,7 +1953,7 @@ ${data.diagnostico}` : '')
                                                         setTimeout(() => setMetaCopiado(false), 1800);
                                                     }}
                                                     title="Copiar"
-                                                    style={{ padding: '0 13px', border: '1px solid #D5D7DA', borderRadius: '2px', background: '#fff', cursor: 'pointer', color: '#0E5A6B', flexShrink: 0, display: 'flex', alignItems: 'center', gap: '5px', fontSize: '13px', fontFamily: 'inherit' }}
+                                                    style={{ padding: '0 13px', border: '1px solid #DADCE0', borderRadius: '8px', background: '#fff', cursor: 'pointer', color: '#0B57D0', flexShrink: 0, display: 'flex', alignItems: 'center', gap: '5px', fontSize: '13px', fontFamily: 'inherit' }}
                                                 >
                                                     {metaCopiado ? <><Check size={14} /> Copiado</> : <><Copy size={14} /> Copiar</>}
                                                 </button>
@@ -1964,11 +1964,11 @@ ${data.diagnostico}` : '')
 
                                     {metaTeste && (
                                         <div style={{
-                                            marginBottom: '12px', padding: '11px 13px', borderRadius: '2px', fontSize: '13px', lineHeight: 1.65,
+                                            marginBottom: '12px', padding: '11px 13px', borderRadius: '8px', fontSize: '13px', lineHeight: 1.65,
                                             whiteSpace: 'pre-wrap',
                                             background: metaTeste.ok ? '#E8F5EC' : '#FDECEC',
                                             border: `1px solid ${metaTeste.ok ? '#A8D5B8' : '#F5B5B5'}`,
-                                            color: metaTeste.ok ? '#107E3E' : '#B91C1C',
+                                            color: metaTeste.ok ? '#146C2E' : '#B91C1C',
                                         }}>
                                             {metaTeste.texto}
                                         </div>
@@ -1978,20 +1978,20 @@ ${data.diagnostico}` : '')
                                         <button
                                             onClick={handleTestarMeta}
                                             disabled={metaATestar || !metaConfig.phoneNumberId}
-                                            style={{ padding: '12px 16px', backgroundColor: '#fff', color: '#0E5A6B', border: '1px solid #0E5A6B', borderRadius: '2px', cursor: (metaATestar || !metaConfig.phoneNumberId) ? 'not-allowed' : 'pointer', fontWeight: 600, fontSize: '14px', fontFamily: 'inherit', flexShrink: 0 }}
+                                            style={{ padding: '12px 16px', backgroundColor: '#fff', color: '#0B57D0', border: '1px solid #0B57D0', borderRadius: '8px', cursor: (metaATestar || !metaConfig.phoneNumberId) ? 'not-allowed' : 'pointer', fontWeight: 600, fontSize: '14px', fontFamily: 'inherit', flexShrink: 0 }}
                                         >
                                             {metaATestar ? 'A testar...' : 'Testar ligação à API'}
                                         </button>
                                         <button 
                                             onClick={handleSaveMeta}
                                             disabled={metaStatus === 'saving' || (!metaConfig.accessToken && !metaTemToken) || !metaConfig.verifyToken || !metaConfig.phoneNumberId}
-                                            style={{ flex: 1, padding: '12px', backgroundColor: metaStatus === 'saving' ? '#8996A3' : '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', cursor: (metaStatus === 'saving' || (!metaConfig.accessToken && !metaTemToken) || !metaConfig.verifyToken || !metaConfig.phoneNumberId) ? 'not-allowed' : 'pointer', fontWeight: 600, fontSize: '14px' }}
+                                            style={{ flex: 1, padding: '12px', backgroundColor: metaStatus === 'saving' ? '#747775' : '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: (metaStatus === 'saving' || (!metaConfig.accessToken && !metaTemToken) || !metaConfig.verifyToken || !metaConfig.phoneNumberId) ? 'not-allowed' : 'pointer', fontWeight: 600, fontSize: '14px' }}
                                         >
                                             {metaStatus === 'saving' ? 'A Guardar e Conectar...' : 'Testar e Guardar Configurações'}
                                         </button>
                                         <button
                                             onClick={handleResetMeta}
-                                            style={{ padding: '12px', backgroundColor: '#BB0000', color: 'white', border: 'none', borderRadius: '2px', cursor: 'pointer', fontWeight: 600, fontSize: '14px' }}
+                                            style={{ padding: '12px', backgroundColor: '#B3261E', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, fontSize: '14px' }}
                                             title="Repor Configurações"
                                         >
                                             Repor
@@ -2033,27 +2033,27 @@ ${data.diagnostico}` : '')
             {/* Modal Atribuir Agente */}
             {showAssignModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-                    <div style={{ backgroundColor: 'white', width: '400px', borderRadius: '2px', padding: '24px' }}>
+                    <div style={{ backgroundColor: 'white', width: '400px', borderRadius: '8px', padding: '24px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                            <h3 style={{ margin: 0, fontSize: '18px', color: '#1D2D3E' }}>Atribuir Conversa</h3>
+                            <h3 style={{ margin: 0, fontSize: '18px', color: '#1F1F1F' }}>Atribuir Conversa</h3>
                             <button onClick={() => setShowAssignModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px' }}>&times;</button>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '300px', overflowY: 'auto' }}>
                             <button 
                                 onClick={() => handleAssign('')}
-                                style={{ padding: '12px', textAlign: 'left', backgroundColor: !activeConv?.assigned_to ? '#E7E9EB' : 'white', border: '1px solid #D5D7DA', borderRadius: '2px', cursor: 'pointer' }}
+                                style={{ padding: '12px', textAlign: 'left', backgroundColor: !activeConv?.assigned_to ? '#E8EAED' : 'white', border: '1px solid #DADCE0', borderRadius: '8px', cursor: 'pointer' }}
                             >
-                                <strong style={{ display: 'block', color: '#1D2D3E' }}>Sem Atribuição</strong>
-                                <span style={{ fontSize: '12px', color: '#5B738B' }}>Devolver para a fila geral</span>
+                                <strong style={{ display: 'block', color: '#1F1F1F' }}>Sem Atribuição</strong>
+                                <span style={{ fontSize: '12px', color: '#444746' }}>Devolver para a fila geral</span>
                             </button>
                             {agents.map(agent => (
                                 <button 
                                     key={agent.id}
                                     onClick={() => handleAssign(agent.id)}
-                                    style={{ padding: '12px', textAlign: 'left', backgroundColor: activeConv?.assigned_to === agent.id ? '#DCEEE2' : 'white', border: '1px solid #D5D7DA', borderRadius: '2px', cursor: 'pointer', borderColor: activeConv?.assigned_to === agent.id ? '#107E3E' : '#D5D7DA' }}
+                                    style={{ padding: '12px', textAlign: 'left', backgroundColor: activeConv?.assigned_to === agent.id ? '#E6F4EA' : 'white', border: '1px solid #DADCE0', borderRadius: '8px', cursor: 'pointer', borderColor: activeConv?.assigned_to === agent.id ? '#146C2E' : '#DADCE0' }}
                                 >
-                                    <strong style={{ display: 'block', color: '#1D2D3E' }}>{agent.nome}</strong>
-                                    <span style={{ fontSize: '12px', color: '#5B738B' }}>{agent.role}</span>
+                                    <strong style={{ display: 'block', color: '#1F1F1F' }}>{agent.nome}</strong>
+                                    <span style={{ fontSize: '12px', color: '#444746' }}>{agent.role}</span>
                                 </button>
                             ))}
                         </div>
@@ -2064,19 +2064,19 @@ ${data.diagnostico}` : '')
             {/* Modal Auditoria */}
             {showAuditModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-                    <div style={{ backgroundColor: 'white', width: '500px', borderRadius: '2px', padding: '24px', maxHeight: '80vh', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ backgroundColor: 'white', width: '500px', borderRadius: '8px', padding: '24px', maxHeight: '80vh', display: 'flex', flexDirection: 'column' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                            <h3 style={{ margin: 0, fontSize: '18px', color: '#1D2D3E' }}>Auditoria da Conversa</h3>
+                            <h3 style={{ margin: 0, fontSize: '18px', color: '#1F1F1F' }}>Auditoria da Conversa</h3>
                             <button onClick={() => setShowAuditModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px' }}>&times;</button>
                         </div>
                         <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                             {auditLogs.length === 0 ? (
-                                <div style={{ color: '#5B738B', textAlign: 'center', padding: '20px' }}>Sem registos de auditoria para esta conversa.</div>
+                                <div style={{ color: '#444746', textAlign: 'center', padding: '20px' }}>Sem registos de auditoria para esta conversa.</div>
                             ) : (
                                 auditLogs.map(log => (
-                                    <div key={log.id} style={{ padding: '12px', backgroundColor: '#F5F6F7', borderRadius: '2px', borderLeft: '4px solid #0E5A6B' }}>
-                                        <div style={{ fontSize: '12px', color: '#5B738B', marginBottom: '4px' }}>{new Date(log.created_at).toLocaleString()}</div>
-                                        <div style={{ color: '#1D2D3E', fontSize: '14px' }}>
+                                    <div key={log.id} style={{ padding: '12px', backgroundColor: '#F1F3F4', borderRadius: '8px', borderLeft: '4px solid #0B57D0' }}>
+                                        <div style={{ fontSize: '12px', color: '#444746', marginBottom: '4px' }}>{new Date(log.created_at).toLocaleString()}</div>
+                                        <div style={{ color: '#1F1F1F', fontSize: '14px' }}>
                                             <strong>{log.performed_by_name}</strong> {log.details}
                                         </div>
                                     </div>
@@ -2090,24 +2090,24 @@ ${data.diagnostico}` : '')
             {/* Modal Seguro de Ligação — QR Code ou Código de Pareamento */}
             {showQr && evolutionStatus !== 'connected' && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, backdropFilter: 'blur(4px)' }}>
-                    <div style={{ backgroundColor: 'white', width: '400px', borderRadius: '2px', padding: '32px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+                    <div style={{ backgroundColor: 'white', width: '400px', borderRadius: '8px', padding: '32px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                            <div style={{ backgroundColor: '#D5D7DA', padding: '8px', borderRadius: '50%' }}>
-                                <QrCode size={24} color="#1D2D3E" />
+                            <div style={{ backgroundColor: '#DADCE0', padding: '8px', borderRadius: '50%' }}>
+                                <QrCode size={24} color="#1F1F1F" />
                             </div>
-                            <h3 style={{ margin: 0, fontSize: '20px', color: '#1D2D3E' }}>Ligar WhatsApp</h3>
+                            <h3 style={{ margin: 0, fontSize: '20px', color: '#1F1F1F' }}>Ligar WhatsApp</h3>
                         </div>
 
-                        <div style={{ display: 'flex', width: '100%', backgroundColor: '#E7E9EB', borderRadius: '2px', padding: '4px', marginBottom: '20px' }}>
+                        <div style={{ display: 'flex', width: '100%', backgroundColor: '#E8EAED', borderRadius: '8px', padding: '4px', marginBottom: '20px' }}>
                             <button
                                 onClick={() => { setConnectMode('qr'); setPairingCode(null); setQrCodeData(null); handleGenerateQr(); }}
-                                style={{ flex: 1, padding: '9px', border: 'none', borderRadius: '2px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, backgroundColor: connectMode === 'qr' ? 'white' : 'transparent', color: connectMode === 'qr' ? '#1D2D3E' : '#5B738B', boxShadow: connectMode === 'qr' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none' }}
+                                style={{ flex: 1, padding: '9px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, backgroundColor: connectMode === 'qr' ? 'white' : 'transparent', color: connectMode === 'qr' ? '#1F1F1F' : '#444746', boxShadow: connectMode === 'qr' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none' }}
                             >
                                 QR Code
                             </button>
                             <button
                                 onClick={() => { setConnectMode('pairing'); setPairingCode(null); setQrCodeData(null); setQrStatus(''); }}
-                                style={{ flex: 1, padding: '9px', border: 'none', borderRadius: '2px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, backgroundColor: connectMode === 'pairing' ? 'white' : 'transparent', color: connectMode === 'pairing' ? '#1D2D3E' : '#5B738B', boxShadow: connectMode === 'pairing' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none' }}
+                                style={{ flex: 1, padding: '9px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, backgroundColor: connectMode === 'pairing' ? 'white' : 'transparent', color: connectMode === 'pairing' ? '#1F1F1F' : '#444746', boxShadow: connectMode === 'pairing' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none' }}
                             >
                                 Código de Pareamento
                             </button>
@@ -2115,12 +2115,12 @@ ${data.diagnostico}` : '')
 
                         {connectMode === 'qr' ? (
                             <>
-                                <div style={{ width: '260px', height: '260px', backgroundColor: '#F5F6F7', border: qrCodeData ? 'none' : '2px dashed #D5D7DA', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5B738B', borderRadius: '2px', overflow: 'hidden', marginBottom: '20px', position: 'relative' }}>
+                                <div style={{ width: '260px', height: '260px', backgroundColor: '#F1F3F4', border: qrCodeData ? 'none' : '2px dashed #DADCE0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#444746', borderRadius: '8px', overflow: 'hidden', marginBottom: '20px', position: 'relative' }}>
                                     {qrCodeData ? (
                                         <img src={qrCodeData} alt="QR Code" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                                     ) : (
                                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-                                            <div className="spinner" style={{ width: '24px', height: '24px', border: '3px solid #D5D7DA', borderTopColor: '#0E5A6B', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+                                            <div className="spinner" style={{ width: '24px', height: '24px', border: '3px solid #DADCE0', borderTopColor: '#0B57D0', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
                                             <span style={{ fontSize: '14px', fontWeight: 500 }}>A gerar QR Code...</span>
                                             <style>{`@keyframes spin { to { transform: rotate(360deg); } }
                                             `}</style>
@@ -2128,22 +2128,22 @@ ${data.diagnostico}` : '')
                                     )}
                                 </div>
 
-                                <div style={{ width: '100%', padding: '12px', backgroundColor: '#E7E9EB', borderRadius: '2px', marginBottom: '24px' }}>
-                                    <span style={{ fontSize: '14px', color: '#1D2D3E', fontWeight: 500, textAlign: 'center', display: 'block' }}>
+                                <div style={{ width: '100%', padding: '12px', backgroundColor: '#E8EAED', borderRadius: '8px', marginBottom: '24px' }}>
+                                    <span style={{ fontSize: '14px', color: '#1F1F1F', fontWeight: 500, textAlign: 'center', display: 'block' }}>
                                         {qrStatus || 'Aguarde um momento...'}
                                     </span>
                                     {qrCodeData && (
-                                        <span style={{ fontSize: '11.5px', color: '#5B738B', textAlign: 'center', display: 'block', marginTop: '4px' }}>
+                                        <span style={{ fontSize: '11.5px', color: '#444746', textAlign: 'center', display: 'block', marginTop: '4px' }}>
                                             O código renova-se automaticamente a cada 25 segundos.
                                         </span>
                                     )}
                                 </div>
 
                                 <div style={{ display: 'flex', gap: '12px', width: '100%' }}>
-                                    <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: '12px', border: '1px solid #D5D7DA', background: 'white', color: '#5B738B', borderRadius: '2px', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
+                                    <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: '12px', border: '1px solid #DADCE0', background: 'white', color: '#444746', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
                                         Cancelar
                                     </button>
-                                    <button onClick={() => handleGenerateQr()} style={{ flex: 1, padding: '12px', border: 'none', background: '#0E5A6B', color: 'white', borderRadius: '2px', cursor: 'pointer', fontSize: '14px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                                    <button onClick={() => handleGenerateQr()} style={{ flex: 1, padding: '12px', border: 'none', background: '#0B57D0', color: 'white', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-11.12l5.67 5.67"/></svg>
                                         Atualizar
                                     </button>
@@ -2153,39 +2153,39 @@ ${data.diagnostico}` : '')
                             <>
                                 {!pairingCode ? (
                                     <>
-                                        <p style={{ fontSize: '13px', color: '#5B738B', textAlign: 'center', margin: '0 0 16px' }}>
+                                        <p style={{ fontSize: '13px', color: '#444746', textAlign: 'center', margin: '0 0 16px' }}>
                                             Introduza o número do WhatsApp a ligar (com indicativo do país) para gerar um código de pareamento.
                                         </p>
                                         <input
                                             value={pairingPhone}
                                             onChange={e => setPairingPhone(e.target.value)}
                                             placeholder="Ex: 244923456789"
-                                            style={{ width: '100%', padding: '12px', borderRadius: '2px', border: '1px solid #D5D7DA', fontSize: '15px', marginBottom: '20px', boxSizing: 'border-box', textAlign: 'center' }}
+                                            style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #DADCE0', fontSize: '15px', marginBottom: '20px', boxSizing: 'border-box', textAlign: 'center' }}
                                         />
                                         <div style={{ display: 'flex', gap: '12px', width: '100%' }}>
-                                            <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: '12px', border: '1px solid #D5D7DA', background: 'white', color: '#5B738B', borderRadius: '2px', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
+                                            <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: '12px', border: '1px solid #DADCE0', background: 'white', color: '#444746', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
                                                 Cancelar
                                             </button>
-                                            <button onClick={() => handleGenerateQr(pairingPhone)} disabled={pairingPhone.replace(/\D/g, '').length < 9} style={{ flex: 1, padding: '12px', border: 'none', background: pairingPhone.replace(/\D/g, '').length < 9 ? '#D5D7DA' : '#0E5A6B', color: 'white', borderRadius: '2px', cursor: pairingPhone.replace(/\D/g, '').length < 9 ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: 600 }}>
+                                            <button onClick={() => handleGenerateQr(pairingPhone)} disabled={pairingPhone.replace(/\D/g, '').length < 9} style={{ flex: 1, padding: '12px', border: 'none', background: pairingPhone.replace(/\D/g, '').length < 9 ? '#DADCE0' : '#0B57D0', color: 'white', borderRadius: '8px', cursor: pairingPhone.replace(/\D/g, '').length < 9 ? 'not-allowed' : 'pointer', fontSize: '14px', fontWeight: 600 }}>
                                                 Gerar Código
                                             </button>
                                         </div>
                                     </>
                                 ) : (
                                     <>
-                                        <div style={{ width: '100%', padding: '24px 12px', backgroundColor: '#DCEEE2', border: '1.5px dashed #0E5A6B', borderRadius: '2px', marginBottom: '20px', textAlign: 'center' }}>
-                                            <div style={{ fontSize: '30px', fontWeight: 700, letterSpacing: '4px', color: '#1D2D3E', fontFamily: 'monospace' }}>{pairingCode}</div>
+                                        <div style={{ width: '100%', padding: '24px 12px', backgroundColor: '#E6F4EA', border: '1.5px dashed #0B57D0', borderRadius: '8px', marginBottom: '20px', textAlign: 'center' }}>
+                                            <div style={{ fontSize: '30px', fontWeight: 700, letterSpacing: '4px', color: '#1F1F1F', fontFamily: 'monospace' }}>{pairingCode}</div>
                                         </div>
-                                        <div style={{ width: '100%', padding: '14px', backgroundColor: '#E7E9EB', borderRadius: '2px', marginBottom: '24px' }}>
-                                            <p style={{ fontSize: '12.5px', color: '#1D2D3E', margin: 0, lineHeight: 1.6 }}>
+                                        <div style={{ width: '100%', padding: '14px', backgroundColor: '#E8EAED', borderRadius: '8px', marginBottom: '24px' }}>
+                                            <p style={{ fontSize: '12.5px', color: '#1F1F1F', margin: 0, lineHeight: 1.6 }}>
                                                 No telemóvel: <strong>WhatsApp → Definições → Aparelhos conectados → Conectar um aparelho → Conectar com número de telefone</strong> — depois introduza este código.
                                             </p>
                                         </div>
                                         <div style={{ display: 'flex', gap: '12px', width: '100%' }}>
-                                            <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: '12px', border: '1px solid #D5D7DA', background: 'white', color: '#5B738B', borderRadius: '2px', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
+                                            <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: '12px', border: '1px solid #DADCE0', background: 'white', color: '#444746', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
                                                 Cancelar
                                             </button>
-                                            <button onClick={() => handleGenerateQr(pairingPhone)} style={{ flex: 1, padding: '12px', border: 'none', background: '#0E5A6B', color: 'white', borderRadius: '2px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
+                                            <button onClick={() => handleGenerateQr(pairingPhone)} style={{ flex: 1, padding: '12px', border: 'none', background: '#0B57D0', color: 'white', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
                                                 Gerar Novo Código
                                             </button>
                                         </div>
@@ -2199,15 +2199,15 @@ ${data.diagnostico}` : '')
 
             {isSyncingChats && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', zIndex: 2000, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                    <div style={{ backgroundColor: '#fff', padding: '30px', borderRadius: '2px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: '320px' }}>
+                    <div style={{ backgroundColor: '#fff', padding: '30px', borderRadius: '8px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: '320px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-                            <div style={{ width: '20px', height: '20px', border: '3px solid #F5F6F7', borderTop: '3px solid #107E3E', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
-                            <h3 style={{ margin: 0, color: '#1D2D3E', fontSize: '18px' }}>
+                            <div style={{ width: '20px', height: '20px', border: '3px solid #F1F3F4', borderTop: '3px solid #146C2E', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+                            <h3 style={{ margin: 0, color: '#1F1F1F', fontSize: '18px' }}>
                                 A Sincronizar Contactos...
                             </h3>
                         </div>
-                        <div style={{ width: '256px', height: '140px', backgroundColor: '#F5F6F7', borderRadius: '2px', border: '1px dashed #D5D7DA', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
-                            <span style={{ color: '#5B738B', fontSize: '14px', textAlign: 'center', padding: '0 10px' }}>A puxar mensagens e fotos antigas. Isto pode demorar alguns segundos.</span>
+                        <div style={{ width: '256px', height: '140px', backgroundColor: '#F1F3F4', borderRadius: '8px', border: '1px dashed #DADCE0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
+                            <span style={{ color: '#444746', fontSize: '14px', textAlign: 'center', padding: '0 10px' }}>A puxar mensagens e fotos antigas. Isto pode demorar alguns segundos.</span>
                         </div>
                     </div>
                 </div>

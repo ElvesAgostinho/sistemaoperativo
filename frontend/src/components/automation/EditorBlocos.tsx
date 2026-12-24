@@ -69,8 +69,8 @@ export const PAUSA_MAX_SEGUNDOS = 30;
 
 const campo: React.CSSProperties = {
   width: '100%', boxSizing: 'border-box', padding: '8px 10px',
-  border: '1px solid #D5D7DA', borderRadius: '6px', fontSize: '12.5px',
-  outline: 'none', fontFamily: 'inherit', color: '#1D2D3E',
+  border: '1px solid #DADCE0', borderRadius: '6px', fontSize: '12.5px',
+  outline: 'none', fontFamily: 'inherit', color: '#1F1F1F',
 };
 
 export default function EditorBlocos({ blocos, aoMudar }: {
@@ -116,7 +116,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         marginTop: '6px', marginBottom: '8px',
       }}>
-        <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.04em', color: '#475569' }}>
+        <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.04em', color: '#444746' }}>
           BLOCOS DESTA MENSAGEM
         </span>
         <span style={{ fontSize: '11px', color: '#8696A0' }}>{blocos.length}</span>
@@ -124,7 +124,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
 
       {blocos.length === 0 && (
         <div style={{
-          padding: '18px 14px', textAlign: 'center', border: '1px dashed #D5D7DA',
+          padding: '18px 14px', textAlign: 'center', border: '1px dashed #DADCE0',
           borderRadius: '8px', color: '#8696A0', fontSize: '12px', lineHeight: 1.6,
         }}>
           Ainda não há blocos.<br />Acrescente o primeiro em baixo.
@@ -139,7 +139,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
 
           return (
             <div key={i} style={{
-              border: '1px solid #E2E8F0', borderRadius: '8px',
+              border: '1px solid #E3E3E3', borderRadius: '8px',
               background: '#FBFCFD', overflow: 'hidden',
             }}>
               {/* cabeçalho do bloco */}
@@ -147,21 +147,21 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                 display: 'flex', alignItems: 'center', gap: '8px',
                 padding: '7px 9px', background: '#F1F5F7', borderBottom: '1px solid #E7EDEF',
               }}>
-                <Icone size={14} color="#0E5A6B" />
-                <span style={{ fontSize: '12px', fontWeight: 600, color: '#1D2D3E', flex: 1 }}>{def.nome}</span>
+                <Icone size={14} color="#0B57D0" />
+                <span style={{ fontSize: '12px', fontWeight: 600, color: '#1F1F1F', flex: 1 }}>{def.nome}</span>
 
                 <button onClick={() => mover(i, -1)} disabled={i === 0} title="Subir"
-                  style={{ background: 'none', border: 'none', cursor: i === 0 ? 'default' : 'pointer', color: i === 0 ? '#E2E8F0' : '#8696A0', padding: '1px', display: 'flex' }}>
+                  style={{ background: 'none', border: 'none', cursor: i === 0 ? 'default' : 'pointer', color: i === 0 ? '#E3E3E3' : '#8696A0', padding: '1px', display: 'flex' }}>
                   <ChevronUp size={14} />
                 </button>
                 <button onClick={() => mover(i, 1)} disabled={i === blocos.length - 1} title="Descer"
-                  style={{ background: 'none', border: 'none', cursor: i === blocos.length - 1 ? 'default' : 'pointer', color: i === blocos.length - 1 ? '#E2E8F0' : '#8696A0', padding: '1px', display: 'flex' }}>
+                  style={{ background: 'none', border: 'none', cursor: i === blocos.length - 1 ? 'default' : 'pointer', color: i === blocos.length - 1 ? '#E3E3E3' : '#8696A0', padding: '1px', display: 'flex' }}>
                   <ChevronDown size={14} />
                 </button>
                 <button onClick={() => remover(i)} title="Remover este bloco"
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#CBD5E1', padding: '1px', display: 'flex' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#DADCE0', padding: '1px', display: 'flex' }}
                   onMouseEnter={e => { e.currentTarget.style.color = '#DC2626'; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = '#CBD5E1'; }}>
+                  onMouseLeave={e => { e.currentTarget.style.color = '#DADCE0'; }}>
                   <X size={14} />
                 </button>
               </div>
@@ -181,7 +181,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                       return (
                         <div key={j} style={{
                           marginTop: '7px', padding: '8px', borderRadius: '6px',
-                          border: '1px solid #E2E8F0', background: '#fff',
+                          border: '1px solid #E3E3E3', background: '#fff',
                         }}>
                           <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '6px' }}>
                             <select
@@ -195,7 +195,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                             <button
                               onClick={() => mudar(i, { botoes: botoes.filter((_, k) => k !== j) })}
                               title="Remover o botão"
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#CBD5E1', padding: 0, display: 'flex' }}
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#DADCE0', padding: 0, display: 'flex' }}
                             >
                               <X size={13} />
                             </button>
@@ -224,11 +224,11 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                           {!botoesFiaveis && (bt.rotulo.trim() || bt.valor.trim()) && (
                             <div style={{
                               marginTop: '6px', padding: '6px 8px', borderRadius: '4px',
-                              background: '#F8FAFC', border: '1px solid #E2E8F0',
-                              fontSize: '11px', color: '#5B738B', lineHeight: 1.6,
+                              background: '#F8F9FA', border: '1px solid #E3E3E3',
+                              fontSize: '11px', color: '#444746', lineHeight: 1.6,
                             }}>
                               Chega escrito na mensagem:{' '}
-                              <span style={{ color: '#1D2D3E', fontFamily: 'monospace' }}>
+                              <span style={{ color: '#1F1F1F', fontFamily: 'monospace' }}>
                                 {(bt.rotulo.trim() || 'Rótulo')}: {(bt.valor.trim() || defBt.exemplo)}
                               </span>
                               <br />O WhatsApp torna o endereço clicável, por isso o cliente toca e abre.
@@ -243,7 +243,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                         onClick={() => mudar(i, { botoes: [...botoes, { tipo: 'link', rotulo: '', valor: '' }] })}
                         style={{
                           marginTop: '7px', width: '100%', padding: '7px', borderRadius: '6px',
-                          border: '1px dashed #9FC4CC', background: '#fff', color: '#0E5A6B',
+                          border: '1px dashed #9FC4CC', background: '#fff', color: '#0B57D0',
                           cursor: 'pointer', fontSize: '12px', fontWeight: 600, fontFamily: 'inherit',
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
                         }}
@@ -288,7 +288,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                         value={b.duracao || 1}
                         onChange={e => mudar(i, { duracao: Math.max(1, Number(e.target.value) || 1), unidade: 'segundos' })}
                       />
-                      <span style={{ fontSize: '12.5px', color: '#5B738B' }}>segundos</span>
+                      <span style={{ fontSize: '12.5px', color: '#444746' }}>segundos</span>
                     </div>
                     <div style={{ marginTop: '6px', fontSize: '11px', color: '#8696A0', lineHeight: 1.55 }}>
                       Para a conversa não parecer um robô a despejar tudo de uma vez.
@@ -312,7 +312,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
       {/* acrescentar */}
       {aEscolher ? (
         <div style={{
-          marginTop: '9px', border: '1px solid #E2E8F0', borderRadius: '8px',
+          marginTop: '9px', border: '1px solid #E3E3E3', borderRadius: '8px',
           background: '#fff', padding: '5px', boxShadow: '0 4px 14px rgba(11,20,26,.08)',
         }}>
           {CATALOGO.map(c => {
@@ -329,9 +329,9 @@ export default function EditorBlocos({ blocos, aoMudar }: {
                 onMouseEnter={e => { e.currentTarget.style.background = '#F5F6F6'; }}
                 onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
               >
-                <Icone size={15} color="#0E5A6B" style={{ flexShrink: 0, marginTop: '1px' }} />
+                <Icone size={15} color="#0B57D0" style={{ flexShrink: 0, marginTop: '1px' }} />
                 <span>
-                  <span style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1D2D3E' }}>{c.nome}</span>
+                  <span style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1F1F1F' }}>{c.nome}</span>
                   <span style={{ display: 'block', fontSize: '11px', color: '#8696A0', marginTop: '1px' }}>{c.nota}</span>
                 </span>
               </button>
@@ -352,7 +352,7 @@ export default function EditorBlocos({ blocos, aoMudar }: {
           onClick={() => setAEscolher(true)}
           style={{
             marginTop: '9px', width: '100%', padding: '10px', borderRadius: '8px',
-            border: '1px dashed #9FC4CC', background: '#fff', color: '#0E5A6B',
+            border: '1px dashed #9FC4CC', background: '#fff', color: '#0B57D0',
             cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, fontFamily: 'inherit',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
           }}

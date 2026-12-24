@@ -41,7 +41,7 @@ export function Tarefas({ documentoId, utilizadores, onAbrirDoc, compacto, titul
             </div>
             {erro && <div style={{ color: COR.bad, fontSize: '12.5px', marginBottom: '6px' }}>{erro}</div>}
             {nova && (
-                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '2px', padding: '10px', marginBottom: '8px', background: COR.canvas }}>
+                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '8px', padding: '10px', marginBottom: '8px', background: COR.canvas }}>
                     <label style={label}>O que há para fazer</label><input value={nova.titulo} onChange={e => setNova({ ...nova, titulo: e.target.value })} placeholder="Ex.: pedir a renovação do alvará" style={input} />
                     <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '8px', marginTop: '8px' }}>
                         <div><label style={label}>Responsável</label><select value={nova.responsavel_id} onChange={e => setNova({ ...nova, responsavel_id: e.target.value })} style={input}>{utilizadores.map(u => <option key={u.id} value={u.id}>{u.nome || u.email}</option>)}</select></div>
@@ -58,7 +58,7 @@ export function Tarefas({ documentoId, utilizadores, onAbrirDoc, compacto, titul
                 const feita = t.estado === 'concluida' || t.estado === 'cancelada';
                 return (
                     <div key={t.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', padding: compacto ? '7px 0' : '9px 0', borderTop: `1px solid ${COR.borderSoft}`, opacity: feita ? 0.55 : 1 }}>
-                        <button title={feita ? t.estado : 'Concluir'} disabled={feita} onClick={() => concluir(t)} style={{ width: '20px', height: '20px', borderRadius: '2px', border: `1px solid ${feita ? COR.good : COR.border}`, background: feita ? COR.good : 'white', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: feita ? 'default' : 'pointer', flexShrink: 0, marginTop: '1px' }}>{feita && <Check size={13} />}</button>
+                        <button title={feita ? t.estado : 'Concluir'} disabled={feita} onClick={() => concluir(t)} style={{ width: '20px', height: '20px', borderRadius: '8px', border: `1px solid ${feita ? COR.good : COR.border}`, background: feita ? COR.good : 'white', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: feita ? 'default' : 'pointer', flexShrink: 0, marginTop: '1px' }}>{feita && <Check size={13} />}</button>
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ fontSize: '13px', fontWeight: 600, color: COR.ink, textDecoration: feita ? 'line-through' : 'none' }}>{t.titulo}</div>
                             <div style={{ fontSize: '11.5px', color: COR.muted, display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '2px' }}>
@@ -113,7 +113,7 @@ export function Ausencias({ utilizadores, todas }: { utilizadores: any[]; todas?
             <div style={{ fontSize: '12px', color: COR.muted, marginBottom: '8px', lineHeight: 1.45 }}>Durante a ausência, aprovações e tarefas dirigidas a esta pessoa passam automaticamente para o substituto (fica registado de quem vieram). Assinaturas não se transferem.</div>
             {erro && <div style={{ color: COR.bad, fontSize: '12.5px', marginBottom: '6px' }}>{erro}</div>}
             {f && (
-                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '2px', padding: '10px', marginBottom: '8px', background: COR.canvas }}>
+                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '8px', padding: '10px', marginBottom: '8px', background: COR.canvas }}>
                     <div style={{ display: 'grid', gridTemplateColumns: todas ? '1fr 1fr 1fr 1fr' : '2fr 1fr 1fr', gap: '8px' }}>
                         {todas && <div><label style={label}>Quem</label><select value={f.user_id} onChange={e => setF({ ...f, user_id: e.target.value })} style={input}>{utilizadores.map(u => <option key={u.id} value={u.id}>{u.nome || u.email}</option>)}</select></div>}
                         <div><label style={label}>Substituto</label><select value={f.substituto_id} onChange={e => setF({ ...f, substituto_id: e.target.value })} style={input}><option value="">Escolha…</option>{utilizadores.filter(u => u.id !== f.user_id).map(u => <option key={u.id} value={u.id}>{u.nome || u.email}</option>)}</select></div>

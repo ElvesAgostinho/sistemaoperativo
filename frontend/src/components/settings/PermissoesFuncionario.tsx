@@ -95,8 +95,8 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
 
   const caixa = (ligado: boolean, inactivo: boolean) => ({
     width: '18px', height: '18px', flexShrink: 0, borderRadius: '3px',
-    border: `1.5px solid ${inactivo ? '#cbd5e1' : ligado ? '#0E5A6B' : '#94a3b8'}`,
-    background: inactivo ? '#f1f5f9' : ligado ? '#0E5A6B' : '#fff',
+    border: `1.5px solid ${inactivo ? '#dadce0' : ligado ? '#0B57D0' : '#80868b'}`,
+    background: inactivo ? '#f1f3f4' : ligado ? '#0B57D0' : '#fff',
     display: 'grid', placeItems: 'center',
     transition: 'background .15s ease, border-color .15s ease',
   } as React.CSSProperties);
@@ -119,21 +119,21 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
       >
         {/* cabeçalho */}
         <div style={{
-          padding: '18px 22px', borderBottom: '1px solid #E7E9EB',
+          padding: '18px 22px', borderBottom: '1px solid #E8EAED',
           display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px',
         }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '17px', color: '#1D2D3E' }}>
+            <h3 style={{ margin: 0, fontSize: '17px', color: '#1F1F1F' }}>
               Permissões de {utilizador.nome || 'funcionário'}
             </h3>
-            <p style={{ margin: '4px 0 0', fontSize: '12.5px', color: '#5B738B' }}>
+            <p style={{ margin: '4px 0 0', fontSize: '12.5px', color: '#444746' }}>
               {proprias
                 ? 'Esta pessoa tem permissões próprias, definidas por si.'
                 : `A seguir o que um perfil "${utilizador.role}" dá por omissão. Ao guardar, passa a ter as suas.`}
             </p>
           </div>
           <button onClick={aoFechar} aria-label="Fechar"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B738B', padding: '2px' }}>
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#444746', padding: '2px' }}>
             <X size={20} />
           </button>
         </div>
@@ -141,12 +141,12 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
         {/* corpo */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '18px 22px' }}>
           {aCarregar ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: '#5B738B' }}>
+            <div style={{ padding: '40px', textAlign: 'center', color: '#444746' }}>
               <Loader size={22} className="girar" /> A carregar...
             </div>
           ) : (
             <>
-              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', color: '#5B738B', margin: '0 0 10px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', color: '#444746', margin: '0 0 10px' }}>
                 MÓDULOS QUE PODE ABRIR
               </div>
 
@@ -165,8 +165,8 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
                       <label key={m} style={{
                         display: 'flex', alignItems: 'center', gap: '9px', cursor: 'pointer',
                         padding: '9px 11px', borderRadius: '3px',
-                        border: `1px solid ${ligado ? '#0E5A6B' : '#E2E8F0'}`,
-                        background: ligado ? '#E1EEF0' : '#fff',
+                        border: `1px solid ${ligado ? '#0B57D0' : '#E3E3E3'}`,
+                        background: ligado ? '#D3E3FD' : '#fff',
                         transition: 'background .15s ease, border-color .15s ease',
                       }}>
                         <input type="checkbox" checked={ligado} onChange={() => alternar(modulos, setModulos, m)}
@@ -174,7 +174,7 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
                         <span style={caixa(ligado, false)}>
                           {ligado && <Check size={12} color="#fff" strokeWidth={3} />}
                         </span>
-                        <span style={{ fontSize: '13px', color: '#1D2D3E', fontWeight: ligado ? 600 : 400 }}>
+                        <span style={{ fontSize: '13px', color: '#1F1F1F', fontWeight: ligado ? 600 : 400 }}>
                           {NOME_DO_MODULO[m] || m}
                         </span>
                       </label>
@@ -183,10 +183,10 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
                 </div>
               )}
 
-              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', color: '#5B738B', margin: '0 0 4px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', color: '#444746', margin: '0 0 4px' }}>
                 O QUE PODE FAZER
               </div>
-              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#5B738B', lineHeight: 1.55 }}>
+              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#444746', lineHeight: 1.55 }}>
                 O trabalho do dia-a-dia vem com o módulo. Aqui ficam as coisas que
                 convém dar de propósito a quem de direito.
               </p>
@@ -199,8 +199,8 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
                     <label key={a.chave} style={{
                       display: 'flex', alignItems: 'flex-start', gap: '10px',
                       padding: '10px 12px', borderRadius: '3px',
-                      border: `1px solid ${ligado ? '#0E5A6B' : '#E2E8F0'}`,
-                      background: !disponivel ? '#F8FAFC' : ligado ? '#E1EEF0' : '#fff',
+                      border: `1px solid ${ligado ? '#0B57D0' : '#E3E3E3'}`,
+                      background: !disponivel ? '#F8F9FA' : ligado ? '#D3E3FD' : '#fff',
                       cursor: disponivel ? 'pointer' : 'not-allowed',
                       opacity: disponivel ? 1 : 0.6,
                       transition: 'background .15s ease, border-color .15s ease',
@@ -212,10 +212,10 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
                         {ligado && <Check size={12} color="#fff" strokeWidth={3} />}
                       </span>
                       <span style={{ minWidth: 0 }}>
-                        <span style={{ display: 'block', fontSize: '13px', color: '#1D2D3E', fontWeight: ligado ? 600 : 500 }}>
+                        <span style={{ display: 'block', fontSize: '13px', color: '#1F1F1F', fontWeight: ligado ? 600 : 500 }}>
                           {a.nome}
                         </span>
-                        <span style={{ display: 'block', fontSize: '11.5px', color: '#5B738B', lineHeight: 1.5, marginTop: '2px' }}>
+                        <span style={{ display: 'block', fontSize: '11.5px', color: '#444746', lineHeight: 1.5, marginTop: '2px' }}>
                           {disponivel
                             ? a.descricao
                             : `Precisa do módulo ${NOME_DO_MODULO[a.modulo!] || a.modulo}, que está desligado acima.`}
@@ -241,7 +241,7 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
 
         {/* rodapé */}
         <div style={{
-          padding: '14px 22px', borderTop: '1px solid #E7E9EB',
+          padding: '14px 22px', borderTop: '1px solid #E8EAED',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px',
         }}>
           <button
@@ -251,7 +251,7 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
             style={{
               display: 'flex', alignItems: 'center', gap: '6px',
               background: 'none', border: 'none', fontSize: '12.5px',
-              color: proprias ? '#5B738B' : '#CBD5E1',
+              color: proprias ? '#444746' : '#DADCE0',
               cursor: proprias && !aGravar ? 'pointer' : 'default', padding: '6px 0',
             }}
           >
@@ -261,15 +261,15 @@ export default function PermissoesFuncionario({ utilizador, aoFechar, aoGuardar 
           <div style={{ display: 'flex', gap: '8px' }}>
             <button onClick={aoFechar} disabled={aGravar}
               style={{
-                padding: '8px 16px', borderRadius: '2px', border: '1px solid #D5D7DA',
-                background: '#fff', color: '#1D2D3E', fontSize: '13px', cursor: 'pointer',
+                padding: '8px 16px', borderRadius: '8px', border: '1px solid #DADCE0',
+                background: '#fff', color: '#1F1F1F', fontSize: '13px', cursor: 'pointer',
               }}>
               Cancelar
             </button>
             <button onClick={() => gravar(false)} disabled={aGravar || aCarregar}
               style={{
-                padding: '8px 18px', borderRadius: '2px', border: 'none',
-                background: aGravar ? '#7FA9B3' : '#0E5A6B', color: '#fff',
+                padding: '8px 18px', borderRadius: '8px', border: 'none',
+                background: aGravar ? '#7FA9B3' : '#0B57D0', color: '#fff',
                 fontSize: '13px', fontWeight: 600, cursor: aGravar ? 'default' : 'pointer',
                 display: 'flex', alignItems: 'center', gap: '7px',
               }}>

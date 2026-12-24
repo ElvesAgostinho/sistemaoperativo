@@ -29,14 +29,14 @@ interface Registo {
 
 /** Cada família de acções com o seu ícone e cor, para se ler a lista de relance. */
 const FAMILIAS: { teste: RegExp; nome: string; icone: any; cor: string }[] = [
-  { teste: /^bot_/, nome: 'Bot', icone: Bot, cor: '#0E5A6B' },
+  { teste: /^bot_/, nome: 'Bot', icone: Bot, cor: '#0B57D0' },
   { teste: /^etiqueta_/, nome: 'Etiquetas', icone: Tag, cor: '#7C3AED' },
   { teste: /^conversa_/, nome: 'Conversas', icone: UserPlus, cor: '#0891B2' },
   { teste: /^disparo_|^fluxo_disparado/, nome: 'Disparos', icone: Send, cor: '#B45309' },
   { teste: /^campanha_/, nome: 'Campanhas', icone: Mail, cor: '#BE185D' },
-  { teste: /^fluxo_/, nome: 'Fluxos', icone: Zap, cor: '#0E5A6B' },
+  { teste: /^fluxo_/, nome: 'Fluxos', icone: Zap, cor: '#0B57D0' },
   { teste: /^contacto_/, nome: 'Fichas', icone: IdCard, cor: '#0F766E' },
-  { teste: /^historico_/, nome: 'Histórico', icone: History, cor: '#64748B' },
+  { teste: /^historico_/, nome: 'Histórico', icone: History, cor: '#5F6368' },
   // A vermelho e no topo da lista de propósito: uma mensagem que não chegou ao
   // cliente é a coisa mais urgente que esta página pode ter para mostrar.
   { teste: /_falhou$/, nome: 'Não chegou', icone: ShieldAlert, cor: '#DC2626' },
@@ -44,7 +44,7 @@ const FAMILIAS: { teste: RegExp; nome: string; icone: any; cor: string }[] = [
 ];
 
 const familiaDe = (accao: string) =>
-  FAMILIAS.find(f => f.teste.test(accao)) || { nome: 'Outros', icone: ClipboardList, cor: '#64748B' };
+  FAMILIAS.find(f => f.teste.test(accao)) || { nome: 'Outros', icone: ClipboardList, cor: '#5F6368' };
 
 /** "há 5 minutos", "ontem às 14:30" — a hora exacta fica no title. */
 function quando(iso: string): string {
@@ -117,23 +117,23 @@ export default function AuditoriaEmpresa({ aoVoltar }: { aoVoltar: () => void })
       {/* cabeçalho */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: '14px',
-        padding: '12px 16px', borderBottom: '1px solid #D5D7DA', background: '#fff', flexWrap: 'wrap',
+        padding: '12px 16px', borderBottom: '1px solid #DADCE0', background: '#fff', flexWrap: 'wrap',
       }}>
         <button onClick={aoVoltar} style={{
           display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 12px',
-          border: '1px solid #D5D7DA', background: '#fff', borderRadius: '2px',
-          cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: '#1D2D3E',
+          border: '1px solid #DADCE0', background: '#fff', borderRadius: '8px',
+          cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: '#1F1F1F',
         }}>← Conversas</button>
 
-        <span style={{ fontWeight: 700, color: '#1D2D3E', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-          <ClipboardList size={17} color="#0E5A6B" /> Auditoria da empresa
+        <span style={{ fontWeight: 700, color: '#1F1F1F', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+          <ClipboardList size={17} color="#0B57D0" /> Auditoria da empresa
         </span>
 
         <button onClick={carregar} disabled={aCarregar} title="Voltar a ler"
           style={{
             marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px',
-            padding: '7px 12px', border: '1px solid #D5D7DA', background: '#fff',
-            borderRadius: '2px', cursor: aCarregar ? 'default' : 'pointer', fontSize: '12.5px', color: '#5B738B',
+            padding: '7px 12px', border: '1px solid #DADCE0', background: '#fff',
+            borderRadius: '8px', cursor: aCarregar ? 'default' : 'pointer', fontSize: '12.5px', color: '#444746',
           }}>
           <RefreshCw size={13} className={aCarregar ? 'girar' : ''} /> Atualizar
         </button>
@@ -175,7 +175,7 @@ export default function AuditoriaEmpresa({ aoVoltar }: { aoVoltar: () => void })
       {/* a lista */}
       <div className="wa-lista" style={{ flex: 1, overflowY: 'auto', padding: '8px 16px 24px' }}>
         {aCarregar ? (
-          <div style={{ padding: '50px', textAlign: 'center', color: '#5B738B' }}>
+          <div style={{ padding: '50px', textAlign: 'center', color: '#444746' }}>
             <Loader size={22} className="girar" /> A carregar...
           </div>
         ) : erro ? (
@@ -220,7 +220,7 @@ export default function AuditoriaEmpresa({ aoVoltar }: { aoVoltar: () => void })
 
                   <div style={{
                     display: 'flex', gap: '12px', padding: '11px 13px', borderRadius: '4px',
-                    borderLeft: `3px solid ${f.cor}`, background: '#F8FAFC', marginBottom: '6px',
+                    borderLeft: `3px solid ${f.cor}`, background: '#F8F9FA', marginBottom: '6px',
                   }}>
                     <span style={{
                       width: '30px', height: '30px', borderRadius: '50%', flexShrink: 0,
@@ -231,7 +231,7 @@ export default function AuditoriaEmpresa({ aoVoltar }: { aoVoltar: () => void })
                     </span>
 
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontSize: '13.5px', color: '#1D2D3E', lineHeight: 1.55 }}>
+                      <div style={{ fontSize: '13.5px', color: '#1F1F1F', lineHeight: 1.55 }}>
                         <b>{r.performed_by_name}</b> {r.details}
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#8696A0', marginTop: '3px' }}>

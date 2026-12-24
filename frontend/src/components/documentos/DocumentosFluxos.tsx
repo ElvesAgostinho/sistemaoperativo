@@ -54,7 +54,7 @@ export default function DocumentosFluxos({ tipos }: { tipos: TipoDoc[] }) {
     };
 
     return (
-        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '16px', marginBottom: '16px' }}>
+        <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
                 <div style={{ fontWeight: 700, color: COR.ink, flex: 1, display: 'flex', alignItems: 'center', gap: '6px' }}><GitBranch size={15} color={COR.accent} /> Fluxos de aprovação</div>
                 <button style={btn(true)} onClick={novo}><Plus size={13} /> Novo fluxo</button>
@@ -64,7 +64,7 @@ export default function DocumentosFluxos({ tipos }: { tipos: TipoDoc[] }) {
             </p>
 
             {edit && (
-                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '2px', padding: '14px', marginBottom: '14px', background: COR.canvas }}>
+                <div style={{ border: `1px solid ${COR.accent}`, borderRadius: '8px', padding: '14px', marginBottom: '14px', background: COR.canvas }}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 2fr 1.2fr', gap: '10px', marginBottom: '12px' }}>
                         <div><label style={label}>Nome</label><input value={edit.nome} onChange={e => setEdit({ ...edit, nome: e.target.value })} placeholder="Ex.: Contratos acima de 1M Kz" style={input} /></div>
                         <div><label style={label}>Descrição (opcional)</label><input value={edit.descricao || ''} onChange={e => setEdit({ ...edit, descricao: e.target.value })} placeholder="Quando usar este fluxo" style={input} /></div>
@@ -76,7 +76,7 @@ export default function DocumentosFluxos({ tipos }: { tipos: TipoDoc[] }) {
 
                     <label style={label}>Etapas (por ordem)</label>
                     {edit.etapas.map((e: Etapa, i: number) => (
-                        <div key={i} style={{ border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '10px', marginBottom: '8px', background: 'white' }}>
+                        <div key={i} style={{ border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '10px', marginBottom: '8px', background: 'white' }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '24px 1.6fr 1fr 90px 1.4fr auto', gap: '8px', alignItems: 'end' }}>
                                 <div style={{ fontWeight: 700, color: COR.accent, fontSize: '13px', paddingBottom: '9px' }}>{i + 1}.</div>
                                 <div><label style={label}>Etapa</label><input value={e.nome} onChange={ev => setEtapa(i, { nome: ev.target.value })} placeholder="Ex.: Direção Financeira" style={input} /></div>
@@ -120,7 +120,7 @@ export default function DocumentosFluxos({ tipos }: { tipos: TipoDoc[] }) {
                             {(f.etapas || []).map((e: any, i: number) => (
                                 <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                     {i > 0 && <span style={{ color: COR.faint }}>→</span>}
-                                    <span style={{ background: COR.canvas, border: `1px solid ${COR.borderSoft}`, borderRadius: '2px', padding: '2px 7px' }} title={`${e.modo === 'todos' ? 'todos aprovam' : 'basta um'}${e.prazo_horas ? ` · ${e.prazo_horas} h` : ''}${e.escalar_para ? ` · escala para ${nomeDe(e.escalar_para)}` : ''}`}>
+                                    <span style={{ background: COR.canvas, border: `1px solid ${COR.borderSoft}`, borderRadius: '8px', padding: '2px 7px' }} title={`${e.modo === 'todos' ? 'todos aprovam' : 'basta um'}${e.prazo_horas ? ` · ${e.prazo_horas} h` : ''}${e.escalar_para ? ` · escala para ${nomeDe(e.escalar_para)}` : ''}`}>
                                         <strong>{e.nome}</strong>: {(e.aprovadores || []).map(nomeDe).join(', ')}
                                     </span>
                                 </span>

@@ -120,11 +120,11 @@ export default function FichaCliente({
   };
 
   const campo: React.CSSProperties = {
-    width: '100%', padding: '9px 11px', border: '1px solid var(--crm-border, #D5D7DA)',
-    borderRadius: '2px', fontSize: '13.5px', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit'
+    width: '100%', padding: '9px 11px', border: '1px solid var(--crm-border, #DADCE0)',
+    borderRadius: '8px', fontSize: '13.5px', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit'
   };
-  const rotulo: React.CSSProperties = { display: 'block', fontSize: '12px', color: '#5B738B', marginBottom: '5px', fontWeight: 600 };
-  const seccao: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#8996A3', letterSpacing: '0.5px', margin: '24px 0 10px' };
+  const rotulo: React.CSSProperties = { display: 'block', fontSize: '12px', color: '#444746', marginBottom: '5px', fontWeight: 600 };
+  const seccao: React.CSSProperties = { fontSize: '11px', fontWeight: 700, color: '#747775', letterSpacing: '0.5px', margin: '24px 0 10px' };
 
   // Campos ainda por preencher — ditos à cabeça, para se saber o que falta.
   const emFalta = [
@@ -142,31 +142,31 @@ export default function FichaCliente({
         onClick={e => e.stopPropagation()}
         style={{
           width: '100%', maxWidth: '560px', maxHeight: '90vh', background: 'white',
-          borderRadius: '2px', display: 'flex', flexDirection: 'column', overflow: 'hidden'
+          borderRadius: '8px', display: 'flex', flexDirection: 'column', overflow: 'hidden'
         }}
       >
         <div style={{
-          padding: '0 10px 0 20px', height: '58px', flexShrink: 0, background: '#F5F6F7',
-          borderBottom: '1px solid #D5D7DA', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px'
+          padding: '0 10px 0 20px', height: '58px', flexShrink: 0, background: '#F1F3F4',
+          borderBottom: '1px solid #DADCE0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px'
         }}>
-          <span style={{ fontWeight: 700, color: '#1D2D3E', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span style={{ fontWeight: 700, color: '#1F1F1F', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {aCarregar ? 'A carregar...' : form.nome || 'Ficha do cliente'}
           </span>
           <button onClick={onFechar} title="Fechar"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '34px', height: '34px', flexShrink: 0, background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px', cursor: 'pointer', color: '#5B738B' }}>
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '34px', height: '34px', flexShrink: 0, background: 'white', border: '1px solid #DADCE0', borderRadius: '8px', cursor: 'pointer', color: '#444746' }}>
             <X size={17} />
           </button>
         </div>
 
         <div style={{ flex: 1, overflowY: 'auto', padding: '20px', wordBreak: 'break-word' }}>
           {erro && (
-            <div style={{ display: 'flex', gap: '8px', padding: '11px', background: '#F6DEDE', color: '#BB0000', borderRadius: '2px', fontSize: '13px', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', gap: '8px', padding: '11px', background: '#F9DEDC', color: '#B3261E', borderRadius: '8px', fontSize: '13px', marginBottom: '16px' }}>
               <AlertCircle size={16} style={{ flexShrink: 0 }} /> {erro}
             </div>
           )}
 
           {emFalta.length > 0 && !aCarregar && (
-            <div style={{ padding: '11px 13px', background: '#FCEFDD', color: '#8A4B0B', borderRadius: '2px', fontSize: '12.5px', marginBottom: '18px', lineHeight: 1.55 }}>
+            <div style={{ padding: '11px 13px', background: '#FCEFDD', color: '#8A4B0B', borderRadius: '8px', fontSize: '12.5px', marginBottom: '18px', lineHeight: 1.55 }}>
               Falta preencher: <b>{emFalta.join(', ')}</b>. Sem email este cliente fica de fora das campanhas.
             </div>
           )}
@@ -182,7 +182,7 @@ export default function FichaCliente({
                   <label style={rotulo}><Mail size={11} style={{ verticalAlign: '-1px' }} /> Email</label>
                   <input value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
                     placeholder="nome@empresa.ao"
-                    style={{ ...campo, borderColor: form.email ? '#D5D7DA' : '#d6a93b' }} />
+                    style={{ ...campo, borderColor: form.email ? '#DADCE0' : '#d6a93b' }} />
                 </div>
                 <div>
                   <label style={rotulo}><Phone size={11} style={{ verticalAlign: '-1px' }} /> Telefone</label>
@@ -209,20 +209,20 @@ export default function FichaCliente({
                     <button key={et.id} onClick={() => alternar(et.nome)}
                       title={ativa ? 'Clique para tirar' : 'Clique para pôr'}
                       style={{
-                        padding: '4px 11px', borderRadius: '2px', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
-                        background: ativa ? et.cor : 'white', color: ativa ? 'white' : '#5B738B',
-                        border: `1px solid ${ativa ? et.cor : '#D5D7DA'}`
+                        padding: '4px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
+                        background: ativa ? et.cor : 'white', color: ativa ? 'white' : '#444746',
+                        border: `1px solid ${ativa ? et.cor : '#DADCE0'}`
                       }}>
                       {et.nome}
                     </button>
                   );
                 })}
                 {postas.filter(t => !etiquetas.some(e => mesma(e.nome, t))).map(t => (
-                  <span key={t} style={{ padding: '4px 11px', borderRadius: '2px', fontSize: '12px', fontWeight: 600, background: '#fef3c7', color: '#8A4B0B', border: '1px dashed #d6a93b' }}>{t}</span>
+                  <span key={t} style={{ padding: '4px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 600, background: '#fef3c7', color: '#8A4B0B', border: '1px dashed #d6a93b' }}>{t}</span>
                 ))}
                 {!novaAberta && (
                   <button onClick={() => setNovaAberta(true)}
-                    style={{ padding: '4px 11px', borderRadius: '2px', fontSize: '12px', cursor: 'pointer', background: 'white', color: '#0E5A6B', border: '1px dashed #0E5A6B', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    style={{ padding: '4px 11px', borderRadius: '8px', fontSize: '12px', cursor: 'pointer', background: 'white', color: '#0B57D0', border: '1px dashed #0B57D0', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     <Plus size={12} /> Nova
                   </button>
                 )}
@@ -233,7 +233,7 @@ export default function FichaCliente({
                     onKeyDown={e => { if (e.key === 'Enter') criarEtiqueta(); if (e.key === 'Escape') { setNovaAberta(false); setNova(''); } }}
                     placeholder="nome da etiqueta" style={{ ...campo, padding: '6px 9px', fontSize: '12.5px' }} />
                   <button onClick={criarEtiqueta} disabled={!nova.trim()}
-                    style={{ padding: '6px 12px', background: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}>
+                    style={{ padding: '6px 12px', background: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}>
                     Criar
                   </button>
                 </div>
@@ -244,12 +244,12 @@ export default function FichaCliente({
                   <div style={seccao}>NEGÓCIOS</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
                     {ficha.negocios.map((n: any) => (
-                      <div key={n.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', border: '1px solid #E7E9EB', borderRadius: '2px', padding: '9px 12px' }}>
-                        <span style={{ flex: 1, fontSize: '13px', color: '#1D2D3E', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div key={n.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', border: '1px solid #E8EAED', borderRadius: '8px', padding: '9px 12px' }}>
+                        <span style={{ flex: 1, fontSize: '13px', color: '#1F1F1F', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {n.titulo || 'Negócio sem título'}
                         </span>
-                        {!!n.valor && <span style={{ fontSize: '12.5px', color: '#5B738B', whiteSpace: 'nowrap' }}>{kwanza(n.valor)}</span>}
-                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 9px', borderRadius: '2px', color: 'white', background: CORES_FASE[n.fase] || '#8996A3', whiteSpace: 'nowrap' }}>
+                        {!!n.valor && <span style={{ fontSize: '12.5px', color: '#444746', whiteSpace: 'nowrap' }}>{kwanza(n.valor)}</span>}
+                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 9px', borderRadius: '8px', color: 'white', background: CORES_FASE[n.fase] || '#747775', whiteSpace: 'nowrap' }}>
                           {n.fase}
                         </span>
                       </div>
@@ -259,18 +259,18 @@ export default function FichaCliente({
               )}
 
               <div style={seccao}>HISTÓRICO</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12.5px', color: '#5B738B' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12.5px', color: '#444746' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-                  <Briefcase size={13} color="#8996A3" /> Cliente desde {dataCurta(ficha?.cliente?.criado_em)}
+                  <Briefcase size={13} color="#747775" /> Cliente desde {dataCurta(ficha?.cliente?.criado_em)}
                 </div>
                 {ficha?.conversa ? (
                   <button onClick={() => irPara('wa', { conversa: ficha.conversa.id })}
-                    style={{ display: 'flex', alignItems: 'center', gap: '9px', background: 'none', border: 'none', color: '#0E5A6B', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer', padding: 0 }}>
+                    style={{ display: 'flex', alignItems: 'center', gap: '9px', background: 'none', border: 'none', color: '#0B57D0', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer', padding: 0 }}>
                     <MessageSquare size={13} /> Abrir a conversa de WhatsApp
                   </button>
                 ) : (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-                    <MessageSquare size={13} color="#8996A3" /> Ainda não há conversa de WhatsApp
+                    <MessageSquare size={13} color="#747775" /> Ainda não há conversa de WhatsApp
                   </div>
                 )}
               </div>
@@ -278,16 +278,16 @@ export default function FichaCliente({
           )}
         </div>
 
-        <div style={{ padding: '14px 20px', borderTop: '1px solid #D5D7DA', display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+        <div style={{ padding: '14px 20px', borderTop: '1px solid #DADCE0', display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
           <button onClick={guardar} disabled={aGuardar || aCarregar}
-            style={{ padding: '10px 18px', background: '#0E5A6B', color: 'white', border: 'none', borderRadius: '2px', fontWeight: 600, fontSize: '13.5px', cursor: aGuardar ? 'wait' : 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
+            style={{ padding: '10px 18px', background: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 600, fontSize: '13.5px', cursor: aGuardar ? 'wait' : 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
             {aGuardar ? <Loader2 size={15} className="spin" /> : <Check size={15} />} Guardar
           </button>
           <button onClick={onFechar}
-            style={{ padding: '10px 16px', background: 'white', color: '#5B738B', border: '1px solid #D5D7DA', borderRadius: '2px', fontSize: '13.5px', cursor: 'pointer' }}>
+            style={{ padding: '10px 16px', background: 'white', color: '#444746', border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '13.5px', cursor: 'pointer' }}>
             Fechar
           </button>
-          {guardado && <span style={{ fontSize: '13px', color: '#107E3E', fontWeight: 600 }}>Guardado.</span>}
+          {guardado && <span style={{ fontSize: '13px', color: '#146C2E', fontWeight: 600 }}>Guardado.</span>}
         </div>
       </div>
       <style>{`.spin { animation: spin 1s linear infinite; } @keyframes spin { 100% { transform: rotate(360deg); } }`}</style>

@@ -32,8 +32,8 @@ const nodeTypes = {
 };
 
 const defaultEdgeOptions = {
-  markerEnd: { type: MarkerType.ArrowClosed, color: '#94a3b8', width: 18, height: 18 },
-  style: { stroke: '#94a3b8', strokeWidth: 2 }
+  markerEnd: { type: MarkerType.ArrowClosed, color: '#80868b', width: 18, height: 18 },
+  style: { stroke: '#80868b', strokeWidth: 2 }
 };
 
 // Persiste o zoom/posição do canvas por automação — tal como o n8n, ao voltar
@@ -245,13 +245,13 @@ function CanvasInner({ automation, automations, onSave }: AutomationCanvasProps)
           minZoom={0.1}
           maxZoom={2}
         >
-          <Background gap={18} color="#e2e8f0" />
+          <Background gap={18} color="#e3e3e3" />
           {/* Os controlos de origem do React Flow ficavam minúsculos e os ícones
               saíam como quadrados pretos (a folha de estilo dele pinta o interior
               de qualquer SVG). Usamos os nossos, com nome à frente. */}
-          <MiniMap pannable zoomable style={{ background: '#f8fafc' }} />
+          <MiniMap pannable zoomable style={{ background: '#f8f9fa' }} />
         </ReactFlow>
-        <style>{`.no-em-simulacao { outline: 3px solid #0E5A6B; outline-offset: 3px; border-radius: 12px; }`}</style>
+        <style>{`.no-em-simulacao { outline: 3px solid #0B57D0; outline-offset: 3px; border-radius: 12px; }`}</style>
 
         <NodePalette onAddNode={handleAddNode} />
 
@@ -264,7 +264,7 @@ function CanvasInner({ automation, automations, onSave }: AutomationCanvasProps)
           <button
             onClick={() => zoomTo(Math.max(0.1, Math.round((zoom - 0.1) * 10) / 10))}
             title="Reduzir zoom"
-            style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#475569', padding: '2px' }}
+            style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#444746', padding: '2px' }}
           >
             <Minus size={14} />
           </button>
@@ -281,7 +281,7 @@ function CanvasInner({ automation, automations, onSave }: AutomationCanvasProps)
           <button
             onClick={() => zoomTo(Math.min(2, Math.round((zoom + 0.1) * 10) / 10))}
             title="Aumentar zoom"
-            style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#475569', padding: '2px' }}
+            style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#444746', padding: '2px' }}
           >
             <Plus size={14} />
           </button>
@@ -289,21 +289,21 @@ function CanvasInner({ automation, automations, onSave }: AutomationCanvasProps)
           <button
             onClick={() => zoomTo(1)}
             title="Repor o zoom a 100%"
-            style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#475569', padding: '2px', borderLeft: '1px solid var(--odoo-border)', paddingLeft: '8px' }}
+            style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#444746', padding: '2px', borderLeft: '1px solid var(--odoo-border)', paddingLeft: '8px' }}
           >
             <RotateCcw size={13} />
           </button>
           <button
             onClick={() => fitView({ padding: 0.2, duration: 300 })}
             title="Mostrar o fluxo inteiro no ecrã"
-            style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', cursor: 'pointer', color: '#0E5A6B', fontSize: '12px', fontWeight: 600, padding: '2px 4px', borderLeft: '1px solid var(--odoo-border)', paddingLeft: '8px' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', cursor: 'pointer', color: '#0B57D0', fontSize: '12px', fontWeight: 600, padding: '2px 4px', borderLeft: '1px solid var(--odoo-border)', paddingLeft: '8px' }}
           >
             <Maximize2 size={13} /> Ver tudo
           </button>
           <button
             onClick={handleAutoLayout}
             title="Arrumar os blocos em colunas, a partir do gatilho"
-            style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', cursor: 'pointer', color: '#0E5A6B', fontSize: '12px', fontWeight: 600, padding: '2px 4px', borderLeft: '1px solid var(--odoo-border)', paddingLeft: '8px' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', cursor: 'pointer', color: '#0B57D0', fontSize: '12px', fontWeight: 600, padding: '2px 4px', borderLeft: '1px solid var(--odoo-border)', paddingLeft: '8px' }}
           >
             <LayoutGrid size={13} /> Organizar
           </button>
@@ -315,8 +315,8 @@ function CanvasInner({ automation, automations, onSave }: AutomationCanvasProps)
           style={{
             position: 'absolute', top: 16, right: (selectedNode ? 336 : 16) + 108, zIndex: 10,
             display: 'flex', alignItems: 'center', gap: '6px',
-            padding: '8px 14px', backgroundColor: simuladorAberto ? '#0E5A6B' : 'white',
-            color: simuladorAberto ? 'white' : '#0E5A6B', border: '1px solid #0E5A6B',
+            padding: '8px 14px', backgroundColor: simuladorAberto ? '#0B57D0' : 'white',
+            color: simuladorAberto ? 'white' : '#0B57D0', border: '1px solid #0B57D0',
             borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px', transition: 'right 0.15s'
           }}
         >

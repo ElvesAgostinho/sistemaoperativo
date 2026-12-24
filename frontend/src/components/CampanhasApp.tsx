@@ -8,8 +8,8 @@ import {
 type TipoApi = 'oficial' | 'nao_oficial';
 
 const TIPO_INFO: Record<TipoApi, { label: string; curto: string; color: string; bg: string }> = {
-    oficial: { label: 'API Oficial (Meta)', curto: 'Oficial', color: '#107E3E', bg: '#DCEEE2' },
-    nao_oficial: { label: 'API Não Oficial (QR Code)', curto: 'Não oficial', color: '#0E5A6B', bg: '#E1EEF0' },
+    oficial: { label: 'API Oficial (Meta)', curto: 'Oficial', color: '#146C2E', bg: '#E6F4EA' },
+    nao_oficial: { label: 'API Não Oficial (QR Code)', curto: 'Não oficial', color: '#0B57D0', bg: '#D3E3FD' },
 };
 
 const API = import.meta.env.VITE_API_URL;
@@ -19,13 +19,13 @@ const authFetch = (url: string, options: any = {}) => {
 };
 
 const ESTADO_INFO: Record<string, { label: string; color: string; bg: string }> = {
-    Rascunho: { label: 'Rascunho', color: '#5B738B', bg: '#E7E9EB' },
-    Agendada: { label: 'Agendada', color: '#0E5A6B', bg: '#E1EEF0' },
-    Em_Execucao: { label: 'Em Execução', color: '#107E3E', bg: '#DCEEE2' },
+    Rascunho: { label: 'Rascunho', color: '#444746', bg: '#E8EAED' },
+    Agendada: { label: 'Agendada', color: '#0B57D0', bg: '#D3E3FD' },
+    Em_Execucao: { label: 'Em Execução', color: '#146C2E', bg: '#E6F4EA' },
     Pausada: { label: 'Pausada', color: '#92400e', bg: '#fef3c7' },
-    Concluida: { label: 'Concluída', color: '#107E3E', bg: '#DCEEE2' },
-    Cancelada: { label: 'Cancelada', color: '#BB0000', bg: '#F6DEDE' },
-    Com_Erro: { label: 'Com Erro', color: '#BB0000', bg: '#F6DEDE' },
+    Concluida: { label: 'Concluída', color: '#146C2E', bg: '#E6F4EA' },
+    Cancelada: { label: 'Cancelada', color: '#B3261E', bg: '#F9DEDC' },
+    Com_Erro: { label: 'Com Erro', color: '#B3261E', bg: '#F9DEDC' },
 };
 
 function extrairVariaveis(components: any[]): number {
@@ -78,28 +78,28 @@ export default function CampanhasApp({ onNavigate }: { onNavigate: (v: 'chats' |
     const campanhasFiltradas = campanhas.filter(c => (c.tipo_api || 'oficial') === aba);
 
     return (
-        <div style={{ display: 'flex', height: '100%', width: '100%', backgroundColor: '#F5F6F7' }}>
-            <div style={{ width: '30%', minWidth: '320px', borderRight: '1px solid #D5D7DA', display: 'flex', flexDirection: 'column', backgroundColor: 'white' }}>
-                <div style={{ padding: '10px 16px', backgroundColor: '#F5F6F7', display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '59px', borderBottom: '1px solid #D5D7DA' }}>
-                    <div style={{ fontWeight: 600, color: '#1D2D3E', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Megaphone size={20} color="#0E5A6B" /> Campanhas
+        <div style={{ display: 'flex', height: '100%', width: '100%', backgroundColor: '#F1F3F4' }}>
+            <div style={{ width: '30%', minWidth: '320px', borderRight: '1px solid #DADCE0', display: 'flex', flexDirection: 'column', backgroundColor: 'white' }}>
+                <div style={{ padding: '10px 16px', backgroundColor: '#F1F3F4', display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '59px', borderBottom: '1px solid #DADCE0' }}>
+                    <div style={{ fontWeight: 600, color: '#1F1F1F', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Megaphone size={20} color="#0B57D0" /> Campanhas
                     </div>
                     <div style={{ display: 'flex', gap: '16px', color: '#54656f' }}>
                         <span title="Conversas"><MessagesSquare size={20} style={{ cursor: 'pointer' }} onClick={() => onNavigate('chats')} /></span>
                         <span title="Grupos"><Users size={20} style={{ cursor: 'pointer' }} onClick={() => onNavigate('groups')} /></span>
-                        <span title="Campanhas"><Megaphone size={20} style={{ cursor: 'pointer', color: '#0E5A6B' }} onClick={() => onNavigate('campaigns')} /></span>
+                        <span title="Campanhas"><Megaphone size={20} style={{ cursor: 'pointer', color: '#0B57D0' }} onClick={() => onNavigate('campaigns')} /></span>
                         <span title="Configurações de Canais"><Settings size={20} style={{ cursor: 'pointer' }} onClick={() => onNavigate('settings')} /></span>
                     </div>
                 </div>
 
-                <div style={{ display: 'flex', borderBottom: '1px solid #D5D7DA' }}>
+                <div style={{ display: 'flex', borderBottom: '1px solid #DADCE0' }}>
                     {(Object.keys(TIPO_INFO) as TipoApi[]).map(t => (
                         <button key={t} onClick={() => { setAba(t); setAtiva(null); setShowWizard(false); }}
                             style={{
                                 flex: 1, padding: '10px 8px', border: 'none', cursor: 'pointer', fontSize: '12.5px', fontWeight: 700,
-                                background: aba === t ? 'white' : '#F5F6F7',
-                                color: aba === t ? '#0E5A6B' : '#5B738B',
-                                borderBottom: aba === t ? '2px solid #0E5A6B' : '2px solid transparent',
+                                background: aba === t ? 'white' : '#F1F3F4',
+                                color: aba === t ? '#0B57D0' : '#444746',
+                                borderBottom: aba === t ? '2px solid #0B57D0' : '2px solid transparent',
                             }}>
                             {TIPO_INFO[t].curto}
                         </button>
@@ -107,10 +107,10 @@ export default function CampanhasApp({ onNavigate }: { onNavigate: (v: 'chats' |
                 </div>
 
                 <div style={{ padding: '10px', borderBottom: '1px solid #f2f2f2' }}>
-                    <button onClick={() => { setAtiva(null); setShowWizard(true); }} style={{ width: '100%', padding: '9px', borderRadius: '2px', border: 'none', background: '#0E5A6B', color: 'white', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <button onClick={() => { setAtiva(null); setShowWizard(true); }} style={{ width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: '#0B57D0', color: 'white', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                         <Plus size={15} /> Nova Campanha
                     </button>
-                    <p style={{ fontSize: '11.5px', color: '#5B738B', margin: '8px 2px 0', lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '11.5px', color: '#444746', margin: '8px 2px 0', lineHeight: 1.5 }}>
                         {aba === 'oficial'
                             ? 'Envio em massa com templates oficiais aprovados pela Meta — respeita as regras de envio fora da janela de 24h.'
                             : 'Texto livre pelo número ligado por QR Code, sem modelos nem aprovações. Envio lento e com pausas para reduzir o risco de bloqueio.'}
@@ -118,9 +118,9 @@ export default function CampanhasApp({ onNavigate }: { onNavigate: (v: 'chats' |
                 </div>
 
                 <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-                    {loading && <div style={{ padding: '20px', color: '#5B738B', fontSize: '13px' }}>A carregar...</div>}
+                    {loading && <div style={{ padding: '20px', color: '#444746', fontSize: '13px' }}>A carregar...</div>}
                     {!loading && campanhasFiltradas.length === 0 && (
-                        <div style={{ padding: '20px', color: '#5B738B', fontSize: '13px', textAlign: 'center' }}>
+                        <div style={{ padding: '20px', color: '#444746', fontSize: '13px', textAlign: 'center' }}>
                             Nenhuma campanha {aba === 'oficial' ? 'oficial' : 'não oficial'} ainda.
                         </div>
                     )}
@@ -128,12 +128,12 @@ export default function CampanhasApp({ onNavigate }: { onNavigate: (v: 'chats' |
                         const info = ESTADO_INFO[c.estado] || ESTADO_INFO.Rascunho;
                         return (
                             <div key={c.id} onClick={() => { setShowWizard(false); setAtiva(c); }}
-                                style={{ padding: '12px 16px', cursor: 'pointer', borderBottom: '1px solid #f2f2f2', backgroundColor: ativa?.id === c.id ? '#F5F6F7' : 'white' }}>
+                                style={{ padding: '12px 16px', cursor: 'pointer', borderBottom: '1px solid #f2f2f2', backgroundColor: ativa?.id === c.id ? '#F1F3F4' : 'white' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <span style={{ fontSize: '14px', fontWeight: 600, color: '#1D2D3E' }}>{c.nome}</span>
-                                    <span style={{ fontSize: '10.5px', fontWeight: 700, color: info.color, background: info.bg, padding: '3px 8px', borderRadius: '2px' }}>{info.label}</span>
+                                    <span style={{ fontSize: '14px', fontWeight: 600, color: '#1F1F1F' }}>{c.nome}</span>
+                                    <span style={{ fontSize: '10.5px', fontWeight: 700, color: info.color, background: info.bg, padding: '3px 8px', borderRadius: '8px' }}>{info.label}</span>
                                 </div>
-                                <div style={{ fontSize: '12px', color: '#5B738B', marginTop: '4px' }}>
+                                <div style={{ fontSize: '12px', color: '#444746', marginTop: '4px' }}>
                                     {c.metricas?.total || 0} destinatários · {c.metricas?.entregue + c.metricas?.lida || 0} entregues
                                 </div>
                             </div>
@@ -148,9 +148,9 @@ export default function CampanhasApp({ onNavigate }: { onNavigate: (v: 'chats' |
                 ) : ativa ? (
                     <CampanhaDetail campanha={ativa} onAcao={acao} onEliminar={eliminar} onVoltar={() => setAtiva(null)} onRefresh={fetchCampanhas} />
                 ) : (
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#5B738B' }}>
-                        <div style={{ backgroundColor: '#F5F6F7', padding: '24px', borderRadius: '50%', marginBottom: '24px' }}>
-                            <Megaphone size={64} color="#0E5A6B" />
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#444746' }}>
+                        <div style={{ backgroundColor: '#F1F3F4', padding: '24px', borderRadius: '50%', marginBottom: '24px' }}>
+                            <Megaphone size={64} color="#0B57D0" />
                         </div>
                         <h2 style={{ fontWeight: 300, color: '#41525d', fontSize: '28px', marginBottom: '16px' }}>
                             Campanhas {aba === 'oficial' ? 'pela API Oficial' : 'pela API Não Oficial'}
@@ -194,12 +194,12 @@ function CampanhaDetail({ campanha, onAcao, onEliminar, onVoltar, onRefresh }: {
 
     return (
         <>
-            <div style={{ padding: '12px 20px', backgroundColor: '#F5F6F7', borderBottom: '1px solid #D5D7DA', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ padding: '12px 20px', backgroundColor: '#F1F3F4', borderBottom: '1px solid #DADCE0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button onClick={onVoltar} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#54656f' }}><ChevronLeft size={20} /></button>
                     <div>
-                        <div style={{ fontWeight: 600, color: '#1D2D3E', fontSize: '15px' }}>{detalhe.nome}</div>
-                        <div style={{ fontSize: '12px', color: '#5B738B' }}>
+                        <div style={{ fontWeight: 600, color: '#1F1F1F', fontSize: '15px' }}>{detalhe.nome}</div>
+                        <div style={{ fontSize: '12px', color: '#444746' }}>
                             {detalhe.tipo_api === 'nao_oficial' ? TIPO_INFO.nao_oficial.curto : (detalhe.template_name || TIPO_INFO.oficial.curto)}
                             {' · '}<span style={{ color: info.color, fontWeight: 700 }}>{info.label}</span>
                         </div>
@@ -207,51 +207,51 @@ function CampanhaDetail({ campanha, onAcao, onEliminar, onVoltar, onRefresh }: {
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
                     {['Rascunho', 'Pausada'].includes(detalhe.estado) && (
-                        <button onClick={() => onAcao(campanha.id, 'iniciar')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '2px', border: 'none', background: '#0E5A6B', color: 'white', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}><Play size={14} /> {detalhe.estado === 'Pausada' ? 'Retomar' : 'Iniciar'}</button>
+                        <button onClick={() => onAcao(campanha.id, 'iniciar')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '8px', border: 'none', background: '#0B57D0', color: 'white', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}><Play size={14} /> {detalhe.estado === 'Pausada' ? 'Retomar' : 'Iniciar'}</button>
                     )}
                     {['Agendada', 'Em_Execucao'].includes(detalhe.estado) && (
-                        <button onClick={() => onAcao(campanha.id, 'pausar')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '2px', border: '1px solid #D5D7DA', background: 'white', color: '#92400e', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}><Pause size={14} /> Pausar</button>
+                        <button onClick={() => onAcao(campanha.id, 'pausar')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '8px', border: '1px solid #DADCE0', background: 'white', color: '#92400e', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}><Pause size={14} /> Pausar</button>
                     )}
                     {!['Concluida', 'Cancelada'].includes(detalhe.estado) && (
-                        <button onClick={() => onAcao(campanha.id, 'cancelar')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '2px', border: '1px solid #fecaca', background: 'white', color: '#BB0000', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}><Ban size={14} /> Cancelar</button>
+                        <button onClick={() => onAcao(campanha.id, 'cancelar')} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '8px', border: '1px solid #fecaca', background: 'white', color: '#B3261E', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}><Ban size={14} /> Cancelar</button>
                     )}
-                    <button onClick={() => onEliminar(campanha.id)} title="Eliminar" style={{ padding: '8px', borderRadius: '2px', border: '1px solid #D5D7DA', background: 'white', color: '#BB0000', cursor: 'pointer' }}><Trash2 size={14} /></button>
+                    <button onClick={() => onEliminar(campanha.id)} title="Eliminar" style={{ padding: '8px', borderRadius: '8px', border: '1px solid #DADCE0', background: 'white', color: '#B3261E', cursor: 'pointer' }}><Trash2 size={14} /></button>
                 </div>
             </div>
 
             <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '20px', backgroundColor: '#f7f8fa' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '12px', marginBottom: '18px' }}>
                     {[
-                        { label: 'Total', valor: m.total, icon: Users, cor: '#1D2D3E' },
-                        { label: 'Enviadas', valor: m.enviada, icon: Send, cor: '#0E5A6B' },
-                        { label: 'Entregues', valor: m.entregue, icon: CheckCheck, cor: '#107E3E' },
-                        { label: 'Lidas', valor: m.lida, icon: Eye, cor: '#107E3E' },
-                        { label: 'Respondidas', valor: m.respondida, icon: MessageSquare, cor: '#0E5A6B' },
-                        { label: 'Falharam', valor: m.falhou, icon: AlertTriangle, cor: '#BB0000' },
+                        { label: 'Total', valor: m.total, icon: Users, cor: '#1F1F1F' },
+                        { label: 'Enviadas', valor: m.enviada, icon: Send, cor: '#0B57D0' },
+                        { label: 'Entregues', valor: m.entregue, icon: CheckCheck, cor: '#146C2E' },
+                        { label: 'Lidas', valor: m.lida, icon: Eye, cor: '#146C2E' },
+                        { label: 'Respondidas', valor: m.respondida, icon: MessageSquare, cor: '#0B57D0' },
+                        { label: 'Falharam', valor: m.falhou, icon: AlertTriangle, cor: '#B3261E' },
                     ].map(k => (
-                        <div key={k.label} style={{ background: 'white', borderRadius: '2px', border: '1px solid #D5D7DA', padding: '14px' }}>
+                        <div key={k.label} style={{ background: 'white', borderRadius: '8px', border: '1px solid #DADCE0', padding: '14px' }}>
                             <k.icon size={16} color={k.cor} />
-                            <div style={{ fontSize: '22px', fontWeight: 700, color: '#1D2D3E', marginTop: '6px' }}>{k.valor ?? 0}</div>
-                            <div style={{ fontSize: '11px', color: '#8996A3', fontWeight: 600, textTransform: 'uppercase' }}>{k.label}</div>
+                            <div style={{ fontSize: '22px', fontWeight: 700, color: '#1F1F1F', marginTop: '6px' }}>{k.valor ?? 0}</div>
+                            <div style={{ fontSize: '11px', color: '#747775', fontWeight: 600, textTransform: 'uppercase' }}>{k.label}</div>
                         </div>
                     ))}
                 </div>
 
-                <div style={{ background: 'white', borderRadius: '2px', border: '1px solid #D5D7DA', overflow: 'hidden' }}>
+                <div style={{ background: 'white', borderRadius: '8px', border: '1px solid #DADCE0', overflow: 'hidden' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                         <thead>
-                            <tr style={{ background: '#F5F6F7' }}>
+                            <tr style={{ background: '#F1F3F4' }}>
                                 <th style={thStyle}>Contacto</th><th style={thStyle}>Telefone</th><th style={thStyle}>Estado</th><th style={thStyle}>Erro</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {destinatarios.length === 0 && <tr><td colSpan={4} style={{ padding: '24px', textAlign: 'center', color: '#8996A3' }}>Sem destinatários carregados.</td></tr>}
+                            {destinatarios.length === 0 && <tr><td colSpan={4} style={{ padding: '24px', textAlign: 'center', color: '#747775' }}>Sem destinatários carregados.</td></tr>}
                             {destinatarios.map((d: any) => (
-                                <tr key={d.id} style={{ borderTop: '1px solid #E7E9EB' }}>
+                                <tr key={d.id} style={{ borderTop: '1px solid #E8EAED' }}>
                                     <td style={tdStyle}>{d.nome || '—'}</td>
                                     <td style={tdStyle}>{d.telefone}</td>
                                     <td style={tdStyle}><EstadoDestBadge estado={d.estado} /></td>
-                                    <td style={{ ...tdStyle, color: '#BB0000', fontSize: '12px' }}>{d.erro || ''}</td>
+                                    <td style={{ ...tdStyle, color: '#B3261E', fontSize: '12px' }}>{d.erro || ''}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -262,21 +262,21 @@ function CampanhaDetail({ campanha, onAcao, onEliminar, onVoltar, onRefresh }: {
     );
 }
 
-const thStyle: React.CSSProperties = { padding: '10px 14px', textAlign: 'left', fontSize: '10.5px', fontWeight: 700, color: '#8996A3', textTransform: 'uppercase' };
+const thStyle: React.CSSProperties = { padding: '10px 14px', textAlign: 'left', fontSize: '10.5px', fontWeight: 700, color: '#747775', textTransform: 'uppercase' };
 const tdStyle: React.CSSProperties = { padding: '10px 14px' };
 
 const DEST_BADGE: Record<string, { color: string; bg: string }> = {
-    Pendente: { color: '#5B738B', bg: '#E7E9EB' },
-    Enviada: { color: '#0E5A6B', bg: '#E1EEF0' },
-    Entregue: { color: '#107E3E', bg: '#DCEEE2' },
-    Lida: { color: '#107E3E', bg: '#DCEEE2' },
-    Falhou: { color: '#BB0000', bg: '#F6DEDE' },
-    Respondida: { color: '#0E5A6B', bg: '#E1EEF0' },
+    Pendente: { color: '#444746', bg: '#E8EAED' },
+    Enviada: { color: '#0B57D0', bg: '#D3E3FD' },
+    Entregue: { color: '#146C2E', bg: '#E6F4EA' },
+    Lida: { color: '#146C2E', bg: '#E6F4EA' },
+    Falhou: { color: '#B3261E', bg: '#F9DEDC' },
+    Respondida: { color: '#0B57D0', bg: '#D3E3FD' },
 };
 
 function EstadoDestBadge({ estado }: { estado: string }) {
     const c = DEST_BADGE[estado] || DEST_BADGE.Pendente;
-    return <span style={{ fontSize: '11px', fontWeight: 700, color: c.color, background: c.bg, padding: '3px 9px', borderRadius: '2px' }}>{estado}</span>;
+    return <span style={{ fontSize: '11px', fontWeight: 700, color: c.color, background: c.bg, padding: '3px 9px', borderRadius: '8px' }}>{estado}</span>;
 }
 
 // ============================================================
@@ -467,18 +467,18 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
 
     return (
         <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', backgroundColor: '#f7f8fa' }}>
-            <div style={{ padding: '14px 24px', backgroundColor: 'white', borderBottom: '1px solid #D5D7DA', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ padding: '14px 24px', backgroundColor: 'white', borderBottom: '1px solid #DADCE0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                     {PASSOS.map((p, i) => (
                         <div key={p} style={{ display: 'flex', alignItems: 'center', gap: '6px', opacity: passo === i + 1 ? 1 : 0.4 }}>
-                            <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: passo > i + 1 ? '#0E5A6B' : passo === i + 1 ? '#1D2D3E' : '#D5D7DA', color: 'white', fontSize: '11px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: passo > i + 1 ? '#0B57D0' : passo === i + 1 ? '#1F1F1F' : '#DADCE0', color: 'white', fontSize: '11px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 {passo > i + 1 ? <Check size={12} /> : i + 1}
                             </div>
-                            <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#1D2D3E' }}>{p}</span>
+                            <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#1F1F1F' }}>{p}</span>
                         </div>
                     ))}
                 </div>
-                <button onClick={fecharAssistente} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B738B' }}><X size={20} /></button>
+                <button onClick={fecharAssistente} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#444746' }}><X size={20} /></button>
             </div>
 
             <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '28px', display: 'flex', justifyContent: 'center' }}>
@@ -495,11 +495,11 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                                 <div onClick={() => { setTipoApi('oficial'); setVelocidade(20); setPasso(1); }}
                                     style={tipoCardStyle(tipoApi === 'oficial', !temMeta)}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <BadgeCheck size={16} color="#107E3E" />
+                                        <BadgeCheck size={16} color="#146C2E" />
                                         <strong style={{ fontSize: '13.5px' }}>API Oficial (Meta)</strong>
-                                        {!temMeta && <span style={{ fontSize: '11px', color: '#BB0000' }}>sem canal ligado</span>}
+                                        {!temMeta && <span style={{ fontSize: '11px', color: '#B3261E' }}>sem canal ligado</span>}
                                     </div>
-                                    <p style={{ fontSize: '12.5px', color: '#5B738B', margin: '6px 0 0', lineHeight: 1.5 }}>
+                                    <p style={{ fontSize: '12.5px', color: '#444746', margin: '6px 0 0', lineHeight: 1.5 }}>
                                         Usa modelos aprovados pela Meta. Pode escrever a qualquer contacto, mesmo fora da
                                         janela de 24h, sem risco de bloqueio do número.
                                     </p>
@@ -507,11 +507,11 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                                 <div onClick={() => { setTipoApi('nao_oficial'); setVelocidade(8); setPasso(1); }}
                                     style={tipoCardStyle(tipoApi === 'nao_oficial', !canalEvolution)}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <QrCode size={16} color="#0E5A6B" />
+                                        <QrCode size={16} color="#0B57D0" />
                                         <strong style={{ fontSize: '13.5px' }}>API Não Oficial (QR Code)</strong>
-                                        {!canalEvolution && <span style={{ fontSize: '11px', color: '#BB0000' }}>sem número ligado</span>}
+                                        {!canalEvolution && <span style={{ fontSize: '11px', color: '#B3261E' }}>sem número ligado</span>}
                                     </div>
-                                    <p style={{ fontSize: '12.5px', color: '#5B738B', margin: '6px 0 0', lineHeight: 1.5 }}>
+                                    <p style={{ fontSize: '12.5px', color: '#444746', margin: '6px 0 0', lineHeight: 1.5 }}>
                                         Escreve a mensagem livremente, sem modelos nem aprovações. Usa o número ligado
                                         por QR Code — é uma conta normal do WhatsApp, por isso o envio é mais lento e
                                         com pausas, para reduzir o risco de bloqueio.
@@ -538,10 +538,10 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                         <div>
                             <h3 style={hStyle}>Mensagem a enviar</h3>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
-                                <span style={{ fontSize: '12px', color: '#5B738B', alignSelf: 'center', marginRight: '4px' }}>Inserir:</span>
+                                <span style={{ fontSize: '12px', color: '#444746', alignSelf: 'center', marginRight: '4px' }}>Inserir:</span>
                                 {['nome', 'empresa', 'telefone'].map(v => (
                                     <button key={v} onClick={() => inserirVariavel(v)}
-                                        style={{ padding: '5px 10px', borderRadius: '2px', border: '1px solid #D5D7DA', background: 'white', fontSize: '12px', fontWeight: 600, color: '#0E5A6B', cursor: 'pointer' }}>
+                                        style={{ padding: '5px 10px', borderRadius: '8px', border: '1px solid #DADCE0', background: 'white', fontSize: '12px', fontWeight: 600, color: '#0B57D0', cursor: 'pointer' }}>
                                         {'{{'}{v}{'}}'}
                                     </button>
                                 ))}
@@ -549,56 +549,56 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                             <textarea value={mensagemTexto} onChange={e => setMensagemTexto(e.target.value)} rows={7}
                                 placeholder={'Ex: Olá {{nome}}, temos uma promoção especial esta semana...'}
                                 style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.5 }} />
-                            <p style={{ fontSize: '12px', color: '#8996A3', margin: '8px 2px 0' }}>
+                            <p style={{ fontSize: '12px', color: '#747775', margin: '8px 2px 0' }}>
                                 As variáveis são substituídas por contacto. Se o contacto não tiver o campo preenchido,
                                 fica vazio — evite frases que fiquem estranhas sem ele.
                             </p>
 
-                            <div style={{ marginTop: '20px', paddingTop: '18px', borderTop: '1px solid #E7E9EB' }}>
-                                <label style={{ fontSize: '12px', fontWeight: 700, color: '#1D2D3E' }}>Anexar imagem, vídeo, áudio ou documento (opcional)</label>
+                            <div style={{ marginTop: '20px', paddingTop: '18px', borderTop: '1px solid #E8EAED' }}>
+                                <label style={{ fontSize: '12px', fontWeight: 700, color: '#1F1F1F' }}>Anexar imagem, vídeo, áudio ou documento (opcional)</label>
                                 {!media ? (
                                     <div style={{ marginTop: '10px' }}>
                                         <input type="file" accept="image/*,video/*,audio/*,application/pdf,.doc,.docx,.xls,.xlsx"
                                             disabled={aEnviarMedia}
                                             onChange={e => { const f = e.target.files?.[0]; if (f) anexarFicheiro(f); }}
                                             style={{ fontSize: '13px' }} />
-                                        {aEnviarMedia && <span style={{ fontSize: '12.5px', color: '#5B738B', marginLeft: '8px' }}>a carregar...</span>}
+                                        {aEnviarMedia && <span style={{ fontSize: '12.5px', color: '#444746', marginLeft: '8px' }}>a carregar...</span>}
                                     </div>
                                 ) : (
-                                    <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '12px', background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px', padding: '12px' }}>
-                                        {media.tipo === 'imagem' && <img src={media.url} alt="" style={{ width: '54px', height: '54px', objectFit: 'cover', borderRadius: '2px' }} />}
-                                        {media.tipo === 'video' && <video src={media.url} style={{ width: '54px', height: '54px', objectFit: 'cover', borderRadius: '2px' }} />}
-                                        {media.tipo === 'audio' && <Play size={22} color="#0E5A6B" />}
-                                        {media.tipo === 'documento' && <Paperclip size={22} color="#5B738B" />}
+                                    <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '12px', background: 'white', border: '1px solid #DADCE0', borderRadius: '8px', padding: '12px' }}>
+                                        {media.tipo === 'imagem' && <img src={media.url} alt="" style={{ width: '54px', height: '54px', objectFit: 'cover', borderRadius: '8px' }} />}
+                                        {media.tipo === 'video' && <video src={media.url} style={{ width: '54px', height: '54px', objectFit: 'cover', borderRadius: '8px' }} />}
+                                        {media.tipo === 'audio' && <Play size={22} color="#0B57D0" />}
+                                        {media.tipo === 'documento' && <Paperclip size={22} color="#444746" />}
                                         <div style={{ flex: 1, minWidth: 0 }}>
-                                            <div style={{ fontSize: '13px', fontWeight: 600, color: '#1D2D3E', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{media.nome}</div>
-                                            <div style={{ fontSize: '11.5px', color: '#8996A3', textTransform: 'capitalize' }}>{media.tipo}</div>
+                                            <div style={{ fontSize: '13px', fontWeight: 600, color: '#1F1F1F', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{media.nome}</div>
+                                            <div style={{ fontSize: '11.5px', color: '#747775', textTransform: 'capitalize' }}>{media.tipo}</div>
                                         </div>
                                         <button onClick={removerAnexo} title="Remover"
-                                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#BB0000' }}><Trash2 size={15} /></button>
+                                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#B3261E' }}><Trash2 size={15} /></button>
                                     </div>
                                 )}
                                 {media?.tipo === 'audio' && (
-                                    <p style={{ fontSize: '12px', color: '#8996A3', margin: '8px 2px 0', lineHeight: 1.5 }}>
+                                    <p style={{ fontSize: '12px', color: '#747775', margin: '8px 2px 0', lineHeight: 1.5 }}>
                                         O áudio chega como nota de voz. Como as notas de voz não levam legenda, o texto
                                         acima (se houver) é enviado numa mensagem separada, logo antes do áudio.
                                     </p>
                                 )}
                                 {media && media.tipo !== 'audio' && mensagemTexto.trim() && (
-                                    <p style={{ fontSize: '12px', color: '#8996A3', margin: '8px 2px 0' }}>
+                                    <p style={{ fontSize: '12px', color: '#747775', margin: '8px 2px 0' }}>
                                         O texto acima vai como legenda do ficheiro, numa só mensagem.
                                     </p>
                                 )}
-                                {erro && <p style={{ color: '#BB0000', fontSize: '12.5px', marginTop: '10px' }}>{erro}</p>}
+                                {erro && <p style={{ color: '#B3261E', fontSize: '12.5px', marginTop: '10px' }}>{erro}</p>}
                             </div>
 
                             {previewMensagem && (
                                 <div style={{ marginTop: '18px' }}>
-                                    <label style={{ fontSize: '12px', fontWeight: 700, color: '#1D2D3E' }}>
+                                    <label style={{ fontSize: '12px', fontWeight: 700, color: '#1F1F1F' }}>
                                         Pré-visualização{previewMensagem.contacto ? ` — como chega a ${previewMensagem.contacto}` : ''}
                                     </label>
-                                    <div style={{ marginTop: '8px', background: '#E1EEF0', border: '1px solid #D5D7DA', borderRadius: '2px', padding: '12px 14px', fontSize: '13.5px', color: '#1D2D3E', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
-                                        {previewMensagem.preview || <span style={{ color: '#8996A3' }}>(vazio)</span>}
+                                    <div style={{ marginTop: '8px', background: '#D3E3FD', border: '1px solid #DADCE0', borderRadius: '8px', padding: '12px 14px', fontSize: '13.5px', color: '#1F1F1F', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
+                                        {previewMensagem.preview || <span style={{ color: '#747775' }}>(vazio)</span>}
                                     </div>
                                 </div>
                             )}
@@ -608,15 +608,15 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                     {passoAtual === 'Modelo' && (
                         <div>
                             <h3 style={hStyle}>Escolha o modelo aprovado pela Meta</h3>
-                            {templates.length === 0 && <p style={{ color: '#8996A3', fontSize: '13px' }}>Nenhum modelo aprovado encontrado. Sincronize os modelos em WhatsApp → Configurações de Canais.</p>}
+                            {templates.length === 0 && <p style={{ color: '#747775', fontSize: '13px' }}>Nenhum modelo aprovado encontrado. Sincronize os modelos em WhatsApp → Configurações de Canais.</p>}
                             {templates.map((t: any) => (
                                 <div key={t.id} onClick={() => setTemplateSel(t)}
-                                    style={{ padding: '14px', borderRadius: '2px', border: `1.5px solid ${templateSel?.id === t.id ? '#0E5A6B' : '#D5D7DA'}`, background: templateSel?.id === t.id ? '#DCEEE2' : 'white', marginBottom: '10px', cursor: 'pointer' }}>
+                                    style={{ padding: '14px', borderRadius: '8px', border: `1.5px solid ${templateSel?.id === t.id ? '#0B57D0' : '#DADCE0'}`, background: templateSel?.id === t.id ? '#E6F4EA' : 'white', marginBottom: '10px', cursor: 'pointer' }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                                         <strong style={{ fontSize: '13.5px' }}>{t.name}</strong>
-                                        <span style={{ fontSize: '11px', color: '#5B738B' }}>{t.language} · {t.category}</span>
+                                        <span style={{ fontSize: '11px', color: '#444746' }}>{t.language} · {t.category}</span>
                                     </div>
-                                    <p style={{ fontSize: '12.5px', color: '#5B738B', marginTop: '6px', whiteSpace: 'pre-wrap' }}>{textoPreview(t.components)}</p>
+                                    <p style={{ fontSize: '12.5px', color: '#444746', marginTop: '6px', whiteSpace: 'pre-wrap' }}>{textoPreview(t.components)}</p>
                                 </div>
                             ))}
                         </div>
@@ -631,17 +631,17 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                             </div>
                             {publicoTipo === 'tags' && (
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
-                                    {tagsDisponiveis.length === 0 && <span style={{ fontSize: '12.5px', color: '#8996A3' }}>Nenhuma tag encontrada nos seus contactos.</span>}
+                                    {tagsDisponiveis.length === 0 && <span style={{ fontSize: '12.5px', color: '#747775' }}>Nenhuma tag encontrada nos seus contactos.</span>}
                                     {tagsDisponiveis.map(tag => (
                                         <button key={tag} onClick={() => setTagsSel(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag])}
                                             style={pillStyle(tagsSel.includes(tag))}>{tag}</button>
                                     ))}
                                 </div>
                             )}
-                            <div style={{ background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px', padding: '14px' }}>
-                                <strong style={{ fontSize: '20px', color: '#1D2D3E' }}>{previewPublico?.total ?? '...'}</strong> <span style={{ fontSize: '13px', color: '#5B738B' }}>contacto(s) vão receber esta campanha</span>
+                            <div style={{ background: 'white', border: '1px solid #DADCE0', borderRadius: '8px', padding: '14px' }}>
+                                <strong style={{ fontSize: '20px', color: '#1F1F1F' }}>{previewPublico?.total ?? '...'}</strong> <span style={{ fontSize: '13px', color: '#444746' }}>contacto(s) vão receber esta campanha</span>
                                 {(previewPublico?.amostra?.length || 0) > 0 && (
-                                    <p style={{ fontSize: '12px', color: '#8996A3', marginTop: '8px' }}>Ex: {previewPublico!.amostra.map(a => a.nome || a.telefone).join(', ')}{previewPublico!.total > 5 ? '...' : ''}</p>
+                                    <p style={{ fontSize: '12px', color: '#747775', marginTop: '8px' }}>Ex: {previewPublico!.amostra.map(a => a.nome || a.telefone).join(', ')}{previewPublico!.total > 5 ? '...' : ''}</p>
                                 )}
                             </div>
                         </div>
@@ -650,10 +650,10 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                     {passoAtual === 'Variáveis' && (
                         <div>
                             <h3 style={hStyle}>Variáveis do modelo</h3>
-                            {numVariaveis === 0 && <p style={{ color: '#8996A3', fontSize: '13px' }}>Este modelo não tem variáveis — a mensagem é enviada igual para todos.</p>}
+                            {numVariaveis === 0 && <p style={{ color: '#747775', fontSize: '13px' }}>Este modelo não tem variáveis — a mensagem é enviada igual para todos.</p>}
                             {Array.from({ length: numVariaveis }, (_, i) => String(i + 1)).map(pos => (
-                                <div key={pos} style={{ marginBottom: '14px', padding: '12px', border: '1px solid #D5D7DA', borderRadius: '2px', background: 'white' }}>
-                                    <label style={{ fontSize: '12px', fontWeight: 700, color: '#1D2D3E' }}>Variável {'{{'}{pos}{'}}'}</label>
+                                <div key={pos} style={{ marginBottom: '14px', padding: '12px', border: '1px solid #DADCE0', borderRadius: '8px', background: 'white' }}>
+                                    <label style={{ fontSize: '12px', fontWeight: 700, color: '#1F1F1F' }}>Variável {'{{'}{pos}{'}}'}</label>
                                     <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
                                         <select value={variaveis[pos]?.tipo || 'campo'} onChange={e => setVariaveis(v => ({ ...v, [pos]: { ...v[pos], tipo: e.target.value as any } }))} style={{ ...inputStyle, width: '140px' }}>
                                             <option value="campo">Campo do contacto</option>
@@ -685,11 +685,11 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                                 <input type="datetime-local" value={dataAgendada} onChange={e => setDataAgendada(e.target.value)} style={inputStyle} />
                             )}
                             <div style={{ marginTop: '16px' }}>
-                                <label style={{ fontSize: '12px', fontWeight: 700, color: '#1D2D3E' }}>Velocidade de envio (mensagens por minuto)</label>
+                                <label style={{ fontSize: '12px', fontWeight: 700, color: '#1F1F1F' }}>Velocidade de envio (mensagens por minuto)</label>
                                 <input type="number" min={1} max={tipoApi === 'nao_oficial' ? 12 : 200} value={velocidade}
                                     onChange={e => setVelocidade(Number(e.target.value))} style={{ ...inputStyle, marginTop: '8px', width: '140px' }} />
                                 {tipoApi === 'nao_oficial' && (
-                                    <p style={{ fontSize: '12px', color: '#8996A3', margin: '8px 2px 0', lineHeight: 1.5 }}>
+                                    <p style={{ fontSize: '12px', color: '#747775', margin: '8px 2px 0', lineHeight: 1.5 }}>
                                         Máximo de 12 por minuto nesta API, com pausas irregulares de alguns segundos entre
                                         cada mensagem. É propositado: ritmo constante e acelerado é o que faz o WhatsApp
                                         bloquear o número.
@@ -702,7 +702,7 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                     {passoAtual === 'Confirmação' && (
                         <div>
                             <h3 style={hStyle}>Confirmação</h3>
-                            <div style={{ background: 'white', border: '1px solid #D5D7DA', borderRadius: '2px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px' }}>
+                            <div style={{ background: 'white', border: '1px solid #DADCE0', borderRadius: '8px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px' }}>
                                 <div><strong>Campanha:</strong> {nome}</div>
                                 <div><strong>Envio por:</strong> {TIPO_INFO[tipoApi].label}</div>
                                 {tipoApi === 'oficial' ? (
@@ -713,12 +713,12 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                                 ) : (
                                     <div>
                                         <strong>Mensagem:</strong>
-                                        <div style={{ marginTop: '6px', background: '#F5F6F7', border: '1px solid #E7E9EB', borderRadius: '2px', padding: '10px 12px', whiteSpace: 'pre-wrap', fontSize: '13px' }}>
-                                            {mensagemTexto || <span style={{ color: '#8996A3' }}>(sem texto — só o ficheiro)</span>}
+                                        <div style={{ marginTop: '6px', background: '#F1F3F4', border: '1px solid #E8EAED', borderRadius: '8px', padding: '10px 12px', whiteSpace: 'pre-wrap', fontSize: '13px' }}>
+                                            {mensagemTexto || <span style={{ color: '#747775' }}>(sem texto — só o ficheiro)</span>}
                                         </div>
                                         {media && (
                                             <div style={{ marginTop: '8px', fontSize: '13px' }}>
-                                                <strong>Anexo:</strong> {media.nome} <span style={{ color: '#8996A3', textTransform: 'capitalize' }}>({media.tipo})</span>
+                                                <strong>Anexo:</strong> {media.nome} <span style={{ color: '#747775', textTransform: 'capitalize' }}>({media.tipo})</span>
                                             </div>
                                         )}
                                     </div>
@@ -736,14 +736,14 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                                     </div>
                                 </div>
                             )}
-                            {erro && <p style={{ color: '#BB0000', fontSize: '13px', marginTop: '12px' }}>{erro}</p>}
+                            {erro && <p style={{ color: '#B3261E', fontSize: '13px', marginTop: '12px' }}>{erro}</p>}
                         </div>
                     )}
                 </div>
             </div>
 
-            <div style={{ padding: '16px 28px', backgroundColor: 'white', borderTop: '1px solid #D5D7DA', display: 'flex', justifyContent: 'space-between' }}>
-                <button onClick={() => passo === 1 ? fecharAssistente() : setPasso(p => p - 1)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', borderRadius: '2px', border: '1px solid #D5D7DA', background: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+            <div style={{ padding: '16px 28px', backgroundColor: 'white', borderTop: '1px solid #DADCE0', display: 'flex', justifyContent: 'space-between' }}>
+                <button onClick={() => passo === 1 ? fecharAssistente() : setPasso(p => p - 1)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', borderRadius: '8px', border: '1px solid #DADCE0', background: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
                     <ChevronLeft size={15} /> {passo === 1 ? 'Cancelar' : 'Voltar'}
                 </button>
                 {passo < PASSOS.length ? (
@@ -753,12 +753,12 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
                                 <AlertTriangle size={14} color="#92400e" style={{ flexShrink: 0 }} /> {bloqueio}
                             </span>
                         )}
-                        <button onClick={() => setPasso(p => p + 1)} disabled={!podeAvancar()} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', borderRadius: '2px', border: 'none', background: podeAvancar() ? '#0E5A6B' : '#D5D7DA', color: 'white', cursor: podeAvancar() ? 'pointer' : 'not-allowed', fontSize: '13px', fontWeight: 600, flexShrink: 0 }}>
+                        <button onClick={() => setPasso(p => p + 1)} disabled={!podeAvancar()} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', borderRadius: '8px', border: 'none', background: podeAvancar() ? '#0B57D0' : '#DADCE0', color: 'white', cursor: podeAvancar() ? 'pointer' : 'not-allowed', fontSize: '13px', fontWeight: 600, flexShrink: 0 }}>
                             Continuar <ChevronRight size={15} />
                         </button>
                     </div>
                 ) : (
-                    <button onClick={criar} disabled={criando} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', borderRadius: '2px', border: 'none', background: '#0E5A6B', color: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+                    <button onClick={criar} disabled={criando} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', borderRadius: '8px', border: 'none', background: '#0B57D0', color: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
                         {criando ? 'A criar...' : (enviarAgora ? 'Criar e Enviar' : 'Criar e Agendar')}
                     </button>
                 )}
@@ -767,19 +767,19 @@ function NovaCampanhaWizard({ onClose, onCreated, tipoInicial }: { onClose: () =
     );
 }
 
-const hStyle: React.CSSProperties = { fontSize: '17px', fontWeight: 700, color: '#1D2D3E', marginBottom: '16px' };
-const inputStyle: React.CSSProperties = { width: '100%', padding: '10px 12px', borderRadius: '2px', border: '1px solid #D5D7DA', fontSize: '13.5px', fontFamily: 'inherit' };
+const hStyle: React.CSSProperties = { fontSize: '17px', fontWeight: 700, color: '#1F1F1F', marginBottom: '16px' };
+const inputStyle: React.CSSProperties = { width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #DADCE0', fontSize: '13.5px', fontFamily: 'inherit' };
 const pillStyle = (ativo: boolean): React.CSSProperties => ({
-    padding: '8px 14px', borderRadius: '2px', border: `1.5px solid ${ativo ? '#0E5A6B' : '#D5D7DA'}`,
-    background: ativo ? '#0E5A6B' : 'white', color: ativo ? 'white' : '#1D2D3E', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer'
+    padding: '8px 14px', borderRadius: '8px', border: `1.5px solid ${ativo ? '#0B57D0' : '#DADCE0'}`,
+    background: ativo ? '#0B57D0' : 'white', color: ativo ? 'white' : '#1F1F1F', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer'
 });
 const tipoCardStyle = (ativo: boolean, indisponivel: boolean): React.CSSProperties => ({
-    padding: '14px', borderRadius: '2px', cursor: 'pointer',
-    border: `1.5px solid ${ativo ? '#0E5A6B' : '#D5D7DA'}`,
-    background: ativo ? '#E1EEF0' : 'white',
+    padding: '14px', borderRadius: '8px', cursor: 'pointer',
+    border: `1.5px solid ${ativo ? '#0B57D0' : '#DADCE0'}`,
+    background: ativo ? '#D3E3FD' : 'white',
     opacity: indisponivel ? 0.6 : 1,
 });
 const avisoStyle: React.CSSProperties = {
-    display: 'flex', gap: '10px', padding: '12px 14px', borderRadius: '2px',
+    display: 'flex', gap: '10px', padding: '12px 14px', borderRadius: '8px',
     background: '#fef3c7', border: '1px solid #fcd34d',
 };

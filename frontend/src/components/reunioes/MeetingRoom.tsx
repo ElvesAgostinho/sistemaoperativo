@@ -146,17 +146,17 @@ export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteN
     } as React.CSSProperties);
 
     const linhaEstado = (ok: boolean, texto: string) => (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: ok ? '#107E3E' : '#92400e' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: ok ? '#146C2E' : '#92400e' }}>
             {ok ? <span className="pulse-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: '#B23A3A', display: 'inline-block' }} /> : <AlertTriangle size={14} />}
             {texto}
         </div>
     );
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'white', color: '#0f172a' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'white', color: '#1f1f1f' }}>
             <div style={{ padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', borderBottom: '1px solid #E2E8E6', background: '#F5F8F7', fontFamily: "'IBM Plex Sans', 'Segoe UI', sans-serif" }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{ width: '34px', height: '34px', borderRadius: '9px', background: '#E3F3F1', color: '#0E5A6B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '34px', height: '34px', borderRadius: '9px', background: '#E3F3F1', color: '#0B57D0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Video size={18} />
                     </div>
                     <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 800, fontFamily: "'Manrope', sans-serif", color: '#16211F' }}>{titulo}</h2>
@@ -164,7 +164,7 @@ export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteN
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                     {entrou && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#54656f' }}>
-                            <div className={aGravar ? 'pulse-dot' : ''} style={{ width: '8px', height: '8px', borderRadius: '50%', background: aGravar ? '#B23A3A' : '#94a3b8' }}></div>
+                            <div className={aGravar ? 'pulse-dot' : ''} style={{ width: '8px', height: '8px', borderRadius: '50%', background: aGravar ? '#B23A3A' : '#80868b' }}></div>
                             <Mic size={13} />
                             {aEnviar && !aGravar ? 'A enviar a gravação...' : aGravar ? 'A gravar para a ata' : 'Gravação parada'}
                         </div>
@@ -180,22 +180,22 @@ export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteN
             </div>
 
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', fontFamily: "'IBM Plex Sans', 'Segoe UI', sans-serif", overflowY: 'auto' }}>
-                <div style={{ maxWidth: '560px', width: '100%', textAlign: 'center', color: '#334155', fontSize: '14px', lineHeight: 1.65 }}>
+                <div style={{ maxWidth: '560px', width: '100%', textAlign: 'center', color: '#3C4043', fontSize: '14px', lineHeight: 1.65 }}>
                     {!jitsiUrl ? (
                         <div style={{ color: '#991b1b', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                             <AlertTriangle size={16} /> Não foi possível obter o link da sala. Recarregue a página ou contacte o suporte.
                         </div>
                     ) : !entrou ? (
                         <>
-                            <Video size={40} color="#0E5A6B" />
+                            <Video size={40} color="#0B57D0" />
                             <h3 style={{ margin: '12px 0 6px', color: '#16211F' }}>A videochamada abre numa janela nova</h3>
                             <p style={{ margin: '0 0 18px' }}>
                                 Ao entrar, <b>deixe esta página aberta</b>: é aqui que se grava a reunião para a ata.
                             </p>
-                            <button onClick={abrirVideochamada} style={botao('#fff', '#0E5A6B')}>
+                            <button onClick={abrirVideochamada} style={botao('#fff', '#0B57D0')}>
                                 <ExternalLink size={16} /> Entrar na videochamada
                             </button>
-                            <p style={{ margin: '18px 0 0', fontSize: '12.5px', color: '#64748b' }}>
+                            <p style={{ margin: '18px 0 0', fontSize: '12.5px', color: '#5f6368' }}>
                                 No Jitsi, quem abre a reunião tem de entrar com uma conta <b>Google, GitHub ou Facebook</b> para a começar. Os convidados entram a seguir.
                             </p>
                         </>
@@ -227,7 +227,7 @@ export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteN
                                         <li>Na janela do navegador, escolha <b>"Separador"</b> e o separador do Jitsi (<b>meet.jit.si</b>).</li>
                                         <li>Confirme que <b>"Partilhar também o áudio do separador"</b> está ligado e carregue em <b>Partilhar</b>.</li>
                                     </ol>
-                                    <button onClick={gravarChamada} style={botao('#fff', '#0E5A6B')}>
+                                    <button onClick={gravarChamada} style={botao('#fff', '#0B57D0')}>
                                         <Users size={16} /> Gravar o que os outros dizem
                                     </button>
                                 </div>
@@ -236,10 +236,10 @@ export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteN
                             <p style={{ margin: '0 0 16px' }}>
                                 <b>Não feche esta página</b> até ao fim — é ela que grava a reunião.
                             </p>
-                            <button onClick={() => window.open(linkComNome(jitsiUrl, participanteNome), '_blank', 'noopener')} style={botao('#0E5A6B', '#fff', '#9FC4CC')}>
+                            <button onClick={() => window.open(linkComNome(jitsiUrl, participanteNome), '_blank', 'noopener')} style={botao('#0B57D0', '#fff', '#9FC4CC')}>
                                 <ExternalLink size={16} /> Abrir a videochamada outra vez
                             </button>
-                            <p style={{ margin: '16px 0 0', fontSize: '12.5px', color: '#64748b' }}>
+                            <p style={{ margin: '16px 0 0', fontSize: '12.5px', color: '#5f6368' }}>
                                 No fim, carregue em <b>Terminar Reunião</b> (em cima): a gravação é enviada e a ata é gerada.
                             </p>
                         </>

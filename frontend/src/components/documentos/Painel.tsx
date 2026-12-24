@@ -11,8 +11,8 @@ export default function Painel({ irPara }: { irPara: (vista: string) => void }) 
     if (!p) return <div style={{ padding: '20px', color: COR.muted, fontSize: '13px' }}>A calcular...</div>;
 
     const Cartao = ({ icone: I, valor, rotulo, cor, onClick, sub }: any) => (
-        <div onClick={onClick} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px 16px', cursor: onClick ? 'pointer' : 'default', display: 'flex', gap: '12px', alignItems: 'center' }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '2px', background: '#E1EEF0', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><I size={18} color={cor || COR.accent} /></div>
+        <div onClick={onClick} style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px 16px', cursor: onClick ? 'pointer' : 'default', display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#D3E3FD', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><I size={18} color={cor || COR.accent} /></div>
             <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: '22px', fontWeight: 700, color: cor || COR.ink, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}>{valor}</div>
                 <div style={{ fontSize: '11.5px', color: COR.muted, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.03em' }}>{rotulo}</div>
@@ -23,13 +23,13 @@ export default function Painel({ irPara }: { irPara: (vista: string) => void }) 
     const Barras = ({ titulo, itens, rotulo }: { titulo: string; itens: { nome: string; total: number }[]; rotulo?: (n: string) => string }) => {
         const max = Math.max(1, ...itens.map(i => i.total));
         return (
-            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px 16px' }}>
+            <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px 16px' }}>
                 <div style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', marginBottom: '10px' }}>{titulo}</div>
                 {itens.length === 0 && <div style={{ fontSize: '12.5px', color: COR.faint }}>Sem dados.</div>}
                 {itens.map(i => (
                     <div key={i.nome} style={{ display: 'grid', gridTemplateColumns: '140px 1fr 36px', gap: '8px', alignItems: 'center', marginBottom: '6px', fontSize: '12.5px' }}>
                         <span style={{ color: COR.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={i.nome}>{rotulo ? rotulo(i.nome) : i.nome}</span>
-                        <div style={{ height: '10px', background: COR.borderSoft, borderRadius: '2px' }}><div style={{ width: `${(i.total / max) * 100}%`, height: '100%', background: COR.accent, borderRadius: '2px' }} /></div>
+                        <div style={{ height: '10px', background: COR.borderSoft, borderRadius: '8px' }}><div style={{ width: `${(i.total / max) * 100}%`, height: '100%', background: COR.accent, borderRadius: '8px' }} /></div>
                         <span style={{ color: COR.muted, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{i.total}</span>
                     </div>
                 ))}
@@ -59,7 +59,7 @@ export default function Painel({ irPara }: { irPara: (vista: string) => void }) 
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '10px' }}>
-                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '2px', padding: '14px 16px' }}>
+                    <div style={{ background: 'white', border: `1px solid ${COR.border}`, borderRadius: '8px', padding: '14px 16px' }}>
                         <div style={{ fontWeight: 700, color: COR.ink, fontSize: '13px', marginBottom: '10px' }}>Entradas nos últimos 6 meses</div>
                         <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px', height: '120px' }}>
                             {p.entradasPorMes.map((m: any) => (
