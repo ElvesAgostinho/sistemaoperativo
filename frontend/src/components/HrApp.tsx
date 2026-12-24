@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Upload, Users, FileText, Download, CheckCircle, AlertTriangle, Briefcase, Calendar, Plus, Bot, Trash2, Sun, Search, Lock, Edit2, DollarSign, Star, LayoutGrid, List, Copy, X, MessageSquare, Video, PauseCircle, PlayCircle, XCircle, Target, Percent } from 'lucide-react';
 import './HrApp.css';
+import { useAlvo } from '../lib/navegacao';
 import DocumentosLigados from './documentos/DocumentosLigados';
 
 const authFetch = (url: string, options: any = {}) => { const token = localStorage.getItem('os_auth_token'); const headers = { ...options.headers }; if (token) headers['Authorization'] = `Bearer ${token}`; return fetch(url, { ...options, headers }); };
@@ -128,6 +129,21 @@ export default function HrApp() {
 
   // --- Estados de Colaboradores ---
   const [employees, setEmployees] = useState<any[]>([]);
+
+  // Vindo da pesquisa da barra de topo: abre a ficha do colaborador assim que a lista chegar.
+  const colabPendente = useRef<string | null>(null);
+  useAlvo('hr', alvo => {
+    if (!alvo.colaborador) return;
+    setActiveTab('colaboradores');
+    colabPendente.current = alvo.colaborador;
+    const emp = employees.find(e => String(e.id) === alvo.colaborador);
+    if (emp) { setEditEmployee(emp); setShowEditEmployeeModal(true); colabPendente.current = null; }
+  });
+  useEffect(() => {
+    if (!colabPendente.current) return;
+    const emp = employees.find(e => String(e.id) === colabPendente.current);
+    if (emp) { setEditEmployee(emp); setShowEditEmployeeModal(true); colabPendente.current = null; }
+  }, [employees]);
   const [loadingEmployees, setLoadingEmployees] = useState(false);
   const [generatingDoc, setGeneratingDoc] = useState<number | null>(null);
 

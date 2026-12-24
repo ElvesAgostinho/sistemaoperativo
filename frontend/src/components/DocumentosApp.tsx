@@ -10,7 +10,7 @@ import DocumentosTipos from './documentos/DocumentosTipos';
 import DocumentosFluxos from './documentos/DocumentosFluxos';
 import Aprovacoes, { Notificacoes } from './documentos/Aprovacoes';
 import Checklists from './documentos/Checklists';
-import { consumirAlvo } from '../lib/navegacao';
+import { useAlvo } from '../lib/navegacao';
 import Painel from './documentos/Painel';
 import { EquipaDefinicoes } from './documentos/Equipa';
 
@@ -107,13 +107,11 @@ export default function DocumentosApp({ onVoltar }: { onVoltar?: () => void }) {
     useEffect(() => { const t = setInterval(fetchResumo, 60000); return () => clearInterval(t); }, [fetchResumo]);
     useEffect(() => { fetchResumo(); if (VISTAS_LISTA.includes(vista)) { setLoading(true); setDocs([]); fetchDocs(); } }, [vista, areaSel, pastaSel, entidadeSel, fetchDocs, fetchResumo]);
     // Chegámos aqui vindos de outro módulo (ficha de cliente, email, notificação)?
-    useEffect(() => {
-        const alvo = consumirAlvo('documentos');
-        if (!alvo) return;
+    useAlvo('documentos', alvo => {
         if (alvo.doc) abrirPorId(alvo.doc);
         else if (alvo.entidade_tipo && alvo.entidade_id) { setEntidadeSel({ tipo: alvo.entidade_tipo, id: alvo.entidade_id, nome: alvo.entidade_nome || '' }); setVista('entidade'); }
         else if (alvo.vista) setVista(alvo.vista as Vista);
-    }, [abrirPorId]);
+    });
     useEffect(() => {
         if (!resumo || (resumo.aProcessar || 0) === 0) return;
         const t = setInterval(() => { fetchResumo(); fetchDocs(); }, 6000);

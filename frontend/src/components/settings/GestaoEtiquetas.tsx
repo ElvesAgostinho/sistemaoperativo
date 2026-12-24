@@ -15,7 +15,7 @@ export interface Etiqueta {
   contactos?: number;
 }
 
-const PALETA = ['#0E5A6B', '#107E3E', '#C9992E', '#BB0000', '#6d28d9', '#0369a1', '#be123c', '#8A4B0B'];
+const PALETA = ['#0B57D0', '#0E5A6B', '#107E3E', '#C9992E', '#BB0000', '#6d28d9', '#0369a1', '#be123c', '#8A4B0B'];
 
 /**
  * A lista de etiquetas da empresa.

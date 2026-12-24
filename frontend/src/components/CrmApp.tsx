@@ -3,6 +3,7 @@ import FichaCliente from './crm/FichaCliente';
 import { Plus, Trash2, ChevronRight, Check, X, Building, DollarSign, Target, TrendingUp, Users, XCircle, FolderOpen } from 'lucide-react';
 import DocumentosLigados from './documentos/DocumentosLigados';
 import './CrmApp.css';
+import { useAlvo } from '../lib/navegacao';
 
 interface Cliente {
   id: number;
@@ -62,6 +63,12 @@ export default function CrmApp() {
 
   const [loading, setLoading] = useState(false);
   const [isFetching, setIsFetching] = useState(true);
+
+  // Vindo da pesquisa da barra de topo: abre a ficha do cliente (ou o funil).
+  useAlvo('crm', alvo => {
+    if (alvo.cliente) { setActiveTab('clientes'); setFichaCliente(Number(alvo.cliente)); }
+    else if (alvo.vista === 'pipeline') setActiveTab('pipeline');
+  });
 
   const fetchDados = async () => {
     setIsFetching(true);

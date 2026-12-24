@@ -7,6 +7,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
 import ConfiguracaoProforma from './settings/ConfiguracaoProforma';
 import ProdutosTab from './financeiro/ProdutosTab';
 import './FinanceiroApp.css';
+import { useAlvo } from '../lib/navegacao';
 
 const authFetch = (url: string, options: any = {}) => {
   const token = localStorage.getItem('os_auth_token');
@@ -43,6 +44,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
 
 export default function FinanceiroApp() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'transacoes' | 'produtos' | 'salarios' | 'avancado' | 'documentos'>('dashboard');
+  useAlvo('contabilidade', alvo => { if (alvo.vista === 'produtos') setActiveTab('produtos'); });
 
   return (
     <div className="fin-modern">

@@ -3,6 +3,7 @@ import { Video, Calendar, Clock, Link as LinkIcon, UserPlus, Play, FileText, Tra
 import MeetingRoom from './reunioes/MeetingRoom';
 import AtaReuniao, { type TarefaAta } from './reunioes/AtaReuniao';
 import './ReunioesApp.css';
+import { useAlvo } from '../lib/navegacao';
 
 interface Reuniao {
     id: string;
@@ -65,6 +66,28 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
     }, [initialMeetingId]);
 
     useEffect(() => { setPagina(1); }, [busca, filtroEstado]);
+
+    // Vindo da pesquisa da barra de topo. Uma reunião concluída abre na ata;
+    // uma por fazer fica destacada na lista — abrir a chamada sem querer não.
+    useAlvo('reunioes', alvo => { if (alvo.reuniao) abrirDaPesquisa(alvo.reuniao); });
+    const abrirDaPesquisa = async (id: string) => {
+        try {
+            const res = await fetchWithAuth(`${import.meta.env.VITE_API_URL}/api/reunioes/${id}`);
+            const data = await res.json();
+            if (!data.success) return;
+            if (data.reuniao.estado === 'Concluida') {
+                setActiveReuniao(data.reuniao);
+                setTarefas(data.tarefas || []);
+                setView('summary');
+            } else {
+                setView('list');
+                setFiltroEstado('Todas');
+                setBusca(data.reuniao.titulo || '');
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    };
 
     const reunioesFiltradas = useMemo(() => {
         const termo = busca.trim().toLowerCase();

@@ -13,6 +13,7 @@ import AuditoriaEmpresa from './whatsapp/AuditoriaEmpresa';
 import MediaWhatsApp, { VoiceNotePlayer } from './whatsapp/MediaWhatsApp';
 import MenuSeccoes from './whatsapp/MenuSeccoes';
 import TesteDosBotoes from './whatsapp/TesteDosBotoes';
+import { useAlvo } from '../lib/navegacao';
 
 // FIX #5 — Supabase client para Realtime (usa as mesmas variáveis de ambiente)
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://lmxuixmmrglrqxjrhpgn.supabase.co';
@@ -166,6 +167,21 @@ export default function WhatsAppChatApp({ podeFazer }: { podeFazer?: (accao: str
     
     // View state: 'chats', 'groups', 'campaigns' ou 'settings'
     const [currentView, setCurrentView] = useState<'chats' | 'settings' | 'groups' | 'campaigns' | 'templates' | 'auditoria'>('chats');
+
+    // Vindo da pesquisa da barra de topo: abre essa conversa assim que a lista a tiver.
+    const convPendente = useRef<string | null>(null);
+    useAlvo('wa', alvo => {
+        if (!alvo.conversa) return;
+        setCurrentView('chats');
+        const c = conversations.find(x => String(x.id) === alvo.conversa);
+        if (c) { setActiveConv(c); convPendente.current = null; }
+        else convPendente.current = alvo.conversa;
+    });
+    useEffect(() => {
+        if (!convPendente.current) return;
+        const c = conversations.find(x => String(x.id) === convPendente.current);
+        if (c) { setActiveConv(c); convPendente.current = null; }
+    }, [conversations]);
     
     // Evolution API Settings
     const [showQr, setShowQr] = useState(false);

@@ -30,6 +30,7 @@ import { EsperaFluxoService } from './services/EsperaFluxoService';
 import { RecuperarMensagensService } from './services/RecuperarMensagensService';
 import { AvisoWhatsAppDesligadoService } from './services/AvisoWhatsAppDesligadoService';
 import documentosRoutes from './api/documentosRoutes';
+import pesquisaRoutes from './api/pesquisaRoutes';
 import { DocumentosService } from './services/DocumentosService';
 import { requireAuth } from './middleware/authMiddleware';
 import path from 'path';
@@ -87,6 +88,7 @@ app.use('/api/etiquetas', requireAuth, etiquetaRoutes);
 app.use('/api/campanhas', requireAuth, campanhasRoutes);
 app.use('/api/email', requireAuth, emailRoutes);
 app.use('/api/documentos', documentosRoutes); // valida sessao e licenca do modulo internamente
+app.use('/api/pesquisa', requireAuth, pesquisaRoutes); // a caixa de pesquisa da barra de topo
 app.use('/api/public', publicRoutes);
 
 // Basic health check route

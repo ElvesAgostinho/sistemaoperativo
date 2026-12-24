@@ -24,6 +24,7 @@
   transition: background-color 0.15s;
 }
 .os-iconbtn:hover { background: var(--os-hover); }
+.os-iconbtn.ativo { background: var(--os-accent-soft); color: var(--os-accent-ink); }
 .os-iconbtn:focus-visible,
 .os-brand:focus-visible,
 .os-nav-item:focus-visible,
@@ -130,6 +131,18 @@
 .os-pesquisa-item.ativo,
 .os-pesquisa-item:hover { background: var(--os-surface-2); }
 .os-pesquisa-vazia { padding: 12px 20px; font-size: 14px; color: var(--os-text-2); }
+.os-pesquisa-lista { max-height: min(70vh, 560px); overflow-y: auto; }
+.os-pesquisa-grupo {
+  padding: 12px 20px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--os-text-2);
+}
+.os-pesquisa-texto { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.os-pesquisa-titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-pesquisa-detalhe { font-size: 12px; color: var(--os-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-pesquisa-item > svg:last-child:not(:first-child) { margin-left: auto; }
+
 
 /* Conta */
 .os-conta { position: relative; margin-left: 4px; }

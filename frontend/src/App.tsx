@@ -29,9 +29,9 @@ import PoliticaPrivacidade from './pages/public/PoliticaPrivacidade';
 import PoliticaCookies from './pages/public/PoliticaCookies';
 import CookieBanner from './components/CookieBanner';
 import ErrorBoundary from './components/ErrorBoundary';
-import { Users, Briefcase, PieChart, Bot, Zap, MessageSquare, BookOpen, Mail, Settings, Clock, Globe, Video, Share2, Calculator, Shield, CalendarClock, FolderOpen, Home, Menu } from 'lucide-react';
+import { Users, Briefcase, PieChart, Bot, Zap, MessageSquare, BookOpen, Mail, Settings, Clock, Globe, Video, Share2, Calculator, Shield, CalendarClock, FolderOpen, Home, Menu, Sparkles } from 'lucide-react';
 import { LogoMark } from './components/BrandLogo';
-import PesquisaModulos from './components/shell/PesquisaModulos';
+import PesquisaGlobal from './components/shell/PesquisaGlobal';
 import MenuConta from './components/shell/MenuConta';
 import './components/shell/shell.css';
 
@@ -457,9 +457,14 @@ function App() {
           </button>
         </div>
 
-        <PesquisaModulos modulos={modulosVisiveis} onEscolher={irPara} />
+        <PesquisaGlobal modulos={modulosVisiveis} onEscolherModulo={irPara} />
 
         <div className="os-topbar-end">
+          {hasAccess('chat') && (
+            <button type="button" className={`os-iconbtn${activeModule === 'chat' ? ' ativo' : ''}`} onClick={() => irPara('chat')} aria-label="Assistente IA" title="Assistente IA">
+              <Sparkles size={22} />
+            </button>
+          )}
           <input ref={avatarInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleAvatarChange} />
           <MenuConta
             user={user}
