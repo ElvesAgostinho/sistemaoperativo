@@ -29,31 +29,33 @@ import PoliticaPrivacidade from './pages/public/PoliticaPrivacidade';
 import PoliticaCookies from './pages/public/PoliticaCookies';
 import CookieBanner from './components/CookieBanner';
 import ErrorBoundary from './components/ErrorBoundary';
-import { Users, Briefcase, PieChart, Bot, Zap, MessageSquare, BookOpen, Mail, Settings, Clock, Globe, Video, Share2, Calculator, Shield, CalendarClock, FolderOpen, Home, Menu, Sparkles } from 'lucide-react';
+import { Users, Briefcase, PieChart, Zap, MessageSquare, BookOpen, Mail, Settings, Clock, Globe, Video, Share2, Calculator, Shield, CalendarClock, FolderOpen, Home, Menu, Sparkles } from 'lucide-react';
 import { LogoMark } from './components/BrandLogo';
 import PesquisaGlobal from './components/shell/PesquisaGlobal';
+import IconeModulo, { GradienteIA, COR_IA } from './components/shell/IconeModulo';
 import MenuConta from './components/shell/MenuConta';
 import './components/shell/shell.css';
 
 const IS_AFFILIATE_PORTAL = window.location.pathname === '/portal-afiliado';
 
 // Ordem do menu lateral. Os marcados com "fim" ficam depois do separador.
-const MODULOS: { key: string; label: string; desc: string; icon: any; fim?: boolean }[] = [
-  { key: 'wa', label: 'WhatsApp', desc: 'Conversas com os clientes', icon: MessageSquare },
-  { key: 'auto', label: 'Autopilot', desc: 'Fluxos e respostas automáticas', icon: Zap },
-  { key: 'crm', label: 'Vendas CRM', desc: 'Negócios, clientes e propostas', icon: Briefcase },
-  { key: 'contabilidade', label: 'Financeiro', desc: 'Transações, produtos e vendas', icon: Calculator },
-  { key: 'hr', label: 'RH & Triagem', desc: 'Colaboradores, salários e recrutamento', icon: Users },
-  { key: 'reunioes', label: 'Reuniões IA', desc: 'Videochamadas com ata automática', icon: Video },
-  { key: 'agendamento', label: 'Agendamento', desc: 'Marcações e disponibilidade', icon: CalendarClock },
-  { key: 'documentos', label: 'Documentos', desc: 'Arquivo, aprovações e fluxos', icon: FolderOpen },
-  { key: 'email', label: 'Email', desc: 'Correio e campanhas', icon: Mail },
-  { key: 'data', label: 'Relatórios', desc: 'Indicadores do negócio', icon: PieChart },
-  { key: 'chat', label: 'Assistente IA', desc: 'Pergunte o que precisar', icon: Bot },
-  { key: 'kb', label: 'Conhecimento IA', desc: 'O que a IA sabe da empresa', icon: BookOpen },
-  { key: 'afiliados', label: 'Parcerias', desc: 'Afiliados e comissões', icon: Share2 },
-  { key: 'settings', label: 'Definições', desc: 'Empresa, equipa e segurança', icon: Settings, fim: true },
-  { key: 'superadmin', label: 'SaaS Global', desc: 'Painel do dono da plataforma', icon: Globe, fim: true },
+// Cada módulo tem a sua cor: o ícone aparece num quadrado nesse tom (menu, Início, pesquisa).
+const MODULOS: { key: string; label: string; desc: string; icon: any; cor: string; fim?: boolean }[] = [
+  { key: 'wa', label: 'WhatsApp', desc: 'Conversas com os clientes', icon: MessageSquare, cor: '#1E8E3E' },
+  { key: 'auto', label: 'Autopilot', desc: 'Fluxos e respostas automáticas', icon: Zap, cor: '#E37400' },
+  { key: 'crm', label: 'Vendas CRM', desc: 'Negócios, clientes e propostas', icon: Briefcase, cor: '#D93025' },
+  { key: 'contabilidade', label: 'Financeiro', desc: 'Transações, produtos e vendas', icon: Calculator, cor: '#129EAF' },
+  { key: 'hr', label: 'RH & Triagem', desc: 'Colaboradores, salários e recrutamento', icon: Users, cor: '#9334E6' },
+  { key: 'reunioes', label: 'Reuniões IA', desc: 'Videochamadas com ata automática', icon: Video, cor: '#E52592' },
+  { key: 'agendamento', label: 'Agendamento', desc: 'Marcações e disponibilidade', icon: CalendarClock, cor: '#5C6BC0' },
+  { key: 'documentos', label: 'Documentos', desc: 'Arquivo, aprovações e fluxos', icon: FolderOpen, cor: '#F29900' },
+  { key: 'email', label: 'Email', desc: 'Correio e campanhas', icon: Mail, cor: '#1A73E8' },
+  { key: 'data', label: 'Relatórios', desc: 'Indicadores do negócio', icon: PieChart, cor: '#188038' },
+  { key: 'chat', label: 'Assistente IA', desc: 'Pergunte o que precisar', icon: Sparkles, cor: COR_IA },
+  { key: 'kb', label: 'Conhecimento IA', desc: 'O que a IA sabe da empresa', icon: BookOpen, cor: '#B06000' },
+  { key: 'afiliados', label: 'Parcerias', desc: 'Afiliados e comissões', icon: Share2, cor: '#0097A7' },
+  { key: 'settings', label: 'Definições', desc: 'Empresa, equipa e segurança', icon: Settings, cor: '#5F6368', fim: true },
+  { key: 'superadmin', label: 'SaaS Global', desc: 'Painel do dono da plataforma', icon: Globe, cor: '#174EA6', fim: true },
 ];
 
 const saudacao = () => {
@@ -430,7 +432,7 @@ function App() {
     setNavAberto(false);
   };
 
-  const itemNav = (m: { key: string; label: string; icon: any }) => (
+  const itemNav = (m: { key: string; label: string; icon: any; cor: string }) => (
     <button
       key={m.key}
       type="button"
@@ -439,13 +441,14 @@ function App() {
       aria-current={activeModule === m.key ? 'page' : undefined}
       title={navCompacto && !navFlutuante ? m.label : undefined}
     >
-      <m.icon size={20} strokeWidth={1.75} />
-      <span>{m.label}</span>
+      <IconeModulo icon={m.icon} cor={m.cor} />
+      <span className="os-nav-rotulo">{m.label}</span>
     </button>
   );
 
   return (
     <div className="os-app">
+      <GradienteIA />
       <header className="os-topbar">
         <div className="os-topbar-start">
           <button type="button" className="os-iconbtn" onClick={alternarNav} aria-label="Menu principal" aria-expanded={navFlutuante ? navAberto : !navCompacto}>
@@ -461,7 +464,7 @@ function App() {
 
         <div className="os-topbar-end">
           {hasAccess('chat') && (
-            <button type="button" className={`os-iconbtn${activeModule === 'chat' ? ' ativo' : ''}`} onClick={() => irPara('chat')} aria-label="Assistente IA" title="Assistente IA">
+            <button type="button" className={`os-iconbtn os-ia-grad${activeModule === 'chat' ? ' ativo' : ''}`} onClick={() => irPara('chat')} aria-label="Assistente IA" title="Assistente IA">
               <Sparkles size={22} />
             </button>
           )}
@@ -481,7 +484,7 @@ function App() {
           className={`os-nav${navFlutuante ? ' flutuante' : ''}${navFlutuante && navAberto ? ' aberto' : ''}${!navFlutuante && navCompacto ? ' compacto' : ''}`}
           aria-label="Módulos"
         >
-          {itemNav({ key: 'home', label: 'Início', icon: Home })}
+          {itemNav({ key: 'home', label: 'Início', icon: Home, cor: '#1A73E8' })}
           {modulosVisiveis.filter(m => !m.fim).map(itemNav)}
           {modulosVisiveis.some(m => m.fim) && <div className="os-nav-sep" />}
           {modulosVisiveis.filter(m => m.fim).map(itemNav)}
@@ -496,7 +499,7 @@ function App() {
               <div className="os-inicio-grelha">
                 {modulosVisiveis.map(m => (
                   <button key={m.key} type="button" className="os-inicio-cartao" onClick={() => irPara(m.key)}>
-                    <span className="os-inicio-icone"><m.icon size={20} strokeWidth={1.75} /></span>
+                    <IconeModulo icon={m.icon} cor={m.cor} grande />
                     <span>
                       <strong>{m.label}</strong>
                       <small>{m.desc}</small>

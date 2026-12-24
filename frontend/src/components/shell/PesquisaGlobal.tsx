@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X, User, Briefcase, MessageSquare, IdCard, FileText, Video, Package, ArrowRight, type LucideIcon } from 'lucide-react';
 import { irPara, type Modulo } from '../../lib/navegacao';
+import IconeModulo from './IconeModulo';
 
 export interface ModuloMenu {
   key: string;
   label: string;
   desc: string;
   icon: LucideIcon;
+  cor: string;
 }
 
 interface Resultado {
@@ -165,6 +167,8 @@ export default function PesquisaGlobal({ modulos, onEscolherModulo }: { modulos:
           {linhas.map((l, i) => {
             if (l.tipo === 'titulo') return <li key={`t-${l.nome}`} className="os-pesquisa-grupo" role="presentation">{l.nome}</li>;
             const Icone = l.tipo === 'modulo' ? l.modulo.icon : l.icon;
+            // Os resultados levam a cor do módulo onde vivem (cliente → CRM, conversa → WhatsApp…).
+            const cor = l.tipo === 'modulo' ? l.modulo.cor : (modulos.find(m => m.key === l.r.modulo)?.cor || '#5F6368');
             const chave = l.tipo === 'modulo' ? `m-${l.modulo.key}` : `r-${l.r.tipo}-${l.r.id}`;
             return (
               <li
@@ -175,7 +179,7 @@ export default function PesquisaGlobal({ modulos, onEscolherModulo }: { modulos:
                 onMouseEnter={() => setIndice(escolhiveis.indexOf(i))}
                 onMouseDown={e => { e.preventDefault(); escolher(l); }}
               >
-                <Icone size={20} strokeWidth={1.75} />
+                <IconeModulo icon={Icone} cor={cor} />
                 <span className="os-pesquisa-texto">
                   <span className="os-pesquisa-titulo">{l.tipo === 'modulo' ? l.modulo.label : l.r.titulo}</span>
                   {l.tipo === 'resultado' && l.r.detalhe && <span className="os-pesquisa-detalhe">{l.r.detalhe}</span>}
