@@ -60,4 +60,45 @@ export class JitsiService {
         url.hash = '';
         return url.toString();
     }
+
+    /**
+     * Fecha a sala para todos quando o anfitrião termina a reunião no
+     * BusinessOS: sem isto, a chamada continuava aberta no separador do Jitsi.
+     * Quem lá estiver vê "A reunião terminou". Nunca faz falhar o "Terminar":
+     * se o Jitsi não responder, a ata faz-se na mesma.
+     */
+    public static async terminarSala(link: string | null | undefined): Promise<boolean> {
+        const actual = JitsiService.linkActual(link);
+        if (!actual || !actual.startsWith(`https://${DOMINIO}/`)) return false;
+        const sala = decodeURIComponent(new URL(actual).pathname.replace(/^\//, '')).toLowerCase();
+        const corpo = JSON.stringify({ sala, enviado_em: Date.now() });
+        try {
+            const r = await fetch(`https://${DOMINIO}/businessos/terminar`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-BusinessOS-Assinatura': crypto.createHmac('sha256', segredo()).update(corpo).digest('hex'),
+                },
+                body: corpo,
+                signal: AbortSignal.timeout(8000),
+            });
+            // 404: a sala já não existia (já tinham saído todos).
+            return r.ok || r.status === 404;
+        } catch (e: any) {
+            console.warn('[JitsiService] Não foi possível fechar a sala:', e?.message || e);
+            return false;
+        }
+    }
+
+    /**
+     * Os eventos que o nosso Jitsi envia (quem entra, sai e fala) vêm
+     * assinados com a mesma chave dos tokens — ver
+     * infra/jitsi/mod_businessos_eventos.lua. Sem chave configurada, nada passa.
+     */
+    public static assinaturaValida(corpo: Buffer | undefined, assinatura: unknown): boolean {
+        if (!process.env.JITSI_APP_SECRET && !process.env.JWT_SECRET) return false;
+        if (!corpo || !corpo.length || typeof assinatura !== 'string' || !/^[0-9a-f]{64}$/i.test(assinatura)) return false;
+        const esperada = crypto.createHmac('sha256', segredo()).update(corpo).digest();
+        return crypto.timingSafeEqual(esperada, Buffer.from(assinatura, 'hex'));
+    }
 }

@@ -4,6 +4,7 @@ import fs from 'fs';
 import pdfParse from 'pdf-parse';
 import { supabase } from '../lib/supabaseClient';
 import { getReuniaoPublica, adicionarFragmentoTranscricao, entrarReuniaoPublica, receberGravacao } from '../controllers/reunioesPublicController';
+import { receberEventosJitsi } from '../controllers/jitsiEventosController';
 import { AgendamentoService } from '../services/AgendamentoService';
 import { RecrutamentoService } from '../services/RecrutamentoService';
 
@@ -58,6 +59,13 @@ router.get('/reuniao/:id', getReuniaoPublica);
 router.post('/reuniao/:id/entrar', entrarReuniaoPublica);
 router.post('/reuniao/:id/fragmento', adicionarFragmentoTranscricao);
 router.post('/reuniao/:id/gravacao', ...receberGravacao);
+
+// A hora do servidor: a gravação acerta o relógio do computador por ela, para
+// as falas de cada pessoa ficarem alinhadas com o que o Jitsi regista.
+router.get('/hora', (_req: Request, res: Response) => { res.json({ agora: Date.now() }); });
+
+// O nosso Jitsi envia aqui quem entra, sai e fala (assinado — ver o controlador).
+router.post('/jitsi/eventos', receberEventosJitsi);
 
 // Rota pública: Obter todas as vagas abertas de uma empresa específica
 router.get('/vagas/:empresa_id', async (req: Request, res: Response) => {

@@ -76,15 +76,17 @@ export default function AtaReuniao({ reuniao, tarefas, setTarefas, onVoltar }: P
     const hora = data.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
 
     const falas = useMemo(() => String(reuniao.transcricao_raw || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-        const m = /^\[([^\]]+)\]:\s*(.*)$/.exec(l);
-        return m ? { quem: m[1], texto: m[2] } : { quem: '', texto: l };
+        // "[10:02:13] [Nome]: texto" (com a hora, desde que a transcrição usa o
+        // registo do Jitsi) ou "[Nome]: texto" (atas mais antigas).
+        const m = /^(?:\[(\d{2}:\d{2}(?::\d{2})?)\]\s*)?\[([^\]]+)\]:\s*(.*)$/.exec(l);
+        return m ? { hora: m[1] || '', quem: m[2], texto: m[3] } : { hora: '', quem: '', texto: l };
     }), [reuniao.transcricao_raw]);
     const intervenientes = Array.from(new Set(falas.map(f => f.quem).filter(Boolean)));
     const convidados = String(reuniao.emails_convidados || '').split(',').map(s => s.trim()).filter(Boolean);
 
     const paragrafos = String(reuniao.resumo_ia || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
     const seccoes: Array<{ titulo: string; itens: string[] }> = [
-        { titulo: 'Pontos positivos', itens: lista(reuniao.pontos_altos) },
+        { titulo: 'Pontos relevantes', itens: lista(reuniao.pontos_altos) },
         { titulo: 'Pontos de atenção', itens: lista(reuniao.pontos_baixos) },
         { titulo: 'Recomendações', itens: lista(reuniao.recomendacoes) },
     ].filter(s => s.itens.length > 0);
@@ -268,7 +270,7 @@ export default function AtaReuniao({ reuniao, tarefas, setTarefas, onVoltar }: P
                             <div className="ata-transcricao">
                                 {falas.map((f, i) => (
                                     <div className="ata-fala" key={i}>
-                                        <span className="ata-fala-quem">{f.quem}</span>
+                                        <span className="ata-fala-quem">{f.quem}{f.hora && <span className="ata-fala-hora">{f.hora}</span>}</span>
                                         <span>{f.texto}</span>
                                     </div>
                                 ))}

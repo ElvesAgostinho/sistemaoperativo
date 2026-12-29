@@ -693,7 +693,7 @@ Esta declaração é emitida a pedido do(a) interessado(a) para os fins que se m
                 }
 
                 if (reuniao.pontos_altos && reuniao.pontos_altos.length > 0) {
-                    secao('PONTOS ALTOS', '#198754');
+                    secao('PONTOS RELEVANTES', '#198754');
                     lista(reuniao.pontos_altos);
                 }
 

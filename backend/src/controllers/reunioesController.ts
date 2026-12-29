@@ -90,17 +90,22 @@ export const processarTranscricao = async (req: Request, res: Response) => {
         // pedir — sem isto, qualquer utilizador autenticado conseguia processar
         // e receber de volta a transcrição/resumo confidencial de uma reunião
         // de OUTRA empresa só por adivinhar o id.
-        const { data: reuniaoDona } = await supabase.from('reunioes').select('id').eq('id', id).eq('empresa_id', empresa_id).maybeSingle();
+        const { data: reuniaoDona } = await supabase.from('reunioes').select('id, link_jitsi').eq('id', id).eq('empresa_id', empresa_id).maybeSingle();
         if (!reuniaoDona) return res.status(404).json({ success: false, error: 'Reunião não encontrada' });
 
-        // Fonte principal: gravações de áudio reais (uma por participante, o
-        // próprio microfone gravado no navegador), transcritas com Whisper — ver
+        // A reunião acabou: a sala fecha para todos (a chamada está noutro
+        // separador e continuava aberta).
+        await JitsiService.terminarSala(reuniaoDona.link_jitsi);
+
+        // Fonte principal: as partes gravadas (microfone do anfitrião, som da
+        // chamada, microfone dos convidados), com o nome de quem falou — ver
         // ReuniaoService.gerarAtaAPartirDeGravacoes. Se não houver nenhuma (ex:
         // falha de upload em todos os participantes), cai para os fragmentos de
         // legendas ao vivo do browser (webkitSpeechRecognition), como acontecia
         // antes desta gravação existir — nunca fica sem ata nenhuma se havia
         // alguma coisa captada.
-        let transcricao = await ReuniaoService.gerarAtaAPartirDeGravacoes(id, supabase);
+        const gravada = await ReuniaoService.gerarAtaAPartirDeGravacoes(id, supabase);
+        let transcricao = gravada?.texto || null;
 
         if (!transcricao) {
             const { data: fragmentos } = await supabase
@@ -117,6 +122,17 @@ export const processarTranscricao = async (req: Request, res: Response) => {
         }
 
         await supabase.from('reunioes').update({ transcricao_raw: transcricao, estado: 'Concluida' }).eq('id', id).eq('empresa_id', empresa_id);
+
+        // Quem esteve e a que horas (colunas da migração das atas; sem ela, a
+        // ata faz-se na mesma, só sem a lista de presenças).
+        if (gravada) {
+            const { error: eP } = await supabase.from('reunioes').update({
+                presencas: gravada.presencas,
+                inicio_real: new Date(gravada.inicio).toISOString(),
+                fim_real: new Date(gravada.fim).toISOString(),
+            }).eq('id', id).eq('empresa_id', empresa_id);
+            if (eP) console.warn('[Reuniões] Presenças não gravadas:', eP.message);
+        }
 
         const resultado = await ReuniaoService.gerarResumoIA(transcricao, id, supabase);
 

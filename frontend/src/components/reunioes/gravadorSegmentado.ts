@@ -17,6 +17,39 @@ const BITS_POR_SEGUNDO = 32000;
 
 export type TipoGravacao = 'host' | 'convidado' | 'sala';
 
+/**
+ * Quanto o relógio do servidor está à frente (ou atrás) do deste computador,
+ * em milissegundos. O nosso Jitsi regista quem fala pela hora do servidor; as
+ * partes da gravação têm de ir pela mesma hora, senão um relógio do Windows
+ * adiantado uns segundos põe as falas no nome da pessoa errada. Também alinha
+ * o anfitrião com os convidados, que gravam noutros computadores.
+ */
+let desvioRelogio = 0;
+let acertoRelogio: Promise<void> | null = null;
+
+function acertarRelogio(): Promise<void> {
+    if (!acertoRelogio) {
+        acertoRelogio = (async () => {
+            // Três medições; fica a de ida e volta mais rápida (a mais certa).
+            let melhor = Infinity;
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const t0 = Date.now();
+                    const r = await fetch(`${import.meta.env.VITE_API_URL}/api/public/hora`, { cache: 'no-store' });
+                    const t1 = Date.now();
+                    const { agora } = await r.json();
+                    if (typeof agora === 'number' && t1 - t0 < melhor) {
+                        melhor = t1 - t0;
+                        desvioRelogio = agora - (t0 + t1) / 2;
+                    }
+                } catch { /* fica o que houver */ }
+            }
+            if (melhor === Infinity) acertoRelogio = null; // sem rede: tenta outra vez na parte seguinte
+        })();
+    }
+    return acertoRelogio;
+}
+
 export class GravadorSegmentado {
     private recorder: MediaRecorder | null = null;
     private pedacos: Blob[] = [];
@@ -45,6 +78,7 @@ export class GravadorSegmentado {
 
     public iniciar(): void {
         this.aParar = false;
+        void acertarRelogio();
         this.novaParte();
     }
 
@@ -75,8 +109,10 @@ export class GravadorSegmentado {
         this.aoMudar?.();
     }
 
-    private enviar(blob: Blob, inicio: number): void {
+    private enviar(blob: Blob, inicioLocal: number): void {
         const envio = (async () => {
+            await acertarRelogio();
+            const inicio = Math.round(inicioLocal + desvioRelogio);
             for (let tentativa = 1; tentativa <= 3; tentativa++) {
                 try {
                     const fd = new FormData();
