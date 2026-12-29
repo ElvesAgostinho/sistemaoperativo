@@ -5,7 +5,7 @@ import { linkComNome } from './linkJitsi';
 
 interface MeetingRoomProps {
     reuniaoId: string;
-    /** Link da sala no Jitsi público (https://meet.jit.si/<sala>). */
+    /** Link da sala no nosso Jitsi (https://meet.topconsultores.pt/<sala>?jwt=...). */
     jitsiUrl: string | null;
     titulo: string;
     participanteNome: string;
@@ -20,9 +20,11 @@ const podeGravarChamada = () => typeof navigator !== 'undefined' && !!navigator.
  * aqui: escrevem o nome na página do link e vão direto para o Jitsi
  * (pages/public/ReuniaoConvidado).
  *
- * A videochamada abre na janela do Jitsi (o meet.jit.si não deixa ser
- * embutido). A gravação para a ata faz-se aqui, toda do lado do anfitrião:
- * o próprio microfone E o som da chamada — o separador do Jitsi, partilhado
+ * A videochamada abre noutro separador, no nosso Jitsi (meet.topconsultores.pt).
+ * Era assim por obrigação quando se usava o meet.jit.si, que não deixa ser
+ * embutido; ficou assim porque é o processo que as pessoas já conhecem.
+ * A gravação para a ata faz-se aqui, toda do lado do anfitrião: o próprio
+ * microfone E o som da chamada — o separador do Jitsi, partilhado
  * com áudio. É assim que ficam as vozes de quem está do outro lado, sem
  * depender de nada que o convidado faça. Antes cada um gravava o próprio
  * microfone na página do link: numa reunião de uma hora em que o convidado
@@ -33,6 +35,9 @@ const podeGravarChamada = () => typeof navigator !== 'undefined' && !!navigator.
 export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteNome, onEnd, endLoading }: MeetingRoomProps) {
     const [entrou, setEntrou] = useState(false);
     const [, setTique] = useState(0);
+    // O endereço que aparece no separador do Jitsi, para a pessoa o reconhecer
+    // na janela do navegador quando escolhe o que partilhar.
+    const dominioJitsi = (() => { try { return jitsiUrl ? new URL(jitsiUrl).host : 'Jitsi'; } catch { return 'Jitsi'; } })();
     const atualizar = () => setTique(t => t + 1);
 
     const micRef = useRef<GravadorSegmentado | null>(null);
@@ -224,7 +229,7 @@ export default function MeetingRoom({ reuniaoId, jitsiUrl, titulo, participanteN
                                     <div style={{ fontWeight: 700, color: '#16211F', marginBottom: '6px' }}>Para a ata ter o que os outros dizem:</div>
                                     <ol style={{ margin: '0 0 12px', paddingLeft: '18px', fontSize: '13px' }}>
                                         <li>Carregue no botão abaixo.</li>
-                                        <li>Na janela do navegador, escolha <b>"Separador"</b> e o separador do Jitsi (<b>meet.jit.si</b>).</li>
+                                        <li>Na janela do navegador, escolha <b>"Separador"</b> e o separador do Jitsi (<b>{dominioJitsi}</b>).</li>
                                         <li>Confirme que <b>"Partilhar também o áudio do separador"</b> está ligado e carregue em <b>Partilhar</b>.</li>
                                     </ol>
                                     <button onClick={gravarChamada} style={botao('#fff', '#0B57D0')}>

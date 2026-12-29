@@ -14,7 +14,7 @@ interface CriarReuniaoInput {
 
 export class ReuniaoService {
     /**
-     * Cria o registo de uma reunião com sala Jitsi (público, meet.jit.si) gerada.
+     * Cria o registo de uma reunião com sala no nosso Jitsi (ver JitsiService).
      * Ponto único de criação usado tanto pela rota REST (reunioesController) quanto
      * pela tool de IA (AIToolsService), para evitar que a fórmula de roomName/link
      * divirja entre os dois lugares.

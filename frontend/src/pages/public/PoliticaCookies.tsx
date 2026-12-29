@@ -39,10 +39,10 @@ export default function PoliticaCookies() {
 
             <h2 style={secaoTitulo}>4. Ficheiros de terceiros incorporados</h2>
             <p style={paragrafo}>
-                A sala de videochamada do módulo de Reuniões carrega o serviço externo <strong>Jitsi Meet</strong>{' '}
-                (meet.jit.si), que pode definir os seus próprios cookies técnicos enquanto a chamada decorre, fora do
-                controlo do BusinessOS. Consulte a política de privacidade do Jitsi para mais detalhes sobre esse
-                serviço específico.
+                A sala de videochamada do módulo de Reuniões usa o <strong>Jitsi Meet</strong>, um programa de
+                código aberto que corre num servidor nosso (meet.topconsultores.pt). Enquanto a chamada decorre, o
+                Jitsi guarda no navegador definições técnicas, como o nome que escreveu e o microfone e a câmara que
+                escolheu. Estes dados não são partilhados com terceiros.
             </p>
         </LegalPageLayout>
     );

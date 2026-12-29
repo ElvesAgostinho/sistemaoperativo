@@ -3,6 +3,7 @@ import { getSupabase } from '../lib/supabaseClient';
 import { EmailService } from '../services/EmailService';
 import { ReuniaoService } from '../services/ReuniaoService';
 import { PdfService } from '../services/PdfService';
+import { JitsiService } from '../services/JitsiService';
 
 export const listarReunioes = async (req: Request, res: Response) => {
     try {
@@ -26,9 +27,9 @@ export const detalhesReuniao = async (req: Request, res: Response) => {
 
         const { data: tarefas, error: tErr } = await supabase.from('reunioes_tarefas').select('*').eq('reuniao_id', id);
 
-        // Jitsi público — o link da sala já é suficiente para entrar, sem
-        // precisar de mintar nenhum token.
-        const daily_url = reuniao.estado !== 'Concluida' ? reuniao.link_jitsi : null;
+        // Quem abre a reunião dentro do sistema é anfitrião: leva o token que
+        // lhe dá direito a abrir a sala no nosso Jitsi (ver JitsiService).
+        const daily_url = reuniao.estado !== 'Concluida' ? JitsiService.linkAnfitriao(reuniao.link_jitsi) : null;
 
         res.json({ success: true, reuniao: { ...reuniao, daily_url }, tarefas: tarefas || [] });
     } catch (error: any) {

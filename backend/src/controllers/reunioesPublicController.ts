@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import multer from 'multer';
 import { supabase } from '../lib/supabaseClient';
+import { JitsiService } from '../services/JitsiService';
 
 const MAX_FRAGMENTO_LENGTH = 5000;
 
@@ -39,10 +40,11 @@ export const getReuniaoPublica = async (req: Request, res: Response) => {
 };
 
 /**
- * Chamado depois de o convidado escrever o nome no ecrã de entrada. Jitsi
- * público (meet.jit.si) não precisa de nenhum token — devolve o link da sala
- * diretamente. Sem autenticação por design, mesmo modelo de confiança que já
- * existia para participante_nome nos fragmentos de transcrição.
+ * Chamado depois de o convidado escrever o nome no ecrã de entrada. Devolve o
+ * link da sala SEM token: o convidado entra como convidado e, se chegar antes
+ * do anfitrião, o Jitsi põe-no à espera dele. Sem autenticação por design,
+ * mesmo modelo de confiança que já existia para participante_nome nos
+ * fragmentos de transcrição.
  */
 export const entrarReuniaoPublica = async (req: Request, res: Response) => {
     try {
@@ -67,7 +69,7 @@ export const entrarReuniaoPublica = async (req: Request, res: Response) => {
             return res.status(400).json({ success: false, error: 'Esta reunião não tem sala de videochamada associada.' });
         }
 
-        res.json({ success: true, daily_url: reuniao.link_jitsi });
+        res.json({ success: true, daily_url: JitsiService.linkActual(reuniao.link_jitsi) });
     } catch (error: any) {
         res.status(500).json({ success: false, error: error.message });
     }
