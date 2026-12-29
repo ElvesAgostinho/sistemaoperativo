@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { MessageSquare, Phone, MoreVertical, Search, Paperclip, Smile, Send, Bot, Settings, QrCode, Key, Plus, UserPlus, ClipboardList, Filter, Check, CheckCheck, Clock, AlertCircle, Users, Megaphone, LayoutTemplate, History, X, Eye, EyeOff, Copy } from 'lucide-react';
+import { MessageSquare, Phone, MoreVertical, Search, Paperclip, Smile, Send, Bot, Settings, QrCode, Key, Plus, UserPlus, ClipboardList, Filter, Check, CheckCheck, Clock, AlertCircle, Users, Megaphone, LayoutTemplate, History, X, Eye, EyeOff, Copy, Pause, Play } from 'lucide-react';
 import EmojiPicker from 'emoji-picker-react';
 import { createClient } from '@supabase/supabase-js';
 import WhatsAppGruposApp from './WhatsAppGruposApp';
@@ -12,6 +12,7 @@ import MenuAccoesConversa from './whatsapp/MenuAccoesConversa';
 import AuditoriaEmpresa from './whatsapp/AuditoriaEmpresa';
 import MediaWhatsApp, { VoiceNotePlayer } from './whatsapp/MediaWhatsApp';
 import MenuSeccoes from './whatsapp/MenuSeccoes';
+import AvatarContacto from './whatsapp/AvatarContacto';
 import TesteDosBotoes from './whatsapp/TesteDosBotoes';
 import { useAlvo } from '../lib/navegacao';
 
@@ -132,14 +133,34 @@ function rotuloDoDia(iso: string): string {
 }
 
 /**
- * So a primeira mensagem de uma sequencia do mesmo lado leva bico — e assim que
- * o WhatsApp agrupa, e e o que faz uma conversa parecer uma conversa em vez de
- * uma lista de caixas soltas.
+ * A primeira mensagem de uma sequencia do mesmo lado abre um grupo: leva mais
+ * espaco por cima e as seguintes encostam-se. E o que faz uma conversa parecer
+ * uma conversa em vez de uma lista de caixas soltas.
  */
 function primeiroDoGrupo(lista: Message[], i: number): boolean {
     if (i === 0) return true;
     if (mudouDeDia(lista, i)) return true;
     return lista[i].direction !== lista[i - 1].direction;
+}
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+/**
+ * A hora na lista de conversas: so a hora se foi hoje, "Ontem", ou o dia.
+ * Antes aparecia sempre a hora, e uma conversa da semana passada as 20:07
+ * parecia de hoje a noite.
+ */
+function horaNaLista(iso?: string): string {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const hoje = new Date();
+    if (d.toDateString() === hoje.toDateString()) {
+        return d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+    }
+    const ontem = new Date(); ontem.setDate(ontem.getDate() - 1);
+    if (d.toDateString() === ontem.toDateString()) return 'Ontem';
+    if (d.getFullYear() !== hoje.getFullYear()) return d.toLocaleDateString('pt-PT');
+    return `${d.getDate()} ${MESES[d.getMonth()]}`;
 }
 
 /**
@@ -1044,7 +1065,7 @@ ${data.diagnostico}` : '')
     }
 
     return (
-        <div style={{ display: 'flex', height: '100%', width: '100%', backgroundColor: '#F1F3F4' }}>
+        <div style={{ display: 'flex', height: '100%', width: '100%', backgroundColor: 'var(--os-surface)' }}>
         {/* Estilos da conversa. Vivem aqui, no que esta sempre montado:
             estavam dentro do <style> do spinner do QR Code, que so existe
             enquanto se gera o codigo — por isso nunca chegavam a aplicar-se. */}
@@ -1069,63 +1090,115 @@ ${data.diagnostico}` : '')
                     position: relative;
                     z-index: 30;
                 }
-                @container (max-width: 620px) {
+                /* Botao redondo so com icone, como nas aplicacoes Google:
+                   area de clique a serio e um circulo por tras ao passar. */
+                .wa-ib {
+                    width: 40px; height: 40px; flex-shrink: 0;
+                    border: none; border-radius: 50%; background: transparent;
+                    color: var(--os-text-2); cursor: pointer;
+                    display: inline-flex; align-items: center; justify-content: center;
+                    transition: background .15s ease;
+                }
+                .wa-ib:hover { background: #E9EEF6; }
+                .wa-ib[aria-expanded="true"] { background: var(--os-accent-soft); color: var(--os-accent); }
+
+                /* O estado do bot e o botao para o parar, lado a lado: ver e
+                   mudar no mesmo sitio. */
+                .wa-bot-estado {
+                    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+                    height: 32px; padding: 0 12px; border-radius: 8px;
+                    background: #C4EED0; color: #0D652D;
+                    font-size: 13px; font-weight: 500; white-space: nowrap;
+                }
+                .wa-bot-estado.pausado { background: #F1F3F4; color: var(--os-text-2); }
+                .wa-bot-botao {
+                    display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+                    height: 36px; padding: 0 16px; border-radius: 18px;
+                    border: 1px solid var(--os-outline); background: var(--os-surface);
+                    color: var(--os-accent); font-family: inherit; font-size: 14px; font-weight: 500;
+                    white-space: nowrap; cursor: pointer; transition: background .15s ease;
+                }
+                .wa-bot-botao:hover { background: #F0F4FC; }
+
+                /* Com pouco espaco (ficha aberta, janela estreita) o cabecalho
+                   encolhe por partes: primeiro sai o estado do bot, depois os
+                   rotulos dos botoes, depois o nome do fluxo. Os icones ficam.
+                   Vem depois das regras de base, senao estas ganhavam. */
+                @container (max-width: 760px) {
+                    .wa-bot-estado { display: none; }
+                }
+                @container (max-width: 600px) {
                     .wa-bot-rotulo { display: none; }
+                    .wa-bot-botao { width: 36px; padding: 0; justify-content: center; }
                 }
                 @container (max-width: 500px) {
                     .wa-topo-accoes .wa-fluxo-nome { display: none; }
                 }
 
                 /* ---------- O fundo da conversa ----------
-                   O padrao do WhatsApp, desenhado aqui em SVG em vez de vir de
-                   um ficheiro: sao poucos bytes, nao ha mais um pedido a rede
-                   e nao se perde se alguem mudar de servidor. Fica muito claro
-                   de proposito — o fundo e para dar textura, nao para competir
-                   com o que la esta escrito. */
-                .wa-fundo {
-                    background-color: #EFEAE2;
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.035' stroke-width='1.3'%3E%3Ccircle cx='14' cy='14' r='5'/%3E%3Cpath d='M30 10h10v10H30z'/%3E%3Cpath d='M58 8l5 9-10 0z'/%3E%3Cpath d='M74 14h8M78 10v8'/%3E%3Cpath d='M8 38c4-5 10-5 14 0'/%3E%3Ccircle cx='46' cy='42' r='6'/%3E%3Cpath d='M66 36h12v10H66z'/%3E%3Cpath d='M12 64l6 6 6-6'/%3E%3Ccircle cx='40' cy='70' r='4'/%3E%3Cpath d='M58 62h10v12H58z'/%3E%3Cpath d='M78 66c3 4 3 6 0 10'/%3E%3C/g%3E%3C/svg%3E");
-                }
-                /* A barra do lado da conversa, a condizer com o fundo. */
+                   Liso. O padrao de desenhos era o do WhatsApp; aqui a conversa
+                   vive dentro do BusinessOS, e o fundo nao tem de competir com
+                   o que la esta escrito. */
+                .wa-fundo { background: var(--os-surface); }
                 .wa-fundo::-webkit-scrollbar { width: 6px; }
-                .wa-fundo::-webkit-scrollbar-thumb { background: rgba(0,0,0,.18); border-radius: 3px; }
+                .wa-fundo::-webkit-scrollbar-thumb { background: #DADCE0; border-radius: 3px; }
                 .wa-fundo::-webkit-scrollbar-track { background: transparent; }
 
                 /* ---------- Escrever ---------- */
                 .wa-barra-escrever {
-                    padding: 9px 16px; background: #F0F2F5;
-                    display: flex; align-items: center; gap: 13px;
+                    padding: 8px 16px 16px; background: var(--os-surface);
+                    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+                    container-type: inline-size;
                 }
                 .wa-escrever {
-                    flex: 1; border: none; border-radius: 8px;
-                    padding: 11px 16px; font-size: 14.5px; outline: none;
-                    background: #fff; color: #111B21; font-family: inherit;
+                    flex: 1; min-width: 0; height: 48px; box-sizing: border-box;
+                    margin: 0 4px; padding: 0 20px;
+                    border: 1px solid transparent; border-radius: 24px; outline: none;
+                    background: #F1F4F9; color: var(--os-text);
+                    font-family: inherit; font-size: 15px;
+                    transition: background .15s ease, border-color .15s ease;
                 }
-                .wa-escrever::placeholder { color: #8696A0; }
+                .wa-escrever:focus { background: var(--os-surface); border-color: var(--os-outline); }
+                .wa-escrever::placeholder { color: #5F6368; }
+                .wa-escrever:disabled { cursor: not-allowed; color: var(--os-text-3); }
+
+                .wa-modelo {
+                    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+                    height: 36px; padding: 0 14px; border-radius: 18px;
+                    border: 1px solid var(--os-outline); background: var(--os-surface);
+                    color: var(--os-accent); font-family: inherit; font-size: 13px; font-weight: 500;
+                    white-space: nowrap; cursor: pointer; transition: background .15s ease;
+                }
+                .wa-modelo:hover { background: #F0F4FC; }
+                .wa-modelo.cheio { background: var(--os-accent); border-color: var(--os-accent); color: #fff; }
+                .wa-modelo.cheio:hover { background: var(--os-accent-hover); }
+                /* Com a ficha aberta numa janela estreita, o "Template" fica so
+                   com o icone, para sobrar espaco para escrever. */
+                @container (max-width: 480px) {
+                    .wa-modelo-rotulo { display: none; }
+                    .wa-modelo:not(.cheio) { width: 36px; padding: 0; justify-content: center; }
+                }
 
                 .wa-enviar {
-                    width: 38px; height: 38px; flex-shrink: 0;
-                    border: none; border-radius: 50%; background: #0B57D0;
+                    width: 48px; height: 48px; flex-shrink: 0;
+                    border: none; border-radius: 50%;
+                    background: var(--os-accent); color: #fff;
                     cursor: pointer; display: grid; place-items: center;
-                    /* Aparece a crescer em vez de saltar para o sitio: e a
-                       diferenca entre parecer vivo e parecer avariado. */
-                    animation: wa-surgir .14s ease-out;
                     transition: background .15s ease, transform .1s ease;
                 }
-                .wa-enviar:hover { background: #0B4654; }
+                .wa-enviar:hover { background: var(--os-accent-hover); }
                 .wa-enviar:active { transform: scale(.93); }
-                @keyframes wa-surgir { from { transform: scale(.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+                .wa-enviar:disabled { background: #E3E3E3; color: #9AA0A6; cursor: default; transform: none; }
 
                 /* Quem tiver pedido menos movimento ao sistema nao leva com
                    nenhum: e uma definicao de acessibilidade, nao um gosto. */
                 @media (prefers-reduced-motion: reduce) {
-                    .wa-enviar { animation: none; }
-                    .wa-conversa, .wa-pastilha, .wa-procura, .wa-enviar { transition: none; }
+                    .wa-conversa, .wa-pastilha, .wa-procura, .wa-enviar, .wa-escrever, .wa-ib { transition: none; }
                 }
 
                 /* A barra das seccoes mede-se a si propria, para o nome da
-                   seccao aberta poder desaparecer antes de o botao ser espremido. */
-                /* O mesmo aqui: o menu das seccoes abre por cima da lista. */
+                   seccao aberta poder desaparecer antes de o botao ser espremido.
+                   O z-index deixa o menu das seccoes abrir por cima da lista. */
                 .wa-topo-seccoes {
                     container-type: inline-size;
                     position: relative;
@@ -1133,195 +1206,126 @@ ${data.diagnostico}` : '')
                 }
 
                 /* ---------- Lista de conversas ----------
-                   O desenho e o do WhatsApp Web de proposito. Nao e capricho:
-                   e onde as pessoas passam o dia, e qualquer coisa diferente
-                   parece um erro antes de parecer uma escolha. O que muda em
-                   relacao ao que estava aqui: cantos arredondados em vez de
-                   quadrados a 2px, a ultima mensagem por baixo do nome em vez
-                   do numero repetido, e transicoes curtas o suficiente para se
-                   sentirem sem se notarem. */
-
+                   Linhas sem separadores, avatar com iniciais a cor e a conversa
+                   aberta marcada a azul claro, como nas listas do Gmail. */
                 .wa-procura {
-                    display: flex; align-items: center; gap: 2px;
-                    background: #F0F2F5; border-radius: 8px;
-                    padding: 7px 13px; margin-bottom: 9px;
-                    border: 1px solid transparent;
-                    transition: background .15s ease, border-color .15s ease;
+                    display: flex; align-items: center; gap: 10px;
+                    height: 40px; box-sizing: border-box; padding: 0 14px; margin-bottom: 12px;
+                    background: #F1F4F9; border-radius: 20px;
+                    transition: background .15s ease, box-shadow .15s ease;
                 }
                 .wa-procura:focus-within {
-                    background: #fff;
-                    border-color: #0B57D0;
+                    background: var(--os-surface);
+                    box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
                 }
-                .wa-procura input::placeholder { color: #8696A0; }
+                .wa-procura input::placeholder { color: #5F6368; }
 
-                .wa-filtros { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
-                /* A barra de deslocamento por baixo das pastilhas tirava-lhes
-                   o ar de arrumado quando havia pouco espaco. */
+                .wa-filtros { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
                 .wa-filtros::-webkit-scrollbar { display: none; }
-                .wa-filtros { scrollbar-width: none; }
 
                 .wa-pastilha {
-                    padding: 5px 13px; border-radius: 999px; font-size: 12.5px;
-                    border: 1px solid #E9EDEF; background: #fff; color: #54656F;
-                    cursor: pointer; white-space: nowrap; font-family: inherit;
+                    display: inline-flex; align-items: center; flex-shrink: 0;
+                    height: 32px; padding: 0 14px; border-radius: 8px;
+                    border: 1px solid var(--os-outline); background: var(--os-surface); color: var(--os-text-2);
+                    font-family: inherit; font-size: 13px; font-weight: 500;
+                    white-space: nowrap; cursor: pointer;
                     transition: background .15s ease, color .15s ease, border-color .15s ease;
                 }
-                .wa-pastilha:hover { background: #F5F6F6; }
-                .wa-pastilha-activa {
-                    background: #D3E3FD; border-color: #CFE3E7;
-                    color: #0B57D0; font-weight: 600;
+                .wa-pastilha:hover { background: #F1F4F9; }
+                .wa-pastilha-activa, .wa-pastilha-activa:hover {
+                    background: var(--os-accent-soft); border-color: var(--os-accent-soft); color: var(--os-accent-ink);
                 }
 
                 /* A lista corre muito: uma barra fina incomoda menos. */
                 .wa-lista::-webkit-scrollbar { width: 6px; }
-                .wa-lista::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 3px; }
-                .wa-lista::-webkit-scrollbar-thumb:hover { background: #BFBFBF; }
+                .wa-lista::-webkit-scrollbar-thumb { background: #DADCE0; border-radius: 3px; }
+                .wa-lista::-webkit-scrollbar-thumb:hover { background: #BDC1C6; }
                 .wa-lista::-webkit-scrollbar-track { background: transparent; }
 
                 .wa-conversa {
-                    display: flex; gap: 13px; padding: 10px 14px; cursor: pointer;
-                    /* A linha separadora comeca depois do avatar, como no
-                       WhatsApp: atravessar a linha toda corta a lista em
-                       fatias e cansa a vista. */
-                    box-shadow: inset 0 -1px 0 0 #F0F2F5;
-                    background: #fff;
+                    display: flex; align-items: center; gap: 12px;
+                    padding: 10px 16px 10px 20px; cursor: pointer;
                     transition: background-color .13s ease;
                 }
-                .wa-conversa:hover { background: #F5F6F6; }
-                .wa-conversa-activa, .wa-conversa-activa:hover { background: #F0F2F5; }
-
-                .wa-avatar {
-                    width: 48px; height: 48px; border-radius: 50%;
-                    background: #DFE5E7; overflow: hidden; flex-shrink: 0;
-                    display: flex; align-items: center; justify-content: center;
-                }
+                .wa-conversa:hover { background: #F3F6FB; }
+                .wa-conversa-activa, .wa-conversa-activa:hover { background: #E8F0FE; }
 
                 /* min-width:0 para o texto se poder cortar: sem isto o nome
                    longo empurrava a hora para fora da coluna. */
-                .wa-conversa-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+                .wa-conversa-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 
                 .wa-conversa-linha1 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
                 .wa-conversa-nome {
-                    font-size: 15.5px; color: #111B21; font-weight: 500;
+                    font-size: 15px; color: var(--os-text); font-weight: 500;
                     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
                 }
-                .wa-conversa-hora { font-size: 11.5px; color: #667781; flex-shrink: 0; }
+                .wa-conversa-hora { font-size: 12px; color: var(--os-text-2); flex-shrink: 0; }
 
                 .wa-conversa-linha2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
                 .wa-conversa-previa {
-                    font-size: 13.5px; color: #667781; min-width: 0;
+                    font-size: 13px; color: var(--os-text-2); min-width: 0;
                     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
                 }
-                .wa-conversa-sinais { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+                .wa-conversa-sinais { display: flex; align-items: center; gap: 6px; flex-shrink: 0; color: var(--os-accent); }
 
                 .wa-conversa-etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+                /* A cor da etiqueta em fundo claro e letra forte, como os
+                   marcadores do Gmail: le-se bem sem gritar. */
                 .wa-etiqueta {
-                    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px;
-                    color: #fff; max-width: 110px;
+                    font-size: 11px; font-weight: 500; line-height: 16px;
+                    padding: 1px 8px; border-radius: 6px; max-width: 120px;
+                    color: var(--c); background: color-mix(in srgb, var(--c) 13%, #FFFFFF);
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
                 }
 
-                /* ---------- Balões da conversa ----------
-                   O desenho é o do WhatsApp de propósito: é onde as pessoas
-                   passam o dia, e qualquer coisa diferente parece errada. As
-                   nossas mensagens ficam em verde à direita, as do cliente em
-                   branco à esquerda, cada grupo com o seu bico. */
-                .wa-linha {
-                    max-width: 65%;
-                    margin-bottom: 2px;
-                    position: relative;
-                }
+                /* ---------- Mensagens ----------
+                   Bolhas lisas e redondas: as nossas a azul claro a direita, as
+                   do cliente a cinzento claro a esquerda. O canto do lado de
+                   quem fala fica mais fechado, a apontar para ele. */
+                .wa-linha { max-width: min(70%, 560px); margin-top: 3px; }
                 .wa-linha.wa-minha { align-self: flex-end; }
                 .wa-linha.wa-dele  { align-self: flex-start; }
-                /* Espaço entre grupos, não entre cada mensagem. */
-                .wa-linha.wa-com-bico { margin-top: 10px; }
+                /* Espaco entre grupos, nao entre cada mensagem. */
+                .wa-linha.wa-com-bico { margin-top: 12px; }
 
                 .wa-balao {
-                    position: relative;
-                    padding: 6px 9px 8px 9px;
-                    border-radius: 7.5px;
-                    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
-                    word-break: break-word;
+                    padding: 8px 14px; border-radius: 18px;
+                    color: var(--os-text); word-break: break-word;
                 }
-                .wa-minha .wa-balao { background: #d9fdd3; }
-                .wa-dele  .wa-balao { background: #ffffff; }
-
-                /* O canto do lado do bico fica direito, como no original. */
-                .wa-minha.wa-com-bico .wa-balao { border-top-right-radius: 0; }
-                .wa-dele.wa-com-bico  .wa-balao { border-top-left-radius: 0; }
-
-                /* O bico, desenhado com bordas — sem imagens nem SVG. */
-                .wa-com-bico .wa-balao::before {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    width: 0;
-                    height: 0;
-                    border: 10px solid transparent;
-                }
-                .wa-minha.wa-com-bico .wa-balao::before {
-                    right: -9px;
-                    border-top-color: #d9fdd3;
-                    border-right: 0;
-                    border-bottom: 0;
-                }
-                .wa-dele.wa-com-bico .wa-balao::before {
-                    left: -9px;
-                    border-top-color: #ffffff;
-                    border-left: 0;
-                    border-bottom: 0;
-                }
+                .wa-minha .wa-balao { background: var(--os-accent-soft); border-bottom-right-radius: 4px; }
+                .wa-dele  .wa-balao { background: #F1F4F9; border-bottom-left-radius: 4px; }
 
                 /* Um balao que so tem uma imagem ou um video cola-a as bordas:
-                   e assim no WhatsApp, e a moldura branca a toda a volta dava
-                   um ar de caixa dentro de caixa. */
-                .wa-balao:has(> div > .wa-media:only-child) { padding: 3px 3px 5px 3px; }
+                   a moldura a toda a volta dava um ar de caixa dentro de caixa. */
+                .wa-balao:has(> div > .wa-media:only-child) { padding: 4px 4px 6px; }
 
-                /* A hora encosta-se ao canto e o texto desvia-se dela. */
+                /* A hora por baixo do texto, encostada a direita. */
                 .wa-rodape {
-                    display: flex;
-                    align-items: center;
-                    gap: 4px;
-                    justify-content: flex-end;
-                    margin-top: -4px;
-                    margin-left: 8px;
-                    float: right;
-                    position: relative;
-                    top: 4px;
+                    display: flex; align-items: center; justify-content: flex-end;
+                    gap: 4px; margin-top: 2px;
+                    font-size: 11px; color: var(--os-text-2);
                 }
-                .wa-balao::after { content: ''; display: block; clear: both; }
 
                 /* ---------- Separador de dia ---------- */
-                .wa-dia {
-                    align-self: center;
-                    margin: 14px 0 6px;
-                }
+                .wa-dia { align-self: center; margin: 16px 0 4px; }
                 .wa-dia span {
-                    display: inline-block;
-                    background: #ffffff;
-                    color: #54656f;
-                    font-size: 12.5px;
-                    font-weight: 500;
-                    padding: 5px 12px;
-                    border-radius: 7.5px;
-                    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
-                    text-transform: none;
+                    display: inline-block; padding: 4px 12px; border-radius: 12px;
+                    background: #F1F4F9; color: var(--os-text-2);
+                    font-size: 12px; font-weight: 500;
                 }
 `}</style>
 
-            <div style={{ width: '30%', minWidth: '300px', borderRight: '1px solid #DADCE0', display: 'flex', flexDirection: 'column', backgroundColor: 'white' }}>
+            <div style={{ width: '30%', minWidth: '300px', maxWidth: '400px', borderRight: '1px solid var(--os-border-soft)', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--os-surface)' }}>
                 <div className="wa-topo-seccoes" style={{
-                    padding: '10px 14px', background: '#F1F3F4', display: 'flex',
+                    padding: '14px 12px 10px 20px', display: 'flex',
                     justifyContent: 'space-between', alignItems: 'center', gap: '10px',
-                    height: '59px', borderBottom: '1px solid #DADCE0',
                 }}>
-                    <div style={{
-                        fontWeight: 600, color: '#1F1F1F', display: 'flex', alignItems: 'center',
-                        gap: '8px', minWidth: 0,
+                    <h2 style={{
+                        margin: 0, fontSize: '22px', fontWeight: 400, color: 'var(--os-text)',
+                        minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                     }}>
-                        <MessageSquare size={20} color="#0B57D0" style={{ flexShrink: 0 }} />
-                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>WhatsApp</span>
-                    </div>
+                        WhatsApp
+                    </h2>
 
                     {/* Eram seis icones sem nome encostados uns aos outros, a
                         sobreporem-se ao titulo nesta coluna de 300px. Agora e um
@@ -1337,7 +1341,7 @@ ${data.diagnostico}` : '')
                     Uma empresa ficou assim um mês sem dar por isso — o estado só
                     aparecia dentro de "Gestão de Canais". */}
                 {whatsDesligado && (
-                    <div role="alert" style={{ background: '#FDECEC', borderBottom: '1px solid #F5C2C2', color: '#8A1F1F', padding: '10px 14px', fontSize: '12.5px', lineHeight: 1.5 }}>
+                    <div role="alert" style={{ background: '#FCE8E6', color: '#8C1D18', margin: '0 16px 12px', padding: '12px 14px', borderRadius: '12px', fontSize: '13px', lineHeight: 1.5 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700 }}>
                             <AlertCircle size={15} style={{ flexShrink: 0 }} /> O WhatsApp está desligado
                         </div>
@@ -1345,7 +1349,7 @@ ${data.diagnostico}` : '')
                             As mensagens dos clientes não estão a chegar e a automação não responde.
                             {whatsDesligado.ultima && <> Última mensagem recebida: {new Date(whatsDesligado.ultima).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.</>}
                         </div>
-                        <button onClick={() => setCurrentView('settings')} style={{ marginTop: '7px', padding: '5px 12px', background: '#B23A3A', color: '#fff', border: 'none', borderRadius: '4px', fontWeight: 700, fontSize: '12px', cursor: 'pointer', fontFamily: 'inherit' }}>
+                        <button onClick={() => setCurrentView('settings')} style={{ marginTop: '8px', height: '32px', padding: '0 14px', background: 'var(--os-danger)', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: 500, fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit' }}>
                             Ligar agora
                         </button>
                     </div>
@@ -1353,19 +1357,20 @@ ${data.diagnostico}` : '')
 
                 {currentView === 'chats' ? (
                     <>
-                        <div style={{ padding: '8px 12px 10px', backgroundColor: '#fff', borderBottom: '1px solid #F0F2F5' }}>
+                        <div style={{ padding: '4px 16px 12px' }}>
                             <div className="wa-procura">
-                                <Search size={17} color="#54656F" style={{ flexShrink: 0 }} />
+                                <Search size={18} color="#444746" style={{ flexShrink: 0 }} />
                                 <input
                                     type="text"
                                     value={procura}
                                     onChange={e => setProcura(e.target.value)}
-                                    placeholder="Procurar uma conversa"
-                                    style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', marginLeft: '12px', fontSize: '14.5px', color: '#111B21' }}
+                                    placeholder="Pesquisar nome, número ou mensagem"
+                                    aria-label="Pesquisar conversas"
+                                    style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', minWidth: 0, fontSize: '14px', color: 'var(--os-text)', fontFamily: 'inherit' }}
                                 />
                                 {procura && (
                                     <button onClick={() => setProcura('')} aria-label="Limpar a procura"
-                                        style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#54656F', padding: 0, display: 'flex' }}>
+                                        style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#444746', padding: 0, display: 'flex' }}>
                                         <X size={16} />
                                     </button>
                                 )}
@@ -1373,7 +1378,7 @@ ${data.diagnostico}` : '')
 
                             <div className="wa-filtros">
                                 {([
-                                    { id: 'all', rotulo: 'Tudo' },
+                                    { id: 'all', rotulo: 'Todas' },
                                     { id: 'mine', rotulo: 'Minhas' },
                                     { id: 'unassigned', rotulo: 'Na fila' },
                                 ] as const).map(f => (
@@ -1410,7 +1415,7 @@ ${data.diagnostico}` : '')
 
                                 if (visiveis.length === 0) {
                                     return (
-                                        <div style={{ padding: '44px 24px', textAlign: 'center', color: '#667781', fontSize: '13.5px', lineHeight: 1.6 }}>
+                                        <div style={{ padding: '44px 24px', textAlign: 'center', color: 'var(--os-text-2)', fontSize: '14px', lineHeight: 1.6 }}>
                                             {termo
                                                 ? <>Nenhuma conversa com <b>&ldquo;{procura}&rdquo;</b>.</>
                                                 : filter === 'mine' ? 'Ainda nao tem conversas suas.'
@@ -1430,33 +1435,32 @@ ${data.diagnostico}` : '')
                                             onClick={() => setActiveConv(conv)}
                                             className={'wa-conversa' + (activa ? ' wa-conversa-activa' : '')}
                                         >
-                                            <div className="wa-avatar">
-                                                {conv.contact_picture && !brokenPictures.has(conv.id) ? (
-                                                    <img src={conv.contact_picture} alt={conv.contact_name} onError={() => markPictureBroken(conv.id)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                                ) : (
-                                                    <UserIcon name={displayContactName(conv.contact_name, conv.phone_number)} />
-                                                )}
-                                            </div>
+                                            <AvatarContacto
+                                                nome={displayContactName(conv.contact_name, conv.phone_number)}
+                                                telefone={conv.phone_number}
+                                                foto={conv.contact_picture && !brokenPictures.has(conv.id) ? conv.contact_picture : null}
+                                                onFotoFalhou={() => markPictureBroken(conv.id)}
+                                            />
 
                                             <div className="wa-conversa-corpo">
                                                 <div className="wa-conversa-linha1">
                                                     <span className="wa-conversa-nome">{displayContactName(conv.contact_name, conv.phone_number)}</span>
                                                     <span className="wa-conversa-hora">
-                                                        {conv.last_message_at ? new Date(conv.last_message_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
+                                                        {horaNaLista(conv.last_message_at)}
                                                     </span>
                                                 </div>
 
                                                 <div className="wa-conversa-linha2">
                                                     <span className="wa-conversa-previa">
                                                         {ultima
-                                                            ? <>{minha && <span style={{ color: '#667781' }}>Eu: </span>}{ultima}</>
-                                                            : <span style={{ color: '#8696A0' }}>{formatPhoneNumber(conv.phone_number)}</span>}
+                                                            ? <>{minha && 'Eu: '}{ultima}</>
+                                                            : <span style={{ color: 'var(--os-text-3)' }}>{formatPhoneNumber(conv.phone_number)}</span>}
                                                     </span>
                                                     <span className="wa-conversa-sinais">
-                                                        {conv.status === 'bot' && <span title="O bot esta a responder"><Bot size={14} color="#0B57D0" /></span>}
+                                                        {conv.status === 'bot' && <span title="O bot esta a responder"><Bot size={15} /></span>}
                                                         {conv.assigned_to && (
                                                             <span title={agents.find(a => a.id === conv.assigned_to)?.nome || 'Delegada'}>
-                                                                <UserPlus size={13} color="#0B57D0" />
+                                                                <UserPlus size={14} />
                                                             </span>
                                                         )}
                                                     </span>
@@ -1465,11 +1469,11 @@ ${data.diagnostico}` : '')
                                                 {!!(conv as any).etiquetas?.length && (
                                                     <div className="wa-conversa-etiquetas">
                                                         {(conv as any).etiquetas.slice(0, 3).map((et: any) => (
-                                                            <span key={et.nome} title={et.nome} className="wa-etiqueta" style={{ background: et.cor }}>{et.nome}</span>
+                                                            <span key={et.nome} title={et.nome} className="wa-etiqueta" style={{ '--c': et.cor } as React.CSSProperties}>{et.nome}</span>
                                                         ))}
                                                         {(conv as any).etiquetas.length > 3 && (
                                                             <span title={(conv as any).etiquetas.map((e: any) => e.nome).join(', ')}
-                                                                className="wa-etiqueta" style={{ background: '#E8EAED', color: '#444746' }}>
+                                                                className="wa-etiqueta" style={{ '--c': '#444746' } as React.CSSProperties}>
                                                                 +{(conv as any).etiquetas.length - 3}
                                                             </span>
                                                         )}
@@ -1493,30 +1497,28 @@ ${data.diagnostico}` : '')
                 )}
             </div>
 
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', backgroundImage: 'url(https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png)', backgroundRepeat: 'repeat', backgroundColor: '#F1F3F4' }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', backgroundColor: 'var(--os-surface)' }}>
                 {currentView === 'chats' && activeConv ? (
                     <>
-                        <div className="wa-topo" style={{ padding: '10px 16px', backgroundColor: '#F1F3F4', display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '59px', gap: '12px', flexShrink: 0 }}>
+                        <div className="wa-topo" style={{ padding: '0 12px 0 20px', backgroundColor: 'var(--os-surface)', borderBottom: '1px solid var(--os-border-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '64px', boxSizing: 'border-box', gap: '12px', flexShrink: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
-                                <div
+                                <AvatarContacto
+                                    nome={displayContactName(activeConv.contact_name, activeConv.phone_number)}
+                                    telefone={activeConv.phone_number}
+                                    foto={activeConv.contact_picture && !brokenPictures.has(activeConv.id) ? activeConv.contact_picture : null}
+                                    onFotoFalhou={() => markPictureBroken(activeConv.id)}
                                     onClick={() => setFichaAberta(v => !v)}
                                     title="Ver a ficha deste contacto"
-                                    style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#DADCE0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer' }}>
-                                    {activeConv.contact_picture && !brokenPictures.has(activeConv.id) ? (
-                                        <img src={activeConv.contact_picture} alt={displayContactName(activeConv.contact_name, activeConv.phone_number)} onError={() => markPictureBroken(activeConv.id)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                    ) : (
-                                        <UserIcon name={displayContactName(activeConv.contact_name, activeConv.phone_number)} />
-                                    )}
-                                </div>
+                                />
                                 <div
                                     onClick={() => setFichaAberta(v => !v)}
                                     title="Ver a ficha deste contacto"
                                     style={{ display: 'flex', flexDirection: 'column', cursor: 'pointer', minWidth: 0 }}
                                 >
-                                    <div style={{ fontWeight: 600, color: '#1F1F1F', fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    <div style={{ fontWeight: 500, color: 'var(--os-text)', fontSize: '16px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                         {displayContactName(activeConv.contact_name, activeConv.phone_number)}
                                     </div>
-                                    <div style={{ fontSize: '12.5px', color: '#444746', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    <div style={{ fontSize: '13px', color: 'var(--os-text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                         {formatPhoneNumber(activeConv.phone_number)}{(() => {
                                             // "(por ligar)" era o nome provisório de um canal Meta que
                                             // ainda não tinha sido confirmado. Mostrá-lo numa conversa a
@@ -1533,7 +1535,7 @@ ${data.diagnostico}` : '')
                                 vista; o resto vive no menu dos três pontos, senão o
                                 cabeçalho enche e o nome do contacto parte-se em três
                                 linhas espremidas a um canto. */}
-                            <div className="wa-topo-accoes" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+                            <div className="wa-topo-accoes" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
                                 <SeletorFluxo
                                     key={activeConv.id}
                                     conversaId={activeConv.id}
@@ -1541,25 +1543,20 @@ ${data.diagnostico}` : '')
                                     onMudou={() => fetchMessages()}
                                 />
 
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span className="wa-bot-rotulo" style={{ fontSize: '13px', color: '#444746', fontWeight: 500, whiteSpace: 'nowrap' }}>
-                                        {isBotPaused ? 'Bot pausado' : 'Bot ativo'}
-                                    </span>
-                                    <div
-                                        onClick={toggleBotStatus}
-                                        title={isBotPaused ? 'Retomar as respostas automáticas' : 'Pausar as respostas automáticas'}
-                                        style={{
-                                            width: '40px', height: '20px', borderRadius: '8px', flexShrink: 0,
-                                            backgroundColor: isBotPaused ? '#DADCE0' : '#0B57D0',
-                                            position: 'relative', cursor: 'pointer', transition: 'background-color 0.3s'
-                                        }}
-                                    >
-                                        <div style={{
-                                            width: '16px', height: '16px', backgroundColor: 'white', borderRadius: '50%',
-                                            position: 'absolute', top: '2px', left: isBotPaused ? '2px' : '22px', transition: 'left 0.3s'
-                                        }}></div>
-                                    </div>
-                                </div>
+                                <span
+                                    className={'wa-bot-estado' + (isBotPaused ? ' pausado' : '')}
+                                    title={isBotPaused ? 'As respostas automáticas estão paradas nesta conversa' : 'O bot está a responder a esta conversa'}
+                                >
+                                    <Bot size={16} /> {isBotPaused ? 'Bot pausado' : 'Bot a responder'}
+                                </span>
+                                <button
+                                    onClick={toggleBotStatus}
+                                    className="wa-bot-botao"
+                                    title={isBotPaused ? 'Retomar as respostas automáticas' : 'Pausar as respostas automáticas'}
+                                >
+                                    {isBotPaused ? <Play size={16} /> : <Pause size={16} />}
+                                    <span className="wa-bot-rotulo">{isBotPaused ? 'Retomar o bot' : 'Pausar o bot'}</span>
+                                </button>
 
                                 <MenuAccoesConversa
                                     fichaAberta={fichaAberta}
@@ -1574,7 +1571,7 @@ ${data.diagnostico}` : '')
                             </div>
                         </div>
 
-                        <div className="wa-fundo" style={{ flex: 1, overflowY: 'auto', padding: '14px 7%', display: 'flex', flexDirection: 'column' }}>
+                        <div className="wa-fundo" style={{ flex: 1, overflowY: 'auto', padding: '8px 24px 16px', display: 'flex', flexDirection: 'column' }}>
                             {avisoHistorico && (
                                 <div style={{ alignSelf: 'center', backgroundColor: '#D3E3FD', color: '#0B57D0', fontSize: '12.5px', padding: '6px 14px', borderRadius: '8px' }}>
                                     {avisoHistorico}
@@ -1589,7 +1586,7 @@ ${data.diagnostico}` : '')
                                     className={`wa-linha ${msg.direction === 'outbound' ? 'wa-minha' : 'wa-dele'}${primeiroDoGrupo(messages, i) ? ' wa-com-bico' : ''}`}
                                 >
                                     <div className="wa-balao">
-                                        <div style={{ fontSize: '14.2px', color: '#111b21', lineHeight: '19px', wordWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
+                                        <div style={{ fontSize: '14px', lineHeight: '20px', wordWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
                                             {(() => {
                                                 const content = msg.content || '';
 
@@ -1656,18 +1653,18 @@ ${data.diagnostico}` : '')
                                         </div>
                                         <div className="wa-rodape">
                                             {msg.direction === 'outbound' && msg.agent_id && (
-                                                <span style={{ fontSize: '10.5px', color: '#667781', marginRight: 'auto', fontStyle: 'italic' }}>
+                                                <span style={{ marginRight: 'auto', paddingRight: '8px', fontWeight: 500 }}>
                                                     {agents.find(a => a.id === msg.agent_id)?.nome || 'Agente'}
                                                 </span>
                                             )}
-                                            <span style={{ fontSize: '11px', color: '#667781', display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}>
+                                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}>
                                                 {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                 {msg.direction === 'outbound' && (
                                                     <>
-                                                        {msg.status === 'sending' && <Clock size={12} color="#8696a0" />}
-                                                        {msg.status === 'sent' && <Check size={15} color="#8696a0" />}
-                                                        {(msg.status === 'delivered' || !msg.status) && <CheckCheck size={16} color="#8696a0" />}
-                                                        {msg.status === 'read' && <CheckCheck size={16} color="#53bdeb" />}
+                                                        {msg.status === 'sending' && <Clock size={12} color="#747775" />}
+                                                        {msg.status === 'sent' && <Check size={15} color="#747775" />}
+                                                        {(msg.status === 'delivered' || !msg.status) && <CheckCheck size={16} color="#747775" />}
+                                                        {msg.status === 'read' && <CheckCheck size={16} color="#0B57D0" />}
                                                         {msg.status === 'failed' && <AlertCircle size={14} color="#B3261E" />}
                                                     </>
                                                 )}
@@ -1692,27 +1689,32 @@ ${data.diagnostico}` : '')
                                 }
                                 
                                 return is24hLocked ? (
-                                    <div style={{ flex: 1, display: 'flex', gap: '8px' }}>
-                                        <input 
-                                            type="text" 
-                                            placeholder="Janela de 24h fechada. O cliente deve responder primeiro." 
-                                            disabled 
-                                            style={{ flex: 1, padding: '12px', border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '15px', backgroundColor: '#DADCE0', color: '#747775', cursor: 'not-allowed' }}
+                                    <>
+                                        <input
+                                            type="text"
+                                            placeholder="Janela de 24h fechada. O cliente tem de responder primeiro."
+                                            disabled
+                                            className="wa-escrever"
                                         />
-                                        <button 
-                                            onClick={() => setShowTemplateModal(true)}
-                                            style={{ padding: '0 16px', backgroundColor: '#0B57D0', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}
-                                        >
-                                            Usar Template
+                                        <button onClick={() => setShowTemplateModal(true)} className="wa-modelo cheio">
+                                            <LayoutTemplate size={16} /> Usar template
                                         </button>
-                                    </div>
+                                    </>
                                 ) : (
                                     <>
                                         <div style={{ position: 'relative' }}>
-                                            <Smile size={24} color={showEmojiPicker ? '#0B57D0' : '#444746'} style={{ cursor: 'pointer' }} onClick={() => setShowEmojiPicker(!showEmojiPicker)} />
+                                            <button
+                                                className="wa-ib"
+                                                aria-label="Emojis"
+                                                title="Emojis"
+                                                aria-expanded={showEmojiPicker}
+                                                onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+                                            >
+                                                <Smile size={22} />
+                                            </button>
                                             {showEmojiPicker && (
-                                                <div style={{ position: 'absolute', bottom: '40px', left: 0, zIndex: 100 }}>
-                                                    <EmojiPicker 
+                                                <div style={{ position: 'absolute', bottom: '48px', left: 0, zIndex: 100 }}>
+                                                    <EmojiPicker
                                                         onEmojiClick={(emojiData) => setInputText(prev => prev + emojiData.emoji)}
                                                         width={300}
                                                         height={400}
@@ -1721,27 +1723,30 @@ ${data.diagnostico}` : '')
                                             )}
                                         </div>
                                         <input type="file" ref={fileInputRef} style={{ display: 'none' }} onChange={handleSendMedia} accept="image/*,video/*,audio/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                                        <Paperclip size={24} color="#444746" style={{ cursor: 'pointer' }} onClick={() => fileInputRef.current?.click()} />
+                                        <button className="wa-ib" aria-label="Anexar ficheiro" title="Anexar ficheiro" onClick={() => fileInputRef.current?.click()}>
+                                            <Paperclip size={22} />
+                                        </button>
                                         <button
                                             onClick={() => setShowTemplateModal(true)}
-                                            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 12px', background: 'white', color: '#0B57D0', border: '1px solid #0B57D0', borderRadius: '8px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}
+                                            className="wa-modelo"
                                             title="Usar um template criado em WhatsApp -> Templates"
                                         >
-                                            <LayoutTemplate size={14} /> Template
+                                            <LayoutTemplate size={16} /> <span className="wa-modelo-rotulo">Template</span>
                                         </button>
-                                        <input 
-                                            type="text" 
+                                        <input
+                                            type="text"
                                             value={inputText}
                                             onChange={e => setInputText(e.target.value)}
                                             onKeyDown={e => e.key === 'Enter' && handleSend()}
-                                            placeholder="Escrever mensagem"
+                                            placeholder="Escreva uma mensagem"
+                                            aria-label="Mensagem"
                                             className="wa-escrever"
                                         />
-                                        {inputText.trim() && (
-                                            <button onClick={handleSend} className="wa-enviar" aria-label="Enviar">
-                                                <Send size={19} color="#fff" />
-                                            </button>
-                                        )}
+                                        {/* Fica sempre no sitio, apagado sem texto: aparecer e
+                                            desaparecer a cada letra mudava a largura da caixa. */}
+                                        <button onClick={handleSend} className="wa-enviar" aria-label="Enviar" title="Enviar" disabled={!inputText.trim()}>
+                                            <Send size={20} />
+                                        </button>
                                     </>
                                 );
                             })()}
@@ -1749,13 +1754,13 @@ ${data.diagnostico}` : '')
                     </>
                 ) : (
                     currentView === 'chats' ? (
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#444746' }}>
-                            <div style={{ backgroundColor: '#F1F3F4', padding: '24px', borderRadius: '50%', marginBottom: '24px' }}>
-                                <MessageSquare size={64} color="#0B57D0" />
+                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', textAlign: 'center', color: 'var(--os-text-2)' }}>
+                            <div style={{ width: '88px', height: '88px', borderRadius: '50%', background: 'color-mix(in srgb, #1E8E3E 12%, #FFFFFF)', color: '#1E8E3E', display: 'grid', placeItems: 'center', marginBottom: '20px' }}>
+                                <MessageSquare size={40} />
                             </div>
-                            <h2 style={{ fontWeight: 300, color: '#444746', fontSize: '32px', marginBottom: '16px' }}>WhatsApp Web Omnichannel</h2>
-                            <p style={{ fontSize: '14px', maxWidth: '400px', textAlign: 'center', lineHeight: '20px' }}>
-                                Envie e receba mensagens das suas APIs Evolution ou Meta. O Bot AI trata das respostas automáticas configuradas nos Workflows.
+                            <h2 style={{ margin: '0 0 8px', fontWeight: 400, color: 'var(--os-text)', fontSize: '22px' }}>Escolha uma conversa</h2>
+                            <p style={{ margin: 0, fontSize: '14px', maxWidth: '400px', lineHeight: '20px' }}>
+                                As mensagens dos seus números de WhatsApp chegam à lista ao lado. O bot responde sozinho às conversas que seguem um fluxo do Autopilot.
                             </p>
                         </div>
                     ) : (
@@ -2230,10 +2235,4 @@ ${data.diagnostico}` : '')
             )}
         </div>
     );
-}
-
-// Helper para a letra inicial
-function UserIcon({ name }: { name: string | undefined }) {
-    const char = name && typeof name === 'string' ? name.charAt(0).toUpperCase() : '?';
-    return <span style={{ color: '#fff', fontSize: '20px' }}>{char}</span>;
 }

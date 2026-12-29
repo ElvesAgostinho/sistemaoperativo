@@ -57,18 +57,16 @@ export default function MenuAccoesConversa({
       <button
         onClick={() => setAberto(v => !v)}
         title="Mais acções"
-        style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center', width: '34px', height: '34px',
-          background: aberto ? '#DADCE0' : 'transparent', border: 'none', borderRadius: '8px',
-          cursor: 'pointer', color: '#444746'
-        }}
+        aria-label="Mais acções"
+        aria-expanded={aberto}
+        className="wa-ib"
       >
-        <MoreVertical size={18} />
+        <MoreVertical size={20} />
       </button>
 
       {aberto && (
         <div style={{
-          position: 'absolute', top: '38px', right: 0, zIndex: 50, width: '250px',
+          position: 'absolute', top: '44px', right: 0, zIndex: 50, width: '250px',
           background: 'white', border: '1px solid #DADCE0', borderRadius: '8px',
           boxShadow: '0 6px 20px rgba(0,0,0,0.15)', padding: '4px 0'
         }}>

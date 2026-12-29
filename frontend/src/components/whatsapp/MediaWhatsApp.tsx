@@ -63,7 +63,7 @@ export function VoiceNotePlayer({ src, outbound }: { src: string; outbound: bool
     };
 
     const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0;
-    const accent = outbound ? '#0B57D0' : '#25D366';
+    const accent = outbound ? '#0B57D0' : '#444746';
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px', minWidth: '220px' }}>
@@ -128,16 +128,16 @@ export function CartaoDocumento({ url, nome }: { url: string; nome?: string }) {
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{
-                    fontSize: '13px', color: '#111b21', fontWeight: 500,
+                    fontSize: '13px', color: '#1F1F1F', fontWeight: 500,
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                 }}>
                     {nomeFinal}
                 </div>
                 {ext && (
-                    <div style={{ fontSize: '11px', color: '#667781', marginTop: '1px' }}>{ext}</div>
+                    <div style={{ fontSize: '11px', color: '#444746', marginTop: '1px' }}>{ext}</div>
                 )}
             </div>
-            <Download size={15} color="#667781" style={{ flexShrink: 0 }} />
+            <Download size={15} color="#444746" style={{ flexShrink: 0 }} />
         </a>
     );
 }

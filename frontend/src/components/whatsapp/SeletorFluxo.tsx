@@ -110,11 +110,12 @@ export default function SeletorFluxo({
         onClick={() => setAberto(v => !v)}
         title="Escolher o fluxo que atende este cliente"
         style={{
-          display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 12px',
-          background: atual ? '#D3E3FD' : '#DADCE0',
-          color: atual ? '#0B57D0' : '#444746',
-          border: atual ? '1px solid #0B57D0' : 'none',
-          borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, maxWidth: '190px'
+          display: 'flex', alignItems: 'center', gap: '6px', height: '32px', padding: '0 10px 0 12px',
+          background: atual ? 'var(--os-accent-soft)' : 'var(--os-surface)',
+          color: atual ? 'var(--os-accent-ink)' : 'var(--os-text-2)',
+          border: '1px solid ' + (atual ? 'var(--os-accent-soft)' : 'var(--os-outline)'),
+          borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, fontFamily: 'inherit',
+          maxWidth: '200px', flexShrink: 0
         }}
       >
         <Zap size={15} style={{ flexShrink: 0 }} />

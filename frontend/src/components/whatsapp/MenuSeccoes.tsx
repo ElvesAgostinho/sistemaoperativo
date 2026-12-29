@@ -54,10 +54,10 @@ export default function MenuSeccoes({ actual, aoEscolher, podeVerAuditoria }: {
         aria-expanded={aberto}
         style={{
           display: 'inline-flex', alignItems: 'center', gap: '7px',
-          padding: '6px 10px', borderRadius: '7px',
-          border: '1px solid ' + (aberto ? '#0B57D0' : 'transparent'),
-          background: aberto ? '#D3E3FD' : 'transparent',
-          color: '#54656F', cursor: 'pointer', fontSize: '13px', fontFamily: 'inherit',
+          height: '36px', padding: '0 12px', borderRadius: '18px', border: 'none',
+          background: aberto ? 'var(--os-accent-soft)' : 'transparent',
+          color: aberto ? 'var(--os-accent-ink)' : 'var(--os-text-2)',
+          cursor: 'pointer', fontSize: '13px', fontWeight: 500, fontFamily: 'inherit',
           transition: 'background .15s ease, border-color .15s ease',
         }}
       >
@@ -90,13 +90,13 @@ export default function MenuSeccoes({ actual, aoEscolher, podeVerAuditoria }: {
                 onMouseEnter={e => { if (!activa) e.currentTarget.style.background = '#F5F6F6'; }}
                 onMouseLeave={e => { if (!activa) e.currentTarget.style.background = 'transparent'; }}
               >
-                <Icone size={17} color={activa ? '#0B57D0' : '#54656F'} style={{ flexShrink: 0, marginTop: '1px' }} />
+                <Icone size={17} color={activa ? '#0B57D0' : '#444746'} style={{ flexShrink: 0, marginTop: '1px' }} />
                 <span style={{ minWidth: 0, flex: 1 }}>
                   <span style={{
                     display: 'block', fontSize: '13.5px',
                     color: activa ? '#0B57D0' : '#111B21', fontWeight: activa ? 700 : 500,
                   }}>{s.nome}</span>
-                  <span style={{ display: 'block', fontSize: '11.5px', color: '#8696A0', marginTop: '1px' }}>
+                  <span style={{ display: 'block', fontSize: '11.5px', color: '#747775', marginTop: '1px' }}>
                     {s.nota}
                   </span>
                 </span>
