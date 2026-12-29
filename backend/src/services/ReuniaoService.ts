@@ -2,7 +2,6 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import fs from 'fs';
 import { JitsiService } from './JitsiService';
-import { AIGatewayService } from './AIGatewayService';
 import { fusoDaEmpresa } from './FusoHorarioService';
 import {
     agrupar, Contexto, emParalelo, EventoJitsi, Fala, horaNoFuso, Intervalo, juntarSeguidas, LinhaDoTempo, ondeCortar,
@@ -202,97 +201,5 @@ export class ReuniaoService {
             console.error('[ReuniaoService] Sem o registo do Jitsi:', e?.message || e);
         }
         return out;
-    }
-
-    /**
-     * Chamada a OpenAI que transforma uma transcrição (bruta) em resumo executivo +
-     * pontos altos/baixos + recomendações + tarefas, e grava tudo em `reunioes`/
-     * `reunioes_tarefas`. Agnóstica de onde veio a transcrição (gravações reais via
-     * Whisper, ou o fallback de fragmentos de voz do browser) — chamada tanto pelo
-     * botão manual "Terminar Reunião" quanto por qualquer futuro gatilho automático.
-     */
-    public static async gerarResumoIA(transcricao: string, reuniaoId: string, supabaseClient: SupabaseClient): Promise<{
-        resumo: string;
-        pontos_altos: string[];
-        pontos_baixos: string[];
-        recomendacoes: string[];
-        tarefas: Array<{ descricao: string; responsavel?: string; prazo?: string }>;
-    }> {
-        // A empresa (as tarefas têm de a levar, senão a base de dados recusa-as)
-        // e o dia da reunião (para "amanhã" ou "sexta-feira" virarem uma data).
-        const { data: reuniao } = await supabaseClient.from('reunioes').select('empresa_id, data_hora').eq('id', reuniaoId).maybeSingle();
-        const diaReuniao = new Date(reuniao?.data_hora || Date.now()).toLocaleDateString('pt-PT', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Africa/Luanda' });
-
-        const systemPrompt = `
-Você é o Agente IA de Reuniões do BusinessOS.
-Recebeu a transcrição de uma reunião em vídeo.
-Cada linha tem a hora e, entre parênteses retos, o nome de quem falou. "[Participantes da chamada]" são as outras pessoas na chamada (pode ser mais do que uma). "(?)" no fim de uma fala marca um trecho que se ouviu mal: não tire dele conclusões firmes.
-A sua tarefa é:
-A reunião foi em ${diaReuniao}.
-1. Fazer um resumo executivo bem estruturado: 2 a 4 parágrafos curtos, em texto simples (sem markdown, sem asteriscos, sem títulos), separados por uma linha em branco.
-2. Identificar os "pontos_altos": os pontos relevantes da reunião (os factos, números e conclusões mais importantes que se disseram).
-3. Identificar os "pontos_baixos" (desafios, problemas, alertas).
-4. Extrair as "recomendacoes" ou sugestões que foram explicitamente mencionadas ou debatidas pelas pessoas durante a reunião (não invente conselhos, reporte apenas o que foi aconselhado na reunião).
-5. Extrair TODAS as tarefas combinadas na conversa — quem ficou de fazer o quê, e até quando:
-   - "descricao": começa por um verbo e diz o que há a fazer (ex: "Enviar a proposta revista ao cliente").
-   - "responsavel": o nome da pessoa que ficou com a tarefa, se foi dito; se não, 'Não definido'. Nunca "Participantes da chamada".
-   - "prazo": em DD/MM/AAAA sempre que der para calcular a partir do dia da reunião ("amanhã", "sexta-feira", "até ao fim do mês"); se ninguém falou de prazo, 'Sem prazo'.
-
-Responda EXATAMENTE neste formato JSON:
-{
-  "resumo": "Resumo executivo...",
-  "pontos_altos": ["Ponto 1", "Ponto 2"],
-  "pontos_baixos": ["Ponto 1"],
-  "recomendacoes": ["Rec 1", "Rec 2"],
-  "tarefas": [
-    { "descricao": "Fazer X", "responsavel": "João", "prazo": "Amanhã" }
-  ]
-}
-`;
-
-        const response = await AIGatewayService.chamarComFallback({
-            messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: `Transcrição da reunião:\n\n${transcricao}` }
-            ],
-            response_format: { type: "json_object" }
-        });
-
-        const outputMsg = response.choices[0].message?.content;
-        if (!outputMsg) throw new Error("A IA não retornou um resumo válido.");
-
-        const jsonOut = JSON.parse(outputMsg);
-
-        await supabaseClient.from('reunioes').update({
-            resumo_ia: jsonOut.resumo,
-            pontos_altos: JSON.stringify(jsonOut.pontos_altos || []),
-            pontos_baixos: JSON.stringify(jsonOut.pontos_baixos || []),
-            recomendacoes: JSON.stringify(jsonOut.recomendacoes || [])
-        }).eq('id', reuniaoId);
-
-        const tarefasArr: any[] = (Array.isArray(jsonOut.tarefas) ? jsonOut.tarefas : []).filter((t: any) => t && String(t.descricao || '').trim());
-        let tarefasGravadas: any[] = tarefasArr;
-        if (tarefasArr.length) {
-            // Com a empresa: sem ela a base de dados recusava-as (só passavam
-            // para o superadmin), e as tarefas ditas na reunião desapareciam.
-            // Devolve-as já gravadas, com o id — o ecrã precisa dele para editar.
-            const { data, error } = await supabaseClient.from('reunioes_tarefas').insert(tarefasArr.map(t => ({
-                empresa_id: reuniao?.empresa_id || null,
-                reuniao_id: reuniaoId,
-                descricao: String(t.descricao).trim(),
-                responsavel: String(t.responsavel || '').trim() || 'Não definido',
-                prazo: String(t.prazo || '').trim() || 'Sem prazo',
-            }))).select('*');
-            if (error) console.error('[ReuniaoService] Tarefas da reunião não gravadas:', error.message);
-            else if (data) tarefasGravadas = data;
-        }
-
-        return {
-            resumo: jsonOut.resumo,
-            pontos_altos: jsonOut.pontos_altos || [],
-            pontos_baixos: jsonOut.pontos_baixos || [],
-            recomendacoes: jsonOut.recomendacoes || [],
-            tarefas: tarefasGravadas
-        };
     }
 }

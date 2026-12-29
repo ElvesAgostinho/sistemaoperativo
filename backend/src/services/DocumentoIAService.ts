@@ -194,7 +194,10 @@ ${blocoEmpresa ? blocoEmpresa + '\n\n' : ''}Regras:
         if (ext === '.pdf' || mimeType === 'application/pdf') {
             try {
                 const pdfParse = require('pdf-parse');
-                const data = await pdfParse(buffer);
+                // Uma cópia com memória própria: o pdf.js lê o ArrayBuffer inteiro a
+                // partir do início, e os Buffers pequenos do Node são fatias de uma
+                // memória partilhada (dava "bad XRef entry" e o PDF ficava sem texto).
+                const data = await pdfParse(new Uint8Array(buffer));
                 const texto = (data.text || '').trim();
                 // PDF digitalizado: quase sem texto por página. Vai à visão.
                 const paginas = Math.max(1, data.numpages || 1);

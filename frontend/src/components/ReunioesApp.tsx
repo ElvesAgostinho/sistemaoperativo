@@ -1,22 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Video, Calendar, Clock, Link as LinkIcon, UserPlus, Play, FileText, Trash2, Download, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import MeetingRoom from './reunioes/MeetingRoom';
-import AtaReuniao, { type TarefaAta } from './reunioes/AtaReuniao';
+import AtaReuniao, { type TarefaAta, type PessoaAta, type ReuniaoAta } from './reunioes/AtaReuniao';
 import './ReunioesApp.css';
 import { useAlvo } from '../lib/navegacao';
 
-interface Reuniao {
-    id: string;
-    titulo: string;
-    data_hora: string;
+interface Reuniao extends ReuniaoAta {
     link_jitsi: string;
     daily_url?: string | null;
     emails_convidados: string;
-    transcricao_raw?: string;
-    resumo_ia?: string;
-    pontos_altos?: string; // JSON string array
-    pontos_baixos?: string;
-    recomendacoes?: string;
     estado: string;
 }
 
@@ -37,6 +29,8 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
     const [reunioes, setReunioes] = useState<Reuniao[]>([]);
     const [activeReuniao, setActiveReuniao] = useState<Reuniao | null>(null);
     const [tarefas, setTarefas] = useState<TarefaAta[]>([]);
+    const [pessoas, setPessoas] = useState<PessoaAta[]>([]);
+    const [fuso, setFuso] = useState<string | undefined>(undefined);
     const [colaboradores, setColaboradores] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
     const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -70,15 +64,24 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
     // Vindo da pesquisa da barra de topo. Uma reunião concluída abre na ata;
     // uma por fazer fica destacada na lista — abrir a chamada sem querer não.
     useAlvo('reunioes', alvo => { if (alvo.reuniao) abrirDaPesquisa(alvo.reuniao); });
+
+    // A ata abre sempre com o que está gravado: a ata, as tarefas, as pessoas
+    // a quem se podem atribuir e o fuso da empresa.
+    function mostrarAta(data: { reuniao: Reuniao; tarefas?: TarefaAta[]; pessoas?: PessoaAta[]; fuso?: string }) {
+        setActiveReuniao(data.reuniao);
+        setTarefas(data.tarefas || []);
+        setPessoas(data.pessoas || []);
+        setFuso(data.fuso);
+        setView('summary');
+    }
+
     const abrirDaPesquisa = async (id: string) => {
         try {
             const res = await fetchWithAuth(`${import.meta.env.VITE_API_URL}/api/reunioes/${id}`);
             const data = await res.json();
             if (!data.success) return;
             if (data.reuniao.estado === 'Concluida') {
-                setActiveReuniao(data.reuniao);
-                setTarefas(data.tarefas || []);
-                setView('summary');
+                mostrarAta(data);
             } else {
                 setView('list');
                 setFiltroEstado('Todas');
@@ -199,6 +202,8 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
                 setActiveReuniao(data.reuniao);
                 if (data.reuniao.estado === 'Concluida') {
                     setTarefas(data.tarefas || []);
+                    setPessoas(data.pessoas || []);
+                    setFuso(data.fuso);
                     setView('summary');
                 } else {
                     // Não arrancar o "Copilot a ouvir" aqui — só quando a videochamada
@@ -224,16 +229,17 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
             });
             const data = await res.json();
             if (data.success) {
-                setActiveReuniao({
-                    ...activeReuniao,
-                    resumo_ia: data.resumo,
-                    pontos_altos: JSON.stringify(data.pontos_altos || []),
-                    pontos_baixos: JSON.stringify(data.pontos_baixos || []),
-                    recomendacoes: JSON.stringify(data.recomendacoes || []),
-                    estado: 'Concluida'
-                });
-                setTarefas(data.tarefas || []);
-                setView('summary');
+                // A ata completa (número, presenças, ordem de trabalhos, tarefas
+                // com responsável e data) lê-se do servidor, tal como ficou gravada.
+                const det = await fetchWithAuth(`${import.meta.env.VITE_API_URL}/api/reunioes/${activeReuniao.id}`).then(r => r.json()).catch(() => null);
+                if (det?.success) {
+                    mostrarAta(det);
+                } else {
+                    mostrarAta({
+                        reuniao: { ...activeReuniao, resumo_ia: data.resumo, ata: data.ata || null, ata_numero: data.ata_numero ?? null, ata_ano: data.ata_ano ?? null, estado: 'Concluida' },
+                        tarefas: data.tarefas || [],
+                    });
+                }
                 fetchReunioes(); // Sincroniza a lista para que a label "Concluída" apareça
             } else {
                 alert('Erro ao processar: ' + data.error);
@@ -264,8 +270,8 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
         }
     };
 
-    const handleDownloadAta = async (e: React.MouseEvent, id: string) => {
-        e.stopPropagation();
+    const handleDownloadAta = async (e: React.MouseEvent | null, id: string) => {
+        e?.stopPropagation();
         setDownloadingId(id);
         try {
             const res = await fetchWithAuth(`${import.meta.env.VITE_API_URL}/api/reunioes/${id}/ata-pdf`);
@@ -301,7 +307,11 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
                 reuniao={activeReuniao}
                 tarefas={tarefas}
                 setTarefas={setTarefas}
-                onVoltar={() => setView('list')}
+                pessoas={pessoas}
+                fuso={fuso}
+                onVoltar={() => { setView('list'); fetchReunioes(); }}
+                onPdf={() => handleDownloadAta(null, activeReuniao.id)}
+                pdfAGerar={downloadingId === activeReuniao.id}
             />
         );
     }
@@ -407,7 +417,7 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
                                 <div>
                                     <div className="reun-meeting-title">
                                         {r.titulo}
-                                        {r.estado === 'Concluida' && <span className="reun-badge reun-badge-good">Concluída (Ata IA Gerada)</span>}
+                                        {r.estado === 'Concluida' && <span className="reun-badge reun-badge-good">{r.ata_numero ? `Ata n.º ${r.ata_numero}/${r.ata_ano || new Date(r.data_hora).getFullYear()}` : 'Concluída'}</span>}
                                         {r.estado === 'Agendada' && <span className="reun-badge reun-badge-info">Agendada</span>}
                                     </div>
                                     <div className="reun-meeting-meta">
@@ -431,9 +441,9 @@ export default function ReunioesApp({ initialMeetingId, userName }: { initialMee
                                     ) : (
                                         <>
                                             <button onClick={() => joinMeeting(r.id)} className="reun-btn">
-                                                <FileText size={15} /> Ver Ata IA
+                                                <FileText size={15} /> Ver ata
                                             </button>
-                                            <button onClick={(e) => handleDownloadAta(e, r.id)} disabled={downloadingId === r.id} className="reun-btn" title="Baixar Ata em PDF">
+                                            <button onClick={(e) => handleDownloadAta(e, r.id)} disabled={downloadingId === r.id} className="reun-btn" title="Descarregar a ata em PDF">
                                                 <Download size={15} />
                                             </button>
                                         </>

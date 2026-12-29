@@ -181,6 +181,11 @@ app.listen(port, () => {
     DocumentosEquipaService.aplicarAusencias().catch(console.error);
   }, 60 * 60 * 1000);
 
+  // Atas de antes da numeração: numeram-se por ordem e entram nos Documentos
+  // (uma vez; depois disso esta passagem não encontra nada para fazer).
+  const { AtaArquivoService } = require('./services/AtaArquivoService');
+  setTimeout(() => AtaArquivoService.arquivarAntigas().catch(console.error), 90 * 1000);
+
   // Aprovações com prazo ultrapassado: escala ou avisa (a cada 10 minutos).
   const { DocumentosFluxoService } = require('./services/DocumentosFluxoService');
   setInterval(() => {

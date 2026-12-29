@@ -233,6 +233,11 @@ export class DocumentosService {
     // ============================================================
     // PESQUISA SEMÂNTICA
     // ============================================================
+    /** Depois de uma nova versão de um documento do sistema: só o texto e a pesquisa, sem voltar a classificar. */
+    public static async reindexar(empresaId: string, documentoId: string, buffer: Buffer, mimeType: string, nome: string) {
+        await this.indexarTexto(empresaId, documentoId, buffer, mimeType, nome);
+    }
+
     private static async indexarTexto(empresaId: string, documentoId: string, buffer: Buffer, mimeType: string, nome: string) {
         const { texto } = await DocumentoIAService.extrairTexto(buffer, mimeType, nome).catch(() => ({ texto: '' }));
         if (texto) {

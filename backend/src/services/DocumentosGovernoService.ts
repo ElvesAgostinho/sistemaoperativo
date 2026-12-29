@@ -197,14 +197,14 @@ export class DocumentosGovernoService {
         });
     }
 
-    public static async novaVersao(doc: any, buffer: Buffer, nomeFicheiro: string, mimeType: string, comentario: string, user: Utilizador): Promise<{ numero: number }> {
+    public static async novaVersao(doc: any, buffer: Buffer, nomeFicheiro: string, mimeType: string, comentario: string, user: Utilizador | null): Promise<{ numero: number }> {
         const hash = crypto.createHash('sha256').update(buffer).digest('hex');
         const storagePath = await MediaUploadService.guardarDocumento(buffer, doc.empresa_id, nomeFicheiro, mimeType);
         const numero = (doc.versao_atual || 1) + 1;
 
         const { error } = await supabase.from('documento_versoes').insert({
             empresa_id: doc.empresa_id, documento_id: doc.id, numero, storage_path: storagePath, nome_ficheiro: nomeFicheiro,
-            mime_type: mimeType, tamanho: buffer.length, hash, comentario: comentario || null, criado_por: user.id
+            mime_type: mimeType, tamanho: buffer.length, hash, comentario: comentario || null, criado_por: user?.id || null
         });
         if (error) throw error;
 

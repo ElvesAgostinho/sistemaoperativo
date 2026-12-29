@@ -48,6 +48,10 @@
 .ata-btn-primario:hover:not(:disabled) { background: var(--ata-marca-escura); box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15); }
 .ata-btn-texto { background: transparent; color: var(--ata-marca); padding: 0 12px; }
 .ata-btn-texto:hover:not(:disabled) { background: var(--ata-marca-suave); }
+.ata-btn-contorno { background: #fff; color: var(--ata-marca); border-color: var(--ata-borda); }
+.ata-btn-contorno:hover:not(:disabled) { background: var(--ata-marca-suave); border-color: var(--ata-marca-suave); }
+.ata-barra-acoes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 600px) { .ata-barra { padding: 8px 12px; } .ata-barra-acoes .ata-btn { padding: 0 12px; } }
 
 /* ---------- a folha ---------- */
 .ata-mesa { padding: 32px 16px 72px; }
@@ -97,6 +101,22 @@
 .ata-seccao p { margin: 0 0 12px; text-align: justify; hyphens: auto; }
 .ata-vazio { color: var(--ata-claro); font-style: italic; }
 
+.ata-ordem { list-style: none; margin: 0; padding: 0; }
+.ata-ordem li { margin-bottom: 4px; }
+.ata-ponto-n { color: var(--ata-cinza); font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+.ata-ponto { margin-bottom: 22px; break-inside: avoid-page; }
+.ata-ponto h3 { font-size: 15px; font-weight: 500; color: var(--ata-tinta); margin: 0 0 8px; break-after: avoid; }
+.ata-deliberacoes { margin: 6px 0 0; padding: 10px 0 2px 16px; border-left: 3px solid var(--ata-marca); background: linear-gradient(90deg, var(--ata-marca-suave), transparent 70%); border-radius: 0 6px 6px 0; }
+.ata-deliberacoes-titulo { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ata-marca); margin-bottom: 4px; }
+
+.ata-encerramento h2 { font-size: 15px; }
+.ata-assinaturas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; break-inside: avoid; }
+.ata-assinaturas > div { display: flex; flex-direction: column; align-items: center; font-size: 13px; color: var(--ata-cinza); text-align: center; }
+.ata-assinaturas strong { font-weight: 400; color: var(--ata-tinta); margin-top: 2px; }
+.ata-assinatura-linha { display: block; width: 100%; border-top: 1px solid var(--ata-cinza); margin-bottom: 6px; }
+@media (max-width: 600px) { .ata-assinaturas { grid-template-columns: 1fr; gap: 40px; } }
+
 .ata-lista { list-style: none; margin: 0; padding: 0; }
 .ata-lista li { position: relative; padding-left: 24px; margin-bottom: 8px; break-inside: avoid; }
 .ata-lista li::before {
@@ -113,7 +133,22 @@
 .ata-tabela td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--ata-linha); vertical-align: top; color: var(--ata-tinta); }
 .ata-tabela tr { break-inside: avoid; }
 .ata-n { width: 44px; color: var(--ata-claro); font-variant-numeric: tabular-nums; }
-.ata-descricao { width: 52%; }
+.ata-descricao { width: 44%; }
+.ata-citacao { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.45; font-style: italic; color: var(--ata-claro); }
+.ata-tarefa-feita .ata-descricao { color: var(--ata-cinza); }
+.ata-selo {
+  display: inline-block; margin: 4px 0 0 6px; padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  font-size: 11px; font-weight: 500; line-height: 18px; white-space: nowrap; background: #fef7e0; color: #8a5a00;
+}
+.ata-selo-atraso { background: #fce8e6; color: #b3261e; }
+.ata-estado {
+  font: 500 12.5px var(--ata-letra); border: 1px solid transparent; border-radius: 999px; padding: 3px 8px; cursor: pointer;
+  background: var(--ata-fundo); color: var(--ata-cinza);
+}
+.ata-estado:disabled { cursor: default; opacity: 0.6; }
+.ata-estado:focus-visible { outline: 2px solid var(--ata-marca); outline-offset: 1px; }
+.ata-estado-curso { background: #e8f0fe; color: #0842a0; }
+.ata-estado-feita { background: #e6f4ea; color: #137333; }
 .ata-prazo { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ata-por-definir { color: var(--ata-claro); font-style: italic; }
 
@@ -133,18 +168,19 @@
 
 /* Telemóvel: cada tarefa numa linha própria — a tarefa em cima, quem e quando por baixo. */
 @media screen and (max-width: 600px) {
-  .ata-tabela thead { display: none; }
-  .ata-tabela, .ata-tabela tbody { display: block; }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) {
-    display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px;
+  .ata-tabela:not(.ata-tabela-presencas) thead { display: none; }
+  .ata-tabela:not(.ata-tabela-presencas), .ata-tabela:not(.ata-tabela-presencas) tbody { display: block; }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) {
+    display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px;
     padding: 12px 0; border-bottom: 1px solid var(--ata-linha);
   }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) td { border: none; padding: 0; width: auto; }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) .ata-n { grid-row: 1 / span 2; }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) .ata-descricao { grid-column: 2; font-weight: 500; }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) td:nth-child(3) { grid-column: 2; font-size: 13px; color: var(--ata-cinza); }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) .ata-prazo { grid-column: 2; font-size: 13px; color: var(--ata-cinza); }
-  .ata-tabela tbody tr:not(.ata-linha-edicao) .ata-col-acoes { grid-column: 3; grid-row: 1 / span 3; align-self: start; }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) td { border: none; padding: 0; width: auto; }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) .ata-n { grid-row: 1 / span 4; }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) .ata-descricao { grid-column: 2; font-weight: 500; }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) td:nth-child(3) { grid-column: 2; font-size: 13px; color: var(--ata-cinza); }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) .ata-prazo { grid-column: 2; font-size: 13px; color: var(--ata-cinza); }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) td:nth-child(5) { grid-column: 2; margin-top: 4px; }
+  .ata-tabela:not(.ata-tabela-presencas) tbody tr:not(.ata-linha-edicao) .ata-col-acoes { grid-column: 3; grid-row: 1 / span 4; align-self: start; }
   .ata-tabela tbody tr .ata-icone { opacity: 1; }
   .ata-linha-edicao { display: block; padding: 12px 0; }
   .ata-linha-edicao td { display: block; border: none; padding: 0; }
@@ -152,13 +188,13 @@
 }
 
 .ata-linha-edicao td { background: #fafbfb; }
-.ata-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 170px; gap: 8px; }
-.ata-form input {
+.ata-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 160px 130px; gap: 8px; }
+.ata-form input, .ata-form select {
   font: 14px var(--ata-letra); color: var(--ata-tinta);
   padding: 9px 12px; border: 1px solid var(--ata-borda); border-radius: 8px; background: #fff; min-width: 0;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.ata-form input:focus { outline: none; border-color: var(--ata-marca); box-shadow: 0 0 0 1px var(--ata-marca); }
+.ata-form input:focus, .ata-form select:focus { outline: none; border-color: var(--ata-marca); box-shadow: 0 0 0 1px var(--ata-marca); }
 .ata-form-botoes { grid-column: 1 / -1; display: flex; gap: 6px; }
 .ata-form-nota { margin-top: 8px; font-size: 12.5px; color: var(--ata-cinza); }
 @media (max-width: 760px) { .ata-form { grid-template-columns: 1fr; } }

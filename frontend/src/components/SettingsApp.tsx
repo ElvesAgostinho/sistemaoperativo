@@ -4,6 +4,18 @@ import ConfiguracaoProforma from './settings/ConfiguracaoProforma';
 import GestaoEtiquetas from './settings/GestaoEtiquetas';
 import PermissoesFuncionario from './settings/PermissoesFuncionario';
 
+// Os fusos dos países onde o BusinessOS se vende (ver FusoHorarioService no backend).
+const FUSOS_EMPRESA: Array<[string, string]> = [
+    ['Europe/Lisbon', 'Portugal continental (Lisboa)'],
+    ['Atlantic/Madeira', 'Madeira (Funchal)'],
+    ['Atlantic/Azores', 'Açores (Ponta Delgada)'],
+    ['Africa/Luanda', 'Angola (Luanda)'],
+    ['Africa/Maputo', 'Moçambique (Maputo)'],
+    ['Atlantic/Cape_Verde', 'Cabo Verde (Praia)'],
+    ['Africa/Bissau', 'Guiné-Bissau (Bissau)'],
+    ['Africa/Sao_Tome', 'São Tomé e Príncipe'],
+];
+
 type TestStatus = 'idle' | 'testing' | 'ok' | 'error';
 
 interface SmtpConfig {
@@ -43,7 +55,8 @@ export default function SettingsApp() {
         COMPANY_EMAIL: '',
         COMPANY_PHONE: '',
         COMPANY_ADDRESS: '',
-        COMPANY_RESPONSAVEL: ''
+        COMPANY_RESPONSAVEL: '',
+        COMPANY_TIMEZONE: ''
     });
     const [savingEmpresa, setSavingEmpresa] = useState(false);
     const [savedEmpresa, setSavedEmpresa] = useState(false);
@@ -118,6 +131,7 @@ export default function SettingsApp() {
                         COMPANY_PHONE: c.COMPANY_PHONE || '',
                         COMPANY_ADDRESS: c.COMPANY_ADDRESS || '',
                         COMPANY_RESPONSAVEL: c.COMPANY_RESPONSAVEL || '',
+                        COMPANY_TIMEZONE: c.COMPANY_TIMEZONE || '',
                     });
                     if (c.COMPANY_LOGO_BASE64) setLogoBase64(c.COMPANY_LOGO_BASE64);
                     if (c.COMPANY_LOGO_POSITION) setLogoPosition(c.COMPANY_LOGO_POSITION);
@@ -534,6 +548,19 @@ export default function SettingsApp() {
                                     rows={3}
                                     style={{ width: '100%', padding: '10px 12px', border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box', resize: 'vertical' }}
                                 />
+                            </div>
+
+                            <div>
+                                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#1F1F1F', marginBottom: '6px' }}>Fuso horário</label>
+                                <select
+                                    value={empresaConfig.COMPANY_TIMEZONE}
+                                    onChange={e => setEmpresaConfig(p => ({ ...p, COMPANY_TIMEZONE: e.target.value }))}
+                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid #DADCE0', borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box', background: '#fff' }}
+                                >
+                                    <option value="">Automático (pelo telefone e pela morada)</option>
+                                    {FUSOS_EMPRESA.map(([valor, nome]) => <option key={valor} value={valor}>{nome}</option>)}
+                                </select>
+                                <p style={{ margin: '6px 0 0', fontSize: '12.5px', color: '#5F6368' }}>As horas das atas e os prazos das tarefas ("até sexta-feira") contam-se neste fuso.</p>
                             </div>
                         </div>
 
